@@ -11,17 +11,18 @@ type OptionGroupProps<T extends string> = {
 
 export const OptionGroup = <T extends string>({ label, options, value, onChange }: OptionGroupProps<T>) => (
   <div>
-    <label className="block text-sm font-medium mb-1">{label}</label>
-    <div className="flex flex-wrap gap-2">
+    <span className="mb-1.5 block text-xs font-semibold">{label}</span>
+    <div role="group" aria-label={label} className="flex flex-wrap gap-1.5">
       {options.map((option) => (
         <button
           key={option}
           type="button"
+          aria-pressed={value === option}
           onClick={() => onChange(option)}
-          className={`px-3 py-1 text-xs rounded ${
+          className={`min-h-8 rounded-md px-2.5 text-xs ${
             value === option
-              ? 'bg-blue-100 border border-blue-500 text-blue-700'
-              : 'border text-muted-foreground dark:border-gray-200/10 hover:bg-gray-100/10'
+              ? 'border border-transparent bg-[var(--docs-wash)] text-[var(--docs-accent)]'
+              : 'border border-border text-muted-foreground hover:bg-muted'
           }`}
         >
           {option}
@@ -42,10 +43,10 @@ type CheckboxGridProps = {
 };
 
 export const CheckboxGrid = ({ options }: CheckboxGridProps) => (
-  <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+  <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,8rem),1fr))] gap-x-3 gap-y-1 text-xs">
     {options.map((option) => (
       <div key={option.label}>
-        <label className="flex items-center gap-2">
+        <label className="flex min-h-8 items-center gap-2">
           <input
             type="checkbox"
             checked={option.checked}
@@ -67,13 +68,13 @@ type PlaygroundShellProps = {
 };
 
 const PlaygroundShell = ({ preview, controls, code, previewClassName }: PlaygroundShellProps) => (
-  <div className="w-full my-3">
-    <Card className="w-full mb-6">
+  <div className="my-3 w-full min-w-0">
+    <Card className="mb-3 w-full min-w-0">
       <CardContent className="flex flex-col gap-3 !p-3">
-        <div className="w-full">
-          <h3 className="mb-3 text-sm font-medium">Preview</h3>
+        <div className="w-full min-w-0">
+          <h3 className="mb-2 text-xs font-semibold">Preview</h3>
           <div
-            className={`flex items-center justify-center rounded-lg bg-gray-50 p-4 dark:bg-gray-900 ${
+            className={`flex min-w-0 flex-wrap items-center [justify-content:safe_center] overflow-x-auto rounded-lg border border-border bg-muted/30 p-2.5 sm:p-3 ${
               previewClassName ?? ''
             }`}
           >
@@ -81,11 +82,11 @@ const PlaygroundShell = ({ preview, controls, code, previewClassName }: Playgrou
           </div>
         </div>
         <hr className="dark:border-gray-200/10" />
-        <div className="flex flex-col gap-4">{controls}</div>
+        <div className="flex min-w-0 flex-col gap-3">{controls}</div>
       </CardContent>
     </Card>
 
-    <Card className="w-full">
+    <Card className="w-full min-w-0">
       <CardContent className="!p-3">
         <SyntaxHighlighter code={code} language="jsx" />
       </CardContent>

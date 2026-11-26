@@ -1,4 +1,4 @@
-import { SectionHeader, TableList, Heading, Div, SectionHeaderTitle, SectionHeaderSubTitle } from 'kalki-ui';
+import { SectionHeader, TableList, Heading, Div, SectionHeaderTitle } from 'kalki-ui';
 import { DocsDivider } from '@/components/shared/DocsDivider';
 import {
   docs,
@@ -26,11 +26,6 @@ const TablePage = () => {
       <Head {...metaData} />
       <SectionHeader variant="transparent" size="sm">
         <SectionHeaderTitle className="tracking-wide">{metaData.title}</SectionHeaderTitle>
-        <SectionHeaderSubTitle className="tracking-wide">{metaData.description}</SectionHeaderSubTitle>
-        <SectionHeaderSubTitle className="tracking-wide">
-          Tables are ideal for presenting data that is best understood in a row-column format, such as statistics,
-          schedules, comparisons, financial information, and any data that needs to be organized clearly.
-        </SectionHeaderSubTitle>
       </SectionHeader>
       <DocsDivider />
       <TablePlayground />

@@ -1,30 +1,18 @@
-import { SectionHeader, Tab, Tabs, Button, Box, SectionHeaderTitle, SectionHeaderSubTitle } from 'kalki-ui';
+import { Tab, Tabs, Button } from 'kalki-ui';
 import { Stepper } from 'kalki-ui';
+import Head from '@/components/Head';
 import { usage } from './tabsData';
 import { compExampleCode, componentCode, setupSnippet } from './Snippet';
-import { BoxIcon, Code, Terminal } from 'lucide-react';
+import { Code, Terminal } from 'lucide-react';
 import React from 'react';
-import { useToast, ToastVariant } from 'kalki-ui-toast';
 
 const GetStarted: React.FC = () => {
-  const { addToast } = useToast();
-
-  const showToast = (variant: ToastVariant) => {
-    addToast({
-      message: variant,
-      variant: variant,
-      icon: <BoxIcon className="w-3.5 h-3.5" />,
-    });
-  };
-
   return (
-    <div className="container">
-      <SectionHeader variant="transparent" size="sm">
-        <SectionHeaderTitle className="dark:text-foreground tracking-wide">Quick Start</SectionHeaderTitle>
-        <SectionHeaderSubTitle className="dark:text-muted-foreground tracking-wide">
-          Install kalki-ui and start using components in your React app.
-        </SectionHeaderSubTitle>
-      </SectionHeader>
+    <div className="docs-width max-w-3xl py-10 sm:py-16">
+      <Head title="Quick start" />
+      <header className="mb-9 border-b border-border pb-7">
+        <h1 className="docs-page-title">Quick start</h1>
+      </header>
 
       <Stepper>
         <Stepper.Step step="1" title="Install the package" status="complete">
@@ -48,10 +36,7 @@ const GetStarted: React.FC = () => {
         </Stepper.Step>
 
         <Stepper.Step step="3" title="Import components" status="upcoming">
-          <Stepper.Description>
-            Use named exports only. Prefer deep imports like <code>kalki-ui/button</code> for smaller bundles, or import
-            from the root package.
-          </Stepper.Description>
+          <Stepper.Description>Import from the package or a component entry point.</Stepper.Description>
           <div className="h-auto overflow-auto mb-5 p-1 border rounded-lg dark:border-gray-200/10">
             <Stepper.CodeBlock code={componentCode} />
           </div>
@@ -60,18 +45,9 @@ const GetStarted: React.FC = () => {
         <Stepper.Step step="4" title="Use a component" status="upcoming">
           <Tabs>
             <Tab label="Preview" value="preview" leftIcon={<Terminal className="size-4" />}>
-              <Box
-                padding="10px"
-                style={{ display: 'flex', justifyContent: 'space-evenly', flexWrap: 'wrap', gap: '10px' }}
-              >
-                {(['primary', 'secondary', 'warning', 'danger', 'help', 'success', 'light', 'dark'] as const).map(
-                  (item) => (
-                    <Button size="xs" key={item} variant={item} onClick={() => showToast(item)}>
-                      Click Me
-                    </Button>
-                  )
-                )}
-              </Box>
+              <div className="p-3">
+                <Button size="sm" onClick={() => alert('Button clicked!')}>Click me</Button>
+              </div>
             </Tab>
             <Tab label="Code" value="code" leftIcon={<Code className="size-4" />}>
               <Stepper.CodeBlock code={compExampleCode} />

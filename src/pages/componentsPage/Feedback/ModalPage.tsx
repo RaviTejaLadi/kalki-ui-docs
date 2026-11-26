@@ -1,4 +1,4 @@
-import { SectionHeader, TableList, Heading, Div, SectionHeaderTitle, SectionHeaderSubTitle } from 'kalki-ui';
+import { SectionHeader, TableList, Heading, Div, SectionHeaderTitle } from 'kalki-ui';
 import { DocsDivider } from '@/components/shared/DocsDivider';
 import {
   docs,
@@ -26,7 +26,6 @@ const ModalPage = () => {
       <Head {...metaData} />
       <SectionHeader variant="transparent" size="sm">
         <SectionHeaderTitle className="tracking-wide">{metaData.title}</SectionHeaderTitle>
-        <SectionHeaderSubTitle className="tracking-wide">{metaData.description}</SectionHeaderSubTitle>
       </SectionHeader>
       <DocsDivider />
       <ModalPlayground />

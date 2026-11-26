@@ -1,4 +1,4 @@
-import { SectionHeader, TableList, SectionHeaderTitle, SectionHeaderSubTitle } from 'kalki-ui';
+import { SectionHeader, TableList, SectionHeaderTitle } from 'kalki-ui';
 import { DocsDivider } from '@/components/shared/DocsDivider';
 import DocumentationRenderer from '@/components/shared/DocumentationRenderer/DocumentationRenderer';
 import { docs, columns, rows } from './data/dropdownData';
@@ -9,9 +9,6 @@ const DropdownPage = () => {
     <div className="container">
       <SectionHeader variant="transparent" size="sm">
         <SectionHeaderTitle className="tracking-wide">Dropdown</SectionHeaderTitle>
-        <SectionHeaderSubTitle className="tracking-wide">
-          Dropdown provides a flexible, accessible single-select menu for filters, form controls, and option pickers.
-        </SectionHeaderSubTitle>
       </SectionHeader>
       <DocsDivider />
       <DropdownPlayground />

@@ -1,4 +1,4 @@
-import { SectionHeader, TableList, Div, SectionHeaderTitle, SectionHeaderSubTitle } from 'kalki-ui';
+import { SectionHeader, TableList, Div, SectionHeaderTitle } from 'kalki-ui';
 import { DocsDivider } from '@/components/shared/DocsDivider';
 import { docs, columns, rows, componentHierarchyCode } from './data/closeButtonDocs';
 import DocumentationRenderer from '@/components/shared/DocumentationRenderer/DocumentationRenderer';
@@ -19,7 +19,6 @@ const CloseButtonPage = () => {
       <Head {...metaData} />
       <SectionHeader variant="transparent" size="sm">
         <SectionHeaderTitle className="tracking-wide">{metaData.title}</SectionHeaderTitle>
-        <SectionHeaderSubTitle className="tracking-wide">{metaData.description}</SectionHeaderSubTitle>
       </SectionHeader>
       <DocsDivider />
       <CloseButtonPlayground />

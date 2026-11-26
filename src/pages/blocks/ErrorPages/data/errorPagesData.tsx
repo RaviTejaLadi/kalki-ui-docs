@@ -51,7 +51,7 @@ export default function NotFound404({
           <EmptyMedia variant="icon">
             <Ghost className="h-16 w-16 text-muted-foreground" />
           </EmptyMedia>
-          <EmptyTitle className="text-4xl font-bold bg-gradient-to-r from-primary via-primary/80 to-blue-500 bg-clip-text text-transparent">
+          <EmptyTitle className="text-2xl font-bold bg-gradient-to-r from-primary via-primary/80 to-blue-500 bg-clip-text text-transparent">
             404
           </EmptyTitle>
           <EmptyDescription className="text-lg">{description}</EmptyDescription>
@@ -93,7 +93,7 @@ const InternalServerError500 = () => {
           </div>
         </EmptyMedia>
         <EmptyHeader>
-          <div className="text-4xl sm:text-7xl font-bold text-slate-800 mb-4">500</div>
+          <div className="text-2xl sm:text-3xl font-bold text-slate-800 mb-4">500</div>
           <EmptyTitle>Internal Server Error</EmptyTitle>
           <EmptyDescription>
             Something went wrong on our end. Our team has been notified and is working to fix the issue.
@@ -137,7 +137,7 @@ const Forbidden403 = () => {
           </div>
         </EmptyMedia>
         <EmptyHeader>
-          <div className="text-4xl sm:text-7xl font-bold text-slate-800 mb-4">403</div>
+          <div className="text-2xl sm:text-3xl font-bold text-slate-800 mb-4">403</div>
           <EmptyTitle>Access Forbidden</EmptyTitle>
           <EmptyDescription>
             You don't have permission to access this resource. Please contact your administrator if you believe this is
@@ -181,7 +181,7 @@ const ServiceUnavailable503 = () => {
           </div>
         </EmptyMedia>
         <EmptyHeader>
-          <div className="text-4xl sm:text-7xl font-bold text-slate-800 mb-4">503</div>
+          <div className="text-2xl sm:text-3xl font-bold text-slate-800 mb-4">503</div>
           <EmptyTitle>Service Unavailable</EmptyTitle>
           <EmptyDescription>
             The service is temporarily unavailable. We&apos;re performing maintenance or experiencing high traffic.
@@ -226,7 +226,7 @@ const Unauthorized401 = () => {
           </div>
         </EmptyMedia>
         <EmptyHeader>
-          <div className="text-4xl sm:text-7xl font-bold text-slate-800 mb-4">401</div>
+          <div className="text-2xl sm:text-3xl font-bold text-slate-800 mb-4">401</div>
           <EmptyTitle>Unauthorized Access</EmptyTitle>
           <EmptyDescription>You need to be logged in to access this page. Please sign in to continue.</EmptyDescription>
         </EmptyHeader>
@@ -269,7 +269,7 @@ const UnderMaintenance503 = () => {
           </div>
         </EmptyMedia>
         <EmptyHeader>
-          <div className="text-4xl sm:text-7xl font-bold text-slate-800 mb-4">503</div>
+          <div className="text-2xl sm:text-3xl font-bold text-slate-800 mb-4">503</div>
           <EmptyTitle>Under Maintenance</EmptyTitle>
           <EmptyDescription>
             We&apos;re currently performing scheduled maintenance to improve your experience. We&apos;ll be back online soon!
@@ -313,7 +313,7 @@ const RequestTimeout408 = () => {
           </div>
         </EmptyMedia>
         <EmptyHeader>
-          <div className="text-4xl sm:text-7xl font-bold text-slate-800 mb-4">408</div>
+          <div className="text-2xl sm:text-3xl font-bold text-slate-800 mb-4">408</div>
           <EmptyTitle>Request Timeout</EmptyTitle>
           <EmptyDescription>
             Your request took too long to process. This might be due to a slow connection or server load.
@@ -358,7 +358,7 @@ const TooManyRequests429 = () => {
           </div>
         </EmptyMedia>
         <EmptyHeader>
-          <div className="text-4xl sm:text-7xl font-bold text-slate-800 mb-4">429</div>
+          <div className="text-2xl sm:text-3xl font-bold text-slate-800 mb-4">429</div>
           <EmptyTitle>Too Many Requests</EmptyTitle>
           <EmptyDescription>
             You&apos;ve made too many requests in a short period. Please wait a moment before trying again.
@@ -403,7 +403,7 @@ const BadGateway502 = () => {
           </div>
         </EmptyMedia>
         <EmptyHeader>
-          <div className="text-4xl sm:text-7xl font-bold text-slate-800 mb-4">502</div>
+          <div className="text-2xl sm:text-3xl font-bold text-slate-800 mb-4">502</div>
           <EmptyTitle>Bad Gateway</EmptyTitle>
           <EmptyDescription>
             The server received an invalid response from an upstream server. Please try again in a few moments.
@@ -447,7 +447,7 @@ const Gone410 = () => {
           </div>
         </EmptyMedia>
         <EmptyHeader>
-          <div className="text-4xl sm:text-7xl font-bold text-slate-800 mb-4">410</div>
+          <div className="text-2xl sm:text-3xl font-bold text-slate-800 mb-4">410</div>
           <EmptyTitle>Content Gone</EmptyTitle>
           <EmptyDescription>
             The content you&apos;re looking for has been permanently removed and is no longer available.
@@ -491,7 +491,7 @@ const GatewayTimeout504 = () => {
           </div>
         </EmptyMedia>
         <EmptyHeader>
-          <div className="text-4xl sm:text-7xl font-bold text-slate-800 mb-4">504</div>
+          <div className="text-2xl sm:text-3xl font-bold text-slate-800 mb-4">504</div>
           <EmptyTitle>Gateway Timeout</EmptyTitle>
           <EmptyDescription>
             The server didn&apos;t receive a timely response from another server it needed to access. Please try again.

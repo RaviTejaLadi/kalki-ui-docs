@@ -1,4 +1,4 @@
-import { SectionHeader, TableList, Div, SectionHeaderTitle, SectionHeaderSubTitle } from 'kalki-ui';
+import { SectionHeader, TableList, Div, SectionHeaderTitle } from 'kalki-ui';
 import { DocsDivider } from '@/components/shared/DocsDivider';
 import React from 'react';
 import { docs, columns, componentHierarchyCode, rows } from './data/buttonDocs';
@@ -10,9 +10,7 @@ import { IMetaData } from '@/types/metaData';
 
 const metaData: IMetaData = {
   title: 'Button',
-  description: `Button is used to perform various actions when interacted with by users. It’s one of the most common
-          interactive elements in web applications and websites. The button can trigger actions such as form
-          submissions, invoking JavaScript functions, or navigation, among other behaviors.`,
+  description: 'Trigger an action with a button.',
 };
 
 const ButtonPage: React.FC = () => {
@@ -21,7 +19,6 @@ const ButtonPage: React.FC = () => {
       <Head {...metaData} />
       <SectionHeader variant="transparent" size="sm">
         <SectionHeaderTitle className="tracking-wide">{metaData.title}</SectionHeaderTitle>
-        <SectionHeaderSubTitle className="tracking-wide">{metaData.description}</SectionHeaderSubTitle>
       </SectionHeader>
       <DocsDivider />
       <ButtonPlayground />

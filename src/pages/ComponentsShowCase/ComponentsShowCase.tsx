@@ -241,16 +241,13 @@ const ComponentsShowCase: React.FC = () => {
   }, [searchQuery]);
 
   return (
-    <div className="py-32 bg-background">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div className="py-8 sm:py-12">
+      <div className="docs-width">
         <div className="text-center">
-          <h2 className="text-4xl font-bold tracking-tight text-foreground">Component Showcase</h2>
-          <p className="mt-4 text-lg text-muted-foreground">
-            Explore the full collection of production-ready components.
-          </p>
+          <h1 className="docs-page-title">Component showcase</h1>
         </div>
 
-        <div className="mt-8 max-w-xl mx-auto">
+        <div className="mt-5 max-w-md mx-auto">
           <input
             type="search"
             placeholder="Search components by name or description..."
@@ -261,9 +258,9 @@ const ComponentsShowCase: React.FC = () => {
           />
         </div>
 
-        <div className="mt-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="mt-5 grid grid-cols-[repeat(auto-fit,minmax(min(100%,16rem),1fr))] gap-3">
           {filteredComponents.length > 0 ? (
-            filteredComponents.map((component) => <PreviewCard key={component.name} {...component} />)
+            filteredComponents.map((component) => <PreviewCard key={component.name} name={component.name} preview={component.preview} />)
           ) : (
             <p className="col-span-full text-center text-muted-foreground py-12">
               No components match &quot;{searchQuery}&quot;

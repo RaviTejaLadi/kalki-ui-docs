@@ -1,4 +1,4 @@
-import { SectionHeader, SectionHeaderTitle, SectionHeaderSubTitle } from 'kalki-ui';
+import { SectionHeader, SectionHeaderTitle } from 'kalki-ui';
 import { SyntaxHighlighter } from '@/components/shared/SyntaxHighLighter/SyntaxHighLighter';
 import { docsData } from '@/types/docsData';
 import { cn } from '@/utils';
@@ -12,7 +12,7 @@ import ComponentInstallSection from '../ComponentInstallSection';
  * @interface DocumentationRendererProps
  * @property {Array<docsData>} data - An array of documentation data objects.
  * @property {string} [className] - An optional class name for styling the component.
- * @property {string} [componentName] - When set, shows Installation + Usage.
+ * @property {string} [componentName] - When set, shows the component import.
  * @property {string} [importCode] - Optional custom import snippet for Usage.
  * @property {string} [deepImport] - Optional deep-import path (e.g. "button").
  */
@@ -26,7 +26,7 @@ interface DocumentationRendererProps {
 
 /**
  * DocumentationRenderer component renders a list of documentation items.
- * Each item includes a section header with a title and description, and preview + code.
+ * Each item includes a section header with a title, preview, and code.
  */
 const DocumentationRenderer: React.FC<DocumentationRendererProps> = ({
   data,
@@ -45,7 +45,6 @@ const DocumentationRenderer: React.FC<DocumentationRendererProps> = ({
           <div className="my-5 w-full min-w-0" key={`${item.title}-${index}`}>
             <SectionHeader variant="transparent" size="sm">
               <SectionHeaderTitle className="tracking-wide">{item.title}</SectionHeaderTitle>
-              <SectionHeaderSubTitle className="tracking-wide">{item.desc}</SectionHeaderSubTitle>
             </SectionHeader>
             <SnippetDisplay
               snippet={item.snippet}

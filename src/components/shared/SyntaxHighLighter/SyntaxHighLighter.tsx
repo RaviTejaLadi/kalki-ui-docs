@@ -20,8 +20,8 @@ interface SyntaxHighlighterProps {
 const sharedThemeSettings = {
   background: 'transparent',
   gutterBackground: 'transparent',
-  fontSize: '14px',
-  fontFamily: 'IBM Plex Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace',
+  fontSize: '12px',
+  fontFamily: 'var(--font-code)',
 } as const;
 
 export const SyntaxHighlighter: React.FC<SyntaxHighlighterProps> = ({
@@ -116,10 +116,10 @@ export const SyntaxHighlighter: React.FC<SyntaxHighlighterProps> = ({
       before:absolute before:inset-0 before:rounded-xl`}
     >
       <div className="relative">
-        <div className="absolute right-4 top-4 z-10">
+        <div className="absolute right-2 top-2 z-10">
           <Button
             onClick={handleCopy}
-            className="invisible group-hover:visible"
+            size="xs"
             variant="outline"
             title={isCopied ? 'Copied!' : 'Copy code'}
             aria-label={isCopied ? 'Copied!' : 'Copy code'}
@@ -134,7 +134,7 @@ export const SyntaxHighlighter: React.FC<SyntaxHighlighterProps> = ({
 
         <div className="relative">
           {isLoading ? (
-            <div className="flex justify-center items-center h-24">
+            <div className="flex justify-center items-center h-12">
               <Spinner variant="secondary" />
             </div>
           ) : (
@@ -152,7 +152,7 @@ export const SyntaxHighlighter: React.FC<SyntaxHighlighterProps> = ({
                 highlightActiveLine: false,
                 tabSize: 2,
               }}
-              className="text-sm p-4 font-normal"
+              className="min-w-0 py-3 pl-2 pr-12 font-normal"
               {...rest}
             />
           )}

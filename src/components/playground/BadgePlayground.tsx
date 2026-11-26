@@ -17,7 +17,7 @@ type BadgeSettings = {
 const BadgePlayground = () => {
   const [settings, setSettings] = useState<BadgeSettings>({
     variant: 'primary',
-    size: 'md',
+    size: 'sm',
     pill: false,
     withIcon: false,
   });

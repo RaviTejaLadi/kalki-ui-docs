@@ -1,4 +1,4 @@
-import { Route, Routes } from 'react-router-dom';
+import { Navigate, Route, Routes } from 'react-router-dom';
 import React, { useEffect, useState } from 'react';
 import ComponentsLayout from '@/components/Layout/ComponentsLayout/ComponentsLayout';
 
@@ -98,6 +98,7 @@ const Components = () => {
         {ROUTES.map(({ path, loader }) => (
           <Route key={path} path={path} element={<DynamicPage loader={loader} />} />
         ))}
+        <Route path="*" element={<Navigate to="/404" replace />} />
       </Route>
     </Routes>
   );

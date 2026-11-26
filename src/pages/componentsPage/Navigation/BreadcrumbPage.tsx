@@ -1,4 +1,4 @@
-import { SectionHeader, TableList, SectionHeaderTitle, SectionHeaderSubTitle } from 'kalki-ui';
+import { SectionHeader, TableList, SectionHeaderTitle } from 'kalki-ui';
 import { DocsDivider } from '@/components/shared/DocsDivider';
 import { docs, columns, rows } from './data/breadcrumbData';
 import DocumentationRenderer from '@/components/shared/DocumentationRenderer/DocumentationRenderer';
@@ -9,10 +9,6 @@ const BreadcrumbPage = () => {
     <div className="container">
       <SectionHeader variant="transparent" size="sm">
         <SectionHeaderTitle className="tracking-wide">Breadcrumb</SectionHeaderTitle>
-        <SectionHeaderSubTitle className="tracking-wide">
-          The Breadcrumb component is a navigation aid that helps users understand their current location within a
-          website&apos;s hierarchy.
-        </SectionHeaderSubTitle>
       </SectionHeader>
       <DocsDivider />
       <BreadcrumbPlayground />

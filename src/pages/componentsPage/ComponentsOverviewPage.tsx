@@ -1,14 +1,4 @@
-import {
-  SectionHeader,
-  Link,
-  Card,
-  CardContent,
-  CardDescription,
-  CardTitle,
-  CardHeader,
-  SectionHeaderTitle,
-  SectionHeaderSubTitle,
-} from 'kalki-ui';
+import { Link, Card, CardTitle, CardHeader } from 'kalki-ui';
 import { DocsDivider } from '@/components/shared/DocsDivider';
 import React, { useState, useMemo } from 'react';
 import { categorizedRoutesComponents } from '@/components/Layout/ComponentsLayout/categorizedRoutesComponents';
@@ -39,15 +29,7 @@ const ComponentsOverviewPage: React.FC = () => {
   return (
     <div className="container">
       <div className="mb-6 flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
-        <SectionHeader variant="transparent" size="sm" className="min-w-0 flex-1">
-          <SectionHeaderTitle className="tracking-wide">Components overview</SectionHeaderTitle>
-          <SectionHeaderSubTitle className="tracking-wide">
-            Every Kalki UI component available so far. Accessible, modern and easy to style UI components.
-          </SectionHeaderSubTitle>
-          <SectionHeaderSubTitle>
-            Here&apos;s a list of all the components available in the library.
-          </SectionHeaderSubTitle>
-        </SectionHeader>
+        <h1 className="docs-page-title">Components</h1>
         <div className="w-full shrink-0 lg:mt-2 lg:w-auto">
           <input
             type="search"
@@ -64,14 +46,14 @@ const ComponentsOverviewPage: React.FC = () => {
       <div className="my-3 w-full">
         {filteredCategories.length > 0 ? (
           filteredCategories.map(({ category, components, id }) => (
-            <div className="mb-10 py-4" key={id}>
+            <div className="mb-5 py-2" key={id}>
               <h2 className="font-semibold text-foreground">{category}</h2>
-              <DocsDivider className="my-5 h-[0.5px]" />
-              <div key={id} id={id} className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                {components.map(({ path, label, description, Icon }, idx) => (
+              <DocsDivider className="my-2.5 h-px" />
+              <div key={id} id={id} className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,14rem),1fr))] gap-2.5">
+                {components.map(({ path, label, Icon }, idx) => (
                   <Link key={idx} to={path}>
-                    <Card className="mb-5 h-full rounded-md border border-gray-100 transition hover:shadow-md dark:border-gray-200/10 dark:bg-background/10">
-                      <CardHeader>
+                    <Card className="h-full rounded-md border border-gray-100 transition hover:shadow-md dark:border-gray-200/10 dark:bg-background/10">
+                      <CardHeader className="p-3">
                         <div className="flex items-center gap-3 align-middle">
                           {Icon ? (
                             <Icon className="size-5 rounded border bg-background p-1 text-[var(--icon-color)] dark:border-gray-200/10 dark:bg-background/10" />
@@ -79,9 +61,6 @@ const ComponentsOverviewPage: React.FC = () => {
                           <CardTitle className="text-sm font-medium text-foreground">{label}</CardTitle>
                         </div>
                       </CardHeader>
-                      <CardContent>
-                        <CardDescription className="text-xs">{description}</CardDescription>
-                      </CardContent>
                     </Card>
                   </Link>
                 ))}

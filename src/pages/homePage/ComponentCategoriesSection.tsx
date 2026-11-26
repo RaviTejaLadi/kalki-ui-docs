@@ -1,56 +1,29 @@
-import Tabs from '@/components/common/VerticalTabs/Tabs';
-import { Link } from 'kalki-ui';
+import { ArrowUpRight } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import { categorizedRoutesComponents } from '@/components/Layout/ComponentsLayout/categorizedRoutesComponents';
-import { ChevronRight } from 'lucide-react';
 
 export default function ComponentCategoriesSection() {
   return (
-    <section className="container py-12 sm:py-16">
-      <div className="mb-8 max-w-2xl">
-        <p className="mb-2 text-xs font-semibold uppercase tracking-[0.16em] text-primary">Library</p>
-        <h2 className="text-3xl font-bold tracking-tight text-foreground">Component categories</h2>
-        <p className="mt-3 text-base text-muted-foreground">
-          Browse the catalog by category and jump straight into documentation for each component.
-        </p>
-      </div>
-
-      <div className="overflow-hidden rounded-xl border border-border/80 bg-card">
-        <Tabs defaultTab="buttons" className="rounded-none">
-          <Tabs.List title="Categories">
-            {categorizedRoutesComponents.map((category, index) => (
-              <Tabs.Trigger key={index} id={category.id} className="dark:border-border">
-                {category.category}
-              </Tabs.Trigger>
-            ))}
-          </Tabs.List>
-
-          {categorizedRoutesComponents.map((category, index) => (
-            <Tabs.Content key={index} id={category.id}>
-              <div className="mt-2 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-                {category.components.map((component, idx) => (
-                  <Link
-                    key={idx}
-                    className="rounded-lg border border-border/70 bg-background/50 p-4 transition-colors hover:border-border hover:bg-muted/40"
-                    to={component.path}
-                  >
-                    <h3 className="text-sm font-semibold text-foreground">{component.label}</h3>
-                    <p className="mt-1 text-xs leading-relaxed text-muted-foreground">{component.description}</p>
-                  </Link>
-                ))}
-              </div>
-            </Tabs.Content>
-          ))}
-        </Tabs>
-      </div>
-
-      <div className="mt-12 text-center">
-        <Link
-          to="/components-showcase"
-          className="group inline-flex items-center gap-2 rounded-lg border border-border bg-card px-6 py-3 text-sm font-medium text-foreground transition-colors hover:bg-muted/50"
-        >
-          Open components showcase
-          <ChevronRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+    <section className="docs-width py-9 sm:py-12" aria-labelledby="categories-heading">
+      <div className="mb-7 flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <h2 id="categories-heading" className="text-xl font-semibold tracking-tight">Component categories</h2>
+        </div>
+        <Link to="/components-showcase" className="docs-action docs-action-secondary">
+          Component showcase <ArrowUpRight size={16} aria-hidden="true" />
         </Link>
+      </div>
+      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        {categorizedRoutesComponents.map(({ id, category, path, components, Icon }) => (
+          <Link key={id} to={path || components[0].path} className="docs-category group">
+            <span className="docs-category-icon">{Icon && <Icon size={19} aria-hidden="true" />}</span>
+            <div className="min-w-0 flex-1">
+              <h3 className="text-sm font-semibold">{category}</h3>
+              <p className="mt-1 truncate text-xs text-muted-foreground">{components.slice(0, 3).map(({ label }) => label).join(' · ')}</p>
+            </div>
+            <ArrowUpRight size={16} aria-hidden="true" className="shrink-0 text-muted-foreground group-hover:text-[var(--docs-accent)]" />
+          </Link>
+        ))}
       </div>
     </section>
   );

@@ -1,4 +1,4 @@
-import { SectionHeader, TableList, SectionHeaderTitle, SectionHeaderSubTitle } from 'kalki-ui';
+import { SectionHeader, TableList, SectionHeaderTitle } from 'kalki-ui';
 import { DocsDivider } from '@/components/shared/DocsDivider';
 import { docs, columns, rows } from './data/headingData';
 import DocumentationRenderer from '@/components/shared/DocumentationRenderer/DocumentationRenderer';
@@ -9,10 +9,6 @@ const HeadingPage = () => {
     <div className="container">
       <SectionHeader variant="transparent" size="sm">
         <SectionHeaderTitle className="tracking-wide">Heading</SectionHeaderTitle>
-        <SectionHeaderSubTitle className="tracking-wide">
-          Headings are titles or subtitles that you want to display on a webpage.
-        </SectionHeaderSubTitle>
-        <SectionHeaderSubTitle className="tracking-wide">Headings are defined with the H1 to H6.</SectionHeaderSubTitle>
       </SectionHeader>
       <DocsDivider />
       <HeadingPlayground />

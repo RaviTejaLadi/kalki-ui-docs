@@ -1,4 +1,4 @@
-import { SectionHeader, TableList, SectionHeaderTitle, SectionHeaderSubTitle } from 'kalki-ui';
+import { SectionHeader, TableList, SectionHeaderTitle } from 'kalki-ui';
 import { DocsDivider } from '@/components/shared/DocsDivider';
 import DocumentationRenderer from '@/components/shared/DocumentationRenderer/DocumentationRenderer';
 import { docs, columns, rows } from './data/fullscreenToggleData';
@@ -20,11 +20,6 @@ const FullScreenTogglePage = () => {
     <div className="container">
       <SectionHeader variant="transparent" size="sm">
         <SectionHeaderTitle className="tracking-wide">FullScreen Toggle</SectionHeaderTitle>
-        <SectionHeaderSubTitle className="tracking-wide">
-          A Fullscreen toggle is a user interface element that, when clicked, expands the current webpage to occupy the
-          entire screen, effectively removing any browser borders or toolbars, allowing the content to be viewed
-          full-size.
-        </SectionHeaderSubTitle>
       </SectionHeader>
       <DocsDivider />
       {/* <ComponentMetaCard meta={meta} />

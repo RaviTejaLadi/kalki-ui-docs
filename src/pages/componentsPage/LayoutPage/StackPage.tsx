@@ -4,26 +4,16 @@ import {
   Div,
   Heading,
   SectionHeaderTitle,
-  SectionHeaderSubTitle,
-  UnOrderedList,
-  UnOrderedListItem,
 } from 'kalki-ui';
 import { DocsDivider } from '@/components/shared/DocsDivider';
 import DocumentationRenderer from '@/components/shared/DocumentationRenderer/DocumentationRenderer';
-import { docs, columns, stackProps, stackItemProps, additionalNotes } from './data/stackData';
+import { docs, columns, stackProps, stackItemProps } from './data/stackData';
 import StackPlayground from '@/components/playground/StackPlayground';
 const StackPage = () => {
   return (
     <div className="container">
       <SectionHeader variant="transparent" size="sm">
         <SectionHeaderTitle className="tracking-wide">Stack</SectionHeaderTitle>
-        <SectionHeaderSubTitle className="tracking-wide">
-          {additionalNotes.map((note, index) => (
-            <UnOrderedList key={index}>
-              <UnOrderedListItem className="text-muted-foreground">{note}</UnOrderedListItem>
-            </UnOrderedList>
-          ))}
-        </SectionHeaderSubTitle>
       </SectionHeader>
       <DocsDivider />
       <StackPlayground />

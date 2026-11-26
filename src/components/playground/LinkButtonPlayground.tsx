@@ -18,7 +18,7 @@ type LinkButtonSettings = {
 const LinkButtonPlayground = () => {
   const [settings, setSettings] = useState<LinkButtonSettings>({
     variant: 'primary',
-    size: 'md',
+    size: 'sm',
     raised: false,
     rounded: false,
     withIcon: true,

@@ -5,7 +5,7 @@ module.exports = {
   theme: {
     container: {
       center: true,
-      padding: '1.5rem',
+      padding: { DEFAULT: '0.875rem', sm: '1.25rem', lg: '1.5rem' },
       screens: {
         xs: '475px',
         sm: '640px',
@@ -29,8 +29,8 @@ module.exports = {
     },
     extend: {
       fontFamily: {
-        sans: ['"Plus Jakarta Sans"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
-        mono: ['"IBM Plex Mono"', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
+        sans: ['var(--font-ui)'],
+        mono: ['var(--font-code)'],
       },
       colors: {
         border: 'hsl(var(--border) / <alpha-value>)',

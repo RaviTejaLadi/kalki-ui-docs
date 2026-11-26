@@ -1,4 +1,4 @@
-import { SectionHeader, TableList, Div, Heading, SectionHeaderTitle, SectionHeaderSubTitle, Code } from 'kalki-ui';
+import { SectionHeader, TableList, Div, Heading, SectionHeaderTitle } from 'kalki-ui';
 import { DocsDivider } from '@/components/shared/DocsDivider';
 import { docs, columns, rows, bannerSubTitleRows, bannerTitleRows } from './data/bannerData';
 import DocumentationRenderer from '@/components/shared/DocumentationRenderer/DocumentationRenderer';
@@ -8,13 +8,6 @@ const BannerPage = () => {
     <div className="container">
       <SectionHeader variant="transparent" size="sm">
         <SectionHeaderTitle className="tracking-wide">Banner</SectionHeaderTitle>
-        <SectionHeaderSubTitle className="tracking-wide">
-          The <Code>Banner</Code> component is a versatile UI element designed to display prominent messages with
-          optional titles, subtitles, and images. It supports adaptable light/dark styling automatically and exposes a
-          <Code>size</Code> prop for spacing and typography control. The component is highly customizable, offering
-          properties to adjust its appearance and behavior. This makes it suitable for a wide range of use cases, from
-          simple informational banners to more complex promotional displays.
-        </SectionHeaderSubTitle>
       </SectionHeader>
       <DocsDivider />
       <BannerPlayground />

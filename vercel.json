@@ -1,11 +1,6 @@
 {
-  "routes": [
-    {
-      "handle": "filesystem"
-    },
-    {
-      "src": "/.*",
-      "dest": "/index.html"
-    }
+  "cleanUrls": true,
+  "redirects": [
+    { "source": "/components/model", "destination": "/components/modal", "permanent": true }
   ]
 }

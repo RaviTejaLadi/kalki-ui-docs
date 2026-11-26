@@ -24,7 +24,8 @@ import './styles/index.css';
 import './styles/base.css';
 import './styles/common.css';
 import './styles/key-frames.css';
-import "kalki-ui/styles.css";
+import 'kalki-ui/styles.css';
+import './styles/docs.css';
 import { ToastProvider, ToastContainer } from 'kalki-ui-toast';
 
 
@@ -40,3 +41,4 @@ ReactDOM.createRoot(rootElement).render(
     </ToastProvider>
   </React.StrictMode>
 );
+

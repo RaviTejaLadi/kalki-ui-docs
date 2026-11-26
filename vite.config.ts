@@ -2,6 +2,7 @@ import { defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 import tsconfigPaths from 'vite-tsconfig-paths';
 import * as path from 'path';
+import { seoPages } from './scripts/seoPages';
 
 /**
  * Vite 2 serves react/jsx-runtime.js as a native ESM module, but that file is
@@ -46,7 +47,7 @@ export const jsxDEV = jsx;
 }
 
 export default defineConfig({
-  plugins: [esmJsxRuntime(), react(), tsconfigPaths()],
+  plugins: [esmJsxRuntime(), react(), tsconfigPaths(), seoPages()],
   resolve: {
     alias: {
       '@': path.resolve(__dirname, './src'),
@@ -54,6 +55,7 @@ export default defineConfig({
     },
     dedupe: ['react', 'react-dom'],
   },
+  publicDir: 'Public',
   optimizeDeps: {
     exclude: ['kalki-ui'],
   },

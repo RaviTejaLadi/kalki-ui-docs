@@ -1,4 +1,4 @@
-import { SectionHeader, TableList, Heading, Div, SectionHeaderTitle, SectionHeaderSubTitle } from 'kalki-ui';
+import { SectionHeader, TableList, Heading, Div, SectionHeaderTitle } from 'kalki-ui';
 import { DocsDivider } from '@/components/shared/DocsDivider';
 import {
   docs,
@@ -17,9 +17,6 @@ const CardsPage = () => {
     <div className="container">
       <SectionHeader variant="transparent" size="sm">
         <SectionHeaderTitle className="tracking-wide">Card</SectionHeaderTitle>
-        <SectionHeaderSubTitle className="tracking-wide">
-          A flexible container for grouping related content with header, body, and footer regions.
-        </SectionHeaderSubTitle>
       </SectionHeader>
       <DocsDivider />
       <CardsPlayground />

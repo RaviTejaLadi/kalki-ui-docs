@@ -1,4 +1,4 @@
-import { SectionHeader, TableList, Heading, Div, SectionHeaderTitle, SectionHeaderSubTitle } from 'kalki-ui';
+import { SectionHeader, TableList, Heading, Div, SectionHeaderTitle } from 'kalki-ui';
 import { DocsDivider } from '@/components/shared/DocsDivider';
 import {
   docs,
@@ -16,9 +16,6 @@ const CarouselPage = () => {
     <div className="container">
       <SectionHeader variant="transparent" size="sm">
         <SectionHeaderTitle className="tracking-wide">Carousel</SectionHeaderTitle>
-        <SectionHeaderSubTitle className="tracking-wide">
-          The Carousel component is a reusable React component that displays a set of slides with navigation controls.
-        </SectionHeaderSubTitle>
       </SectionHeader>
       <DocsDivider />
       <CarouselPlayground />

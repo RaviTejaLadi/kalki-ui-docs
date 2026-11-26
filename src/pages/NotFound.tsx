@@ -18,7 +18,7 @@ export default function NotFoundScreen() {
       <main className="grid min-h-full place-items-center bg-background px-6 py-24 sm:py-32 lg:px-8">
         <div className="text-center">
           <p className="text-base font-semibold text-indigo-600">404</p>
-          <h1 className="mt-4 text-balance text-5xl font-semibold tracking-tight text-foreground sm:text-7xl">
+          <h1 className="mt-4 text-balance text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
             Page not found
           </h1>
           <p className="mt-6 text-pretty text-lg font-medium text-muted-foreground sm:text-xl/8">

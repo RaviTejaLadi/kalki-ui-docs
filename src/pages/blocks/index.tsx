@@ -1,4 +1,4 @@
-import { Route, Routes } from 'react-router-dom';
+import { Navigate, Route, Routes } from 'react-router-dom';
 import React from 'react';
 import HeroSectionPage from './HeroSectionPage/HeroSectionPage';
 import BlocksLayout from '@/components/Layout/BlocksLayout/BlocksLayout';
@@ -25,6 +25,7 @@ const Blocks = () => {
         {ROUTES.map(({ path, Component }: RouteConfig) => (
           <Route key={path} path={path} element={<Component />} />
         ))}
+        <Route path="*" element={<Navigate to="/404" replace />} />
       </Route>
     </Routes>
   );

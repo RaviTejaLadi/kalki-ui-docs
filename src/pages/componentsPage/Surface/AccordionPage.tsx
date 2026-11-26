@@ -1,4 +1,4 @@
-import { SectionHeader, TableList, Div, Heading, SectionHeaderTitle, SectionHeaderSubTitle } from 'kalki-ui';
+import { SectionHeader, TableList, Div, Heading, SectionHeaderTitle } from 'kalki-ui';
 import { DocsDivider } from '@/components/shared/DocsDivider';
 import {
   docs,
@@ -15,10 +15,6 @@ const AccordionPage = () => {
     <div className="container">
       <SectionHeader variant="transparent" size="sm">
         <SectionHeaderTitle className="tracking-wide">Accordion</SectionHeaderTitle>
-        <SectionHeaderSubTitle className="tracking-wide">
-          An accordion is a vertically stacked list of items where each item can be expanded or collapsed to reveal or
-          hide content. It allows users to manage and navigate large amounts of information within a limited space.
-        </SectionHeaderSubTitle>
       </SectionHeader>
       <DocsDivider />
       <AccordionPlayground />

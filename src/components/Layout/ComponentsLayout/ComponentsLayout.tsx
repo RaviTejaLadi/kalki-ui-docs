@@ -29,7 +29,7 @@ export const AppSideBar = ({ className, onNavigate }: { className?: string; onNa
       return categorizedRoutesComponents;
     }
 
-    const query = searchQuery.toLowerCase();
+    const query = searchQuery.trim().toLowerCase();
     return categorizedRoutesComponents
       .map((category) => ({
         ...category,
@@ -56,6 +56,9 @@ export const AppSideBar = ({ className, onNavigate }: { className?: string; onNa
         </div>
         <SidebarGroup>
           <SidebarGroupLabel>Components</SidebarGroupLabel>
+          {filteredCategories.length === 0 && (
+            <p role="status" className="px-3 py-2 text-sm text-muted-foreground">No matching components.</p>
+          )}
           {filteredCategories.map(({ category, components, path, Icon }) => (
             <SidebarGroupContent key={path}>
               <SidebarMenuSub defaultOpen>
@@ -77,13 +80,14 @@ export const AppSideBar = ({ className, onNavigate }: { className?: string; onNa
                   const isActive = location.pathname === path;
                   return (
                     <SidebarMenuSubItem
+                      aria-current={isActive ? 'page' : undefined}
                       key={path}
                       to={path}
                       onClick={onNavigate}
                       icon={Icon ? <Icon className="size-4 text-[var(--icon-color)]" /> : null}
                       className={cn(
                         'hover:bg-muted/70 dark:hover:bg-muted/40',
-                        isActive && 'border border-border bg-muted font-medium text-foreground shadow-none'
+                        isActive && 'bg-[var(--docs-wash)] font-semibold text-[var(--docs-accent)] shadow-none'
                       )}
                     >
                       {label}
@@ -117,12 +121,12 @@ export default function ComponentsLayout() {
 
   return (
     <div className="flex min-h-[calc(100vh-3.5rem)] w-full overflow-x-hidden">
-      <aside className="fixed top-14 left-0 z-30 hidden h-[calc(100vh-3.5rem)] w-[20rem] border-r border-border/60 bg-background md:block">
+      <aside aria-label="Component documentation" className="fixed top-14 left-0 z-30 hidden h-[calc(100vh-3.5rem)] w-56 border-r border-border bg-card lg:block">
         <AppSideBar className="h-full" />
       </aside>
 
-      <main className="ml-0 w-full min-w-0 flex-1 overflow-x-hidden md:ml-[20rem]">
-        <div className="sticky top-14 z-20 flex items-center gap-2 border-b border-border/60 bg-background/95 px-4 py-2 backdrop-blur md:hidden">
+      <div className="ml-0 w-full min-w-0 flex-1 overflow-x-hidden lg:ml-56">
+        <div className="flex items-center gap-2 border-b border-border/60 bg-background/95 px-4 py-2 backdrop-blur lg:hidden">
           <Sheet open={mobileNavOpen} onOpenChange={setMobileNavOpen}>
             <SheetTrigger asChild>
               <Button variant="outline" size="xs" aria-label="Open components menu">
@@ -140,10 +144,10 @@ export default function ComponentsLayout() {
             </SheetContent>
           </Sheet>
         </div>
-        <div className="py-4 md:py-6">
+        <div className="docs-component-content py-3 sm:py-5">
           <Outlet />
         </div>
-      </main>
+      </div>
     </div>
   );
 }

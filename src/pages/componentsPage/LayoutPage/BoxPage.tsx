@@ -1,4 +1,4 @@
-import { Code, SectionHeader, TableList, SectionHeaderTitle, SectionHeaderSubTitle } from 'kalki-ui';
+import { SectionHeader, TableList, SectionHeaderTitle } from 'kalki-ui';
 import { DocsDivider } from '@/components/shared/DocsDivider';
 import DocumentationRenderer from '@/components/shared/DocumentationRenderer/DocumentationRenderer';
 import { docs, columns, rows } from './data/boxData';
@@ -20,14 +20,6 @@ const BoxPage = () => {
       <Head {...metaData} />
       <SectionHeader variant="transparent" size="sm">
         <SectionHeaderTitle className="tracking-wide">{metaData.title}</SectionHeaderTitle>
-        <SectionHeaderSubTitle className="tracking-wide">
-          The <Code variant="light">Box</Code> component is a versatile container that provides several customization
-          options, including <Code variant="light">size</Code> ,<Code variant="light">padding</Code>,
-          <Code variant="light">margin</Code> ,<Code variant="light">elevation (box-shadow)</Code> ,{' '}
-          <Code variant="light">border radius</Code>, <Code variant="light">border styles</Code> , and{' '}
-          <Code variant="light">colors</Code> . It can be used to create consistent and styled containers across your
-          application.
-        </SectionHeaderSubTitle>
       </SectionHeader>
       <DocsDivider />
       <BoxPlayground />

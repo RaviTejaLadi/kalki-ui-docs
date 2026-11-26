@@ -17,7 +17,7 @@ type ToggleSettings = {
 const TogglePlayground = () => {
   const [settings, setSettings] = useState<ToggleSettings>({
     variant: 'default',
-    size: 'md',
+    size: 'sm',
     pressed: false,
     disabled: false,
   });

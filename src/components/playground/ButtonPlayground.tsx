@@ -20,7 +20,7 @@ type ButtonSettings = {
 const ButtonPlayground = () => {
   const [settings, setSettings] = useState<ButtonSettings>({
     variant: 'primary',
-    size: 'md',
+    size: 'sm',
     raised: false,
     rounded: false,
     disabled: false,

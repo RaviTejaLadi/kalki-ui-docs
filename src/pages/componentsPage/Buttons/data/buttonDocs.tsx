@@ -19,7 +19,7 @@ import BasicButton from '../examples/Button/BasicButton';
 export const docs: docsData[] = [
   {
     title: 'Basic Button',
-    desc: 'This example demonstrates the most basic usage of the Button component with default properties.',
+    desc: '',
     code: `
 import { Button } from "kalki-ui";
 import { useToast } from "kalki-ui-toast";
@@ -45,7 +45,7 @@ export default BasicButton;
   },
   {
     title: 'Button Variants',
-    desc: 'This example shows different variants of the Button component.',
+    desc: '',
     code: `
 import { Button, Box, ButtonIcon } from "kalki-ui";
 
@@ -99,7 +99,7 @@ export default function ButtonVariants() {
   },
   {
     title: 'Button Sizes',
-    desc: 'This example demonstrates different sizes of the Button component.',
+    desc: '',
     code: `
 import { Button, Box } from "kalki-ui";
 
@@ -123,7 +123,7 @@ export default function ButtonSizes() {
   },
   {
     title: 'Raised Button',
-    desc: 'This example shows how to create a raised button with a shadow effect.',
+    desc: '',
     code: `
 import { Button } from "kalki-ui";
 
@@ -143,7 +143,7 @@ export default function RaisedButton() {
   },
   {
     title: 'Rounded Button',
-    desc: 'This example demonstrates how to create a button with rounded corners.',
+    desc: '',
     code: `
 import { Button } from "kalki-ui";
 
@@ -163,7 +163,7 @@ export default function RoundedButton() {
   },
   {
     title: 'Disabled Button',
-    desc: 'This example shows a disabled button.',
+    desc: '',
     code: `
 import { Button } from "kalki-ui";
 
@@ -202,7 +202,7 @@ export default function ButtonWithIconAndText() {
   },
   {
     title: 'Custom Styled Button',
-    desc: 'This example shows how to apply custom styles to the Button component.',
+    desc: '',
     code: `
 import { Button, ButtonText } from "kalki-ui";
 
@@ -224,7 +224,7 @@ export default function CustomStyledButton() {
   },
   {
     title: 'Button with Icon and Label',
-    desc: 'Icon buttons across variants with a matching label.',
+    desc: '',
     code: `
 import { Button, Box, ButtonIcon, ButtonText } from "kalki-ui";
 import {

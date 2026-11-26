@@ -4,9 +4,6 @@ import {
   Div,
   Heading,
   SectionHeaderTitle,
-  SectionHeaderSubTitle,
-  UnOrderedList,
-  UnOrderedListItem,
 } from 'kalki-ui';
 import { DocsDivider } from '@/components/shared/DocsDivider';
 import {
@@ -33,13 +30,6 @@ const TagPage = () => {
       <Head {...metaData} />
       <SectionHeader variant="transparent" size="sm">
         <SectionHeaderTitle className="tracking-wide">{metaData.title}</SectionHeaderTitle>
-        <SectionHeaderSubTitle>
-          {additionalNotes.map((note, index) => (
-            <UnOrderedList key={index}>
-              <UnOrderedListItem className="text-muted-foreground tracking-wide">{note}</UnOrderedListItem>
-            </UnOrderedList>
-          ))}
-        </SectionHeaderSubTitle>
       </SectionHeader>
       <DocsDivider />
       <TagPlayground />

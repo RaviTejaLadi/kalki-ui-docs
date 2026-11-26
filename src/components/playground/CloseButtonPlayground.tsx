@@ -14,7 +14,7 @@ type ButtonSettings = {
 const CloseButtonPlayground = () => {
   const [settings, setSettings] = useState<ButtonSettings>({
     variant: 'light',
-    size: 'md',
+    size: 'sm',
     disabled: false,
   });
 

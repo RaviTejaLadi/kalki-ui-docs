@@ -29,7 +29,7 @@ const HeroSectionOne = () => {
         </Link>
         <Heading
           as="h1"
-          className="mb-4 text-4xl font-extrabold tracking-tight leading-none text-gray-900 md:text-5xl lg:text-6xl dark:text-white"
+          className="mb-4 text-xl font-bold tracking-tight leading-tight text-gray-900 sm:text-3xl dark:text-white"
         >
           We invest in the world’s potential
         </Heading>
@@ -157,7 +157,7 @@ const HeroSectionTwo = () => {
         <Div className="mr-auto place-self-center lg:col-span-7">
           <Heading
             as="h1"
-            className="max-w-2xl mb-4 text-4xl font-extrabold tracking-wide leading-none md:text-5xl xl:text-6xl dark:text-white"
+            className="max-w-2xl mb-4 text-xl font-bold tracking-tight leading-tight sm:text-3xl dark:text-white"
           >
             Payments tool for software companies
           </Heading>
@@ -212,7 +212,7 @@ const HeroSectionThree = () => {
             <span> Design is out now! </span>
           </Badge>
 
-          <div className="max-w-screen-md mx-auto text-center text-4xl md:text-6xl font-bold dark:text-white">
+          <div className="max-w-screen-md mx-auto text-center text-xl sm:text-3xl font-bold dark:text-white">
             <h1>
               Experience the
               <span className="text-transparent px-2 bg-gradient-to-r from-[#D247BF] to-primary bg-clip-text">
@@ -307,7 +307,7 @@ const HeroSectionFour = ({
                 <ArrowUpRight className="ml-2 size-4" />
               </Badge>
             )}
-            <h1 className="my-6 text-4xl font-bold text-pretty text-foreground lg:text-6xl">{heading}</h1>
+            <h1 className="my-6 text-xl font-bold text-pretty text-foreground sm:text-3xl">{heading}</h1>
             <p className="mb-8 max-w-xl text-muted-foreground lg:text-xl">{description}</p>
             <div className="flex w-full flex-col justify-center gap-2 sm:flex-row lg:justify-start">
               {buttons.primary && <Button className="w-full sm:w-auto">{buttons.primary.text}</Button>}
@@ -345,7 +345,7 @@ const HeroSectionFive = () => {
         <div className="container">
           <div className="mx-auto flex max-w-5xl flex-col items-center">
             <div className="z-10 items-center text-center">
-              <h1 className="mb-6 text-3xl font-semibold text-pretty text-foreground sm:mb-8 sm:text-4xl lg:text-7xl">Build faster with Kalki UI blocks</h1>
+              <h1 className="mb-6 text-xl font-semibold text-pretty text-foreground sm:mb-8 sm:text-3xl">Build faster with Kalki UI blocks</h1>
               <p className="mx-auto max-w-screen-md text-muted-foreground lg:text-xl">
                 Lorem ipsum dolor sit amet consectetur adipisicing elit. Elig doloremque mollitia fugiat omnis! Porro
                 facilis quo animi consequatur. Explicabo.

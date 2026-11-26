@@ -1,4 +1,4 @@
-import { SectionHeader, TableList, Div, Heading, SectionHeaderTitle, SectionHeaderSubTitle } from 'kalki-ui';
+import { SectionHeader, TableList, Div, Heading, SectionHeaderTitle } from 'kalki-ui';
 import { DocsDivider } from '@/components/shared/DocsDivider';
 import DocumentationRenderer from '@/components/shared/DocumentationRenderer/DocumentationRenderer';
 import { docs, columns, rows, textHighlighterTextRows } from './data/textHighlighterData';
@@ -8,10 +8,6 @@ const TextHighlighterPage = () => {
     <div className="container">
       <SectionHeader variant="transparent" size="sm">
         <SectionHeaderTitle className="tracking-wide">Text Highlighting</SectionHeaderTitle>
-        <SectionHeaderSubTitle className="tracking-wide">
-          The TextHighlighter component allows you to highlight specific words or phrases within a text passage. This is
-          useful for drawing attention to important information or for creating interactive text elements.
-        </SectionHeaderSubTitle>
       </SectionHeader>
       <DocsDivider />
       <TextHighlighterPlayground />

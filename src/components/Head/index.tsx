@@ -1,29 +1,34 @@
-import { IMetaData } from '@/types/metaData';
 import { Helmet } from 'react-helmet-async';
+import { useLocation } from 'react-router-dom';
+import { canonicalPath, siteDescription, siteName, siteOrigin, socialImage } from '@/seo';
+import { routeMetadata } from '@/routeMetadata';
+import { IMetaData } from '@/types/metaData';
 
-/**
- * Head component is responsible for setting up the SEO metadata for the page.
- * It uses the `react-helmet` library to manage the document head.
- *
- * @component
- * @param {Object} props - The properties object.
- * @param {string} props.title - The title of the page.
- * @param {string} [props.description] - The description of the page. If not provided, a default description is used.
- *
- * @example
- * <Head title="Home Page" description="Welcome to the home page" />
- *
- * @returns {JSX.Element} The Helmet component with the SEO metadata.
- */
+export default function Head({ title, description }: Partial<IMetaData>) {
+  const { pathname } = useLocation();
+  const path = canonicalPath(pathname);
+  const page = routeMetadata.get(path);
+  const pageTitle = `${title || page?.title || 'Documentation'} | ${siteName}`;
+  const summary = description?.replace(/\s+/g, ' ').trim() || page?.description || siteDescription;
+  const url = siteOrigin + path;
 
-export default function Head({ title, description }: IMetaData) {
   return (
     <Helmet>
-      <title>{title} | Kalki UI</title>
-      <meta name="description" content={description} />
-      <meta property="og:title" content={title} />
-      <meta property="og:description" content={description} />
-      <meta name="robots" content="noindex" />
+      <title>{pageTitle}</title>
+      <meta name="description" content={summary} />
+      {path === '/404' ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={url} />}
+      <meta property="og:type" content="website" />
+      <meta property="og:site_name" content={siteName} />
+      <meta property="og:title" content={pageTitle} />
+      <meta property="og:description" content={summary} />
+      <meta property="og:url" content={url} />
+      <meta property="og:image" content={socialImage} />
+      <meta property="og:image:alt" content="Kalki UI logo" />
+      <meta name="twitter:card" content="summary" />
+      <meta name="twitter:title" content={pageTitle} />
+      <meta name="twitter:description" content={summary} />
+      <meta name="twitter:image" content={socialImage} />
+      <meta name="twitter:image:alt" content="Kalki UI logo" />
     </Helmet>
   );
 }
