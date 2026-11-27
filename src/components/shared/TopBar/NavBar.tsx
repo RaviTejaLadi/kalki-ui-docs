@@ -2,6 +2,7 @@ import { Github, Menu } from 'lucide-react';
 import { Link, NavLink } from 'react-router-dom';
 import { Sheet, SheetClose, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@/components/schadcn/sheet';
 import Logo from './Logo';
+import { DocsSearch } from './DocsSearch';
 import { ThemeToggle } from './ThemeToggle';
 
 const menu = [
@@ -20,6 +21,7 @@ export function Navbar() {
           {menu.map(({ title, url }) => <NavLink key={url} to={url} className="docs-nav-link">{title}</NavLink>)}
         </nav>
         <div className="ml-auto flex items-center gap-1">
+          <DocsSearch />
           <ThemeToggle />
           <a className="docs-icon" href="https://github.com/RaviTejaLadi/kalki-ui" target="_blank" rel="noopener noreferrer" aria-label="Kalki UI on GitHub">
             <Github size={18} aria-hidden="true" />
@@ -45,3 +47,4 @@ export function Navbar() {
     </header>
   );
 }
+

@@ -4,13 +4,13 @@ import { categorizedRoutesComponents } from '@/components/Layout/ComponentsLayou
 
 export default function ComponentCategoriesSection() {
   return (
-    <section className="docs-width py-9 sm:py-12" aria-labelledby="categories-heading">
+    <section className="docs-width border-t border-border py-9 sm:py-12" aria-labelledby="categories-heading">
       <div className="mb-7 flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h2 id="categories-heading" className="text-xl font-semibold tracking-tight">Component categories</h2>
+          <h2 id="categories-heading" className="text-2xl font-semibold tracking-tight sm:text-3xl">Component categories</h2>
         </div>
-        <Link to="/components-showcase" className="docs-action docs-action-secondary">
-          Component showcase <ArrowUpRight size={16} aria-hidden="true" />
+        <Link to="/components" className="docs-action docs-action-secondary">
+          Browse all components <ArrowUpRight size={16} aria-hidden="true" />
         </Link>
       </div>
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
@@ -28,3 +28,4 @@ export default function ComponentCategoriesSection() {
     </section>
   );
 }
+

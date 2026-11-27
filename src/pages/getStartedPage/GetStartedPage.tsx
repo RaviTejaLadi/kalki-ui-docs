@@ -12,6 +12,7 @@ const GetStarted: React.FC = () => {
       <Head title="Quick start" />
       <header className="mb-9 border-b border-border pb-7">
         <h1 className="docs-page-title">Quick start</h1>
+        <p className="mt-3 text-muted-foreground">Install Kalki UI and render your first component.</p>
       </header>
 
       <Stepper>
@@ -60,3 +61,4 @@ const GetStarted: React.FC = () => {
 };
 
 export default GetStarted;
+
