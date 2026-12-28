@@ -5,7 +5,7 @@ import PlaygroundShell, { OptionGroup } from './PlaygroundShell';
 const INDENTATIONS = ['2', '4', '8'] as const;
 const SAMPLE_DATA = {
   project: 'Kalki UI',
-  version: '3.1.2',
+  version: '3.2.3',
   features: ['components', 'themes', 'accessibility'],
   settings: { mode: 'dark', responsive: true },
 };
@@ -16,7 +16,7 @@ const JsonViewerPlayground = () => {
   const generateCode = () => `<JsonViewer
   data={{
     project: "Kalki UI",
-    version: "3.1.2",
+    version: "3.2.3",
     features: ["components", "themes", "accessibility"],
     settings: { mode: "dark", responsive: true },
   }}

@@ -55,7 +55,7 @@ The dev server starts at `http://localhost:8847`.
 This repo depends on the published npm package:
 
 ```json
-"kalki-ui": "^3.2.2"
+"kalki-ui": "^3.2.3"
 ```
 
 Do **not** leave `"kalki-ui": "file:../kalki-ui"` committed on `main`, because Vercel builds this repository standalone without the sibling `kalki-ui` directory. When testing local unpublished changes in a monorepo:
@@ -111,7 +111,7 @@ npm run build
 
 ## Tech Stack
 
-- **Library**: [`kalki-ui`](https://www.npmjs.com/package/kalki-ui) (`^3.2.2`)
+- **Library**: [`kalki-ui`](https://www.npmjs.com/package/kalki-ui) (`^3.2.3`)
 - **Framework**: React 18, TypeScript 5, React Router 6
 - **Build**: Vite 2 + custom ESM `jsx-runtime` shim + SEO route plugin
 - **Styling**: Tailwind CSS 3 + scoped prebuilt `kalki-ui/styles.css` + macOS vibrancy CSS
