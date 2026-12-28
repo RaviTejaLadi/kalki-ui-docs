@@ -62,6 +62,7 @@ interface ErrorBoundaryProps {
   children: React.ReactNode;
   onError?: (error: Error, errorInfo: ErrorInfo) => void;
   fallback?: React.ReactNode;
+  resetKey?: string;
 }
 
 /**
@@ -69,10 +70,12 @@ interface ErrorBoundaryProps {
  *
  * @property {boolean} hasError - Indicates whether an error has been encountered.
  * @property {ErrorDetails} [error] - Optional details about the encountered error.
+ * @property {boolean} [isReloading] - True while a one-shot reload is in progress for a stale chunk.
  */
 interface ErrorBoundaryState {
   hasError: boolean;
   error?: ErrorDetails;
+  isReloading?: boolean;
 }
 
 export type { ErrorLocation, ParsedError, ErrorDetails, ErrorBoundaryProps, ErrorBoundaryState };

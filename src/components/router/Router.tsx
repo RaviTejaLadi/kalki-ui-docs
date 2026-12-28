@@ -1,4 +1,4 @@
-import { BrowserRouter, RouteObject, useRoutes, Navigate } from 'react-router-dom';
+import { BrowserRouter, RouteObject, useLocation, useRoutes, Navigate } from 'react-router-dom';
 import { lazy, Suspense } from 'react';
 import Loading from '@/components/shared/Loading';
 import ErrorBoundary from '../Error/ErrorBoundary';
@@ -59,13 +59,20 @@ const AppRoutes = () => {
   return useRoutes(routes);
 };
 
+const RoutedBoundary = () => {
+  const { pathname } = useLocation();
+  return (
+    <ErrorBoundary resetKey={pathname}>
+      <AppRoutes />
+    </ErrorBoundary>
+  );
+};
+
 const Router = () => {
   return (
     <BrowserRouter>
       <Suspense fallback={<Loading />}>
-        <ErrorBoundary>
-          <AppRoutes />
-        </ErrorBoundary>
+        <RoutedBoundary />
       </Suspense>
     </BrowserRouter>
   );

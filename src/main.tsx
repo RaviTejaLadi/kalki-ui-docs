@@ -27,6 +27,16 @@ import './styles/key-frames.css';
 import 'kalki-ui/styles.css';
 import './styles/docs.css';
 import { ToastProvider, ToastContainer } from 'kalki-ui-toast';
+import { attemptChunkReload, clearChunkReloadFlag } from './components/Error/chunkRecovery';
+
+clearChunkReloadFlag();
+
+// Recover gracefully from stale hashed chunk URLs after a new deploy or rebuild.
+window.addEventListener('vite:preloadError', (event) => {
+  if (attemptChunkReload()) {
+    event.preventDefault();
+  }
+});
 
 const rootElement = document.getElementById('root');
 if (!rootElement) throw new Error('Failed to find the root element');
