@@ -28,8 +28,6 @@ import 'kalki-ui/styles.css';
 import './styles/docs.css';
 import { ToastProvider, ToastContainer } from 'kalki-ui-toast';
 
-
-
 const rootElement = document.getElementById('root');
 if (!rootElement) throw new Error('Failed to find the root element');
 
@@ -41,4 +39,3 @@ ReactDOM.createRoot(rootElement).render(
     </ToastProvider>
   </React.StrictMode>
 );
-

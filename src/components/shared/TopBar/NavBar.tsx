@@ -8,36 +8,64 @@ import { ThemeToggle } from './ThemeToggle';
 const menu = [
   { title: 'Get started', url: '/get-started' },
   { title: 'Components', url: '/components' },
+  { title: 'Showcase', url: '/components-showcase' },
   { title: 'Blocks', url: '/blocks' },
   { title: 'Colors', url: '/colors' },
 ];
 
 export function Navbar() {
   return (
-    <header className="docs-header border-b border-border">
-      <div className="docs-width flex h-14 items-center gap-6 lg:gap-10">
-        <Link to="/" className="shrink-0 rounded-md" aria-label="Kalki UI home"><Logo /></Link>
-        <nav aria-label="Main navigation" className="hidden items-center gap-1 md:flex">
-          {menu.map(({ title, url }) => <NavLink key={url} to={url} className="docs-nav-link">{title}</NavLink>)}
+    <header className="docs-header border-b border-border/80">
+      <div className="docs-width flex h-14 items-center gap-5 lg:gap-8">
+        <Link to="/" className="shrink-0 rounded-md" aria-label="Kalki UI home">
+          <Logo />
+        </Link>
+        <nav aria-label="Main navigation" className="hidden items-center gap-0.5 md:flex">
+          {menu.map(({ title, url }) => (
+            <NavLink key={url} to={url} className="docs-nav-link">
+              {title}
+            </NavLink>
+          ))}
         </nav>
-        <div className="ml-auto flex items-center gap-1">
+        <div className="ml-auto flex items-center gap-1.5">
           <DocsSearch />
           <ThemeToggle />
-          <a className="docs-icon" href="https://github.com/RaviTejaLadi/kalki-ui" target="_blank" rel="noopener noreferrer" aria-label="Kalki UI on GitHub">
-            <Github size={18} aria-hidden="true" />
+          <a
+            className="docs-icon"
+            href="https://github.com/RaviTejaLadi/kalki-ui"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Kalki UI on GitHub"
+          >
+            <Github size={17} aria-hidden="true" />
           </a>
           <div className="md:hidden">
             <Sheet>
               <SheetTrigger asChild>
-                <button type="button" className="docs-icon" aria-label="Open main menu"><Menu size={20} aria-hidden="true" /></button>
+                <button type="button" className="docs-icon" aria-label="Open main menu">
+                  <Menu size={18} aria-hidden="true" />
+                </button>
               </SheetTrigger>
               <SheetContent className="w-[min(100vw,20rem)]">
-                <SheetHeader><SheetTitle>Navigation</SheetTitle></SheetHeader>
-                <nav aria-label="Main navigation" className="mt-5 grid gap-1">
+                <SheetHeader>
+                  <SheetTitle>Navigation</SheetTitle>
+                </SheetHeader>
+                <nav aria-label="Mobile main navigation" className="mt-5 grid gap-1">
                   {menu.map(({ title, url }) => (
-                    <SheetClose key={url} asChild><NavLink to={url} className="docs-nav-link">{title}</NavLink></SheetClose>
+                    <SheetClose key={url} asChild>
+                      <NavLink to={url} className="docs-nav-link">
+                        {title}
+                      </NavLink>
+                    </SheetClose>
                   ))}
-                  <a className="docs-nav-link" href="https://github.com/RaviTejaLadi/kalki-ui" target="_blank" rel="noopener noreferrer">GitHub</a>
+                  <a
+                    className="docs-nav-link"
+                    href="https://github.com/RaviTejaLadi/kalki-ui"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    GitHub
+                  </a>
                 </nav>
               </SheetContent>
             </Sheet>
@@ -47,4 +75,3 @@ export function Navbar() {
     </header>
   );
 }
-

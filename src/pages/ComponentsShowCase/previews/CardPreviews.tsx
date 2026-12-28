@@ -4,7 +4,7 @@ import { sampleDog2 } from '@/assets/samples';
 
 export const CardPreviews = {
   basic: (
-    <Card className="bg-white">
+    <Card>
       <CardHeader>
         <div className="flex items-center gap-4">
           <img src={sampleDog2} alt="Profile" className="w-10 h-10 rounded-full object-cover" />

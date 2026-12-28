@@ -11,23 +11,30 @@ type OptionGroupProps<T extends string> = {
 
 export const OptionGroup = <T extends string>({ label, options, value, onChange }: OptionGroupProps<T>) => (
   <div>
-    <span className="mb-1.5 block text-xs font-semibold">{label}</span>
-    <div role="group" aria-label={label} className="flex flex-wrap gap-1.5">
-      {options.map((option) => (
-        <button
-          key={option}
-          type="button"
-          aria-pressed={value === option}
-          onClick={() => onChange(option)}
-          className={`min-h-8 rounded-md px-2.5 text-xs ${
-            value === option
-              ? 'border border-transparent bg-[var(--docs-wash)] text-[var(--docs-accent)]'
-              : 'border border-border text-muted-foreground hover:bg-muted'
-          }`}
-        >
-          {option}
-        </button>
-      ))}
+    <span className="mb-1.5 block text-[11px] font-semibold uppercase tracking-[0.04em] text-muted-foreground">
+      {label}
+    </span>
+    <div
+      role="group"
+      aria-label={label}
+      className="inline-flex flex-wrap gap-1 rounded-lg border border-border/75 bg-muted/65 p-1"
+    >
+      {options.map((option) => {
+        const isActive = value === option;
+        return (
+          <button
+            key={option}
+            type="button"
+            aria-pressed={isActive}
+            onClick={() => onChange(option)}
+            className={`min-h-7 rounded-md px-2.5 text-xs font-medium transition-all duration-150 ${
+              isActive ? 'bg-card text-foreground shadow-sm' : 'text-muted-foreground hover:text-foreground'
+            }`}
+          >
+            {option}
+          </button>
+        );
+      })}
     </div>
   </div>
 );
@@ -43,19 +50,17 @@ type CheckboxGridProps = {
 };
 
 export const CheckboxGrid = ({ options }: CheckboxGridProps) => (
-  <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,8rem),1fr))] gap-x-3 gap-y-1 text-xs">
+  <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,8.5rem),1fr))] gap-x-3 gap-y-1 text-xs">
     {options.map((option) => (
-      <div key={option.label}>
-        <label className="flex min-h-8 items-center gap-2">
-          <input
-            type="checkbox"
-            checked={option.checked}
-            onChange={(e) => option.onChange(e.target.checked)}
-            className="rounded"
-          />
-          <span>{option.label}</span>
-        </label>
-      </div>
+      <label key={option.label} className="flex min-h-8 cursor-pointer items-center gap-2 text-foreground">
+        <input
+          type="checkbox"
+          checked={option.checked}
+          onChange={(e) => option.onChange(e.target.checked)}
+          className="h-3.5 w-3.5 rounded border-input accent-[var(--primary)]"
+        />
+        <span>{option.label}</span>
+      </label>
     ))}
   </div>
 );
@@ -68,29 +73,25 @@ type PlaygroundShellProps = {
 };
 
 const PlaygroundShell = ({ preview, controls, code, previewClassName }: PlaygroundShellProps) => (
-  <div className="my-3 w-full min-w-0">
-    <Card className="mb-3 w-full min-w-0">
-      <CardContent className="flex flex-col gap-3 !p-3">
+  <div className="my-4 w-full min-w-0 space-y-3.5">
+    <Card className="w-full min-w-0 overflow-hidden">
+      <CardContent className="flex flex-col gap-4 !p-4">
         <div className="w-full min-w-0">
-          <h3 className="mb-2 text-xs font-semibold">Preview</h3>
+          <h3 className="mb-2 text-[11px] font-semibold uppercase tracking-[0.04em] text-muted-foreground">Preview</h3>
           <div
-            className={`flex min-w-0 flex-wrap items-center [justify-content:safe_center] overflow-x-auto rounded-lg border border-border bg-muted/30 p-2.5 sm:p-3 ${
+            className={`docs-demo-stage flex min-h-[112px] min-w-0 flex-wrap items-center overflow-x-auto rounded-xl border border-border/80 p-4 [justify-content:safe_center] sm:p-6 ${
               previewClassName ?? ''
             }`}
           >
             {preview}
           </div>
         </div>
-        <hr className="dark:border-gray-200/10" />
-        <div className="flex min-w-0 flex-col gap-3">{controls}</div>
+        <hr className="border-border/75" />
+        <div className="flex min-w-0 flex-col gap-3.5">{controls}</div>
       </CardContent>
     </Card>
 
-    <Card className="w-full min-w-0">
-      <CardContent className="!p-3">
-        <SyntaxHighlighter code={code} language="jsx" />
-      </CardContent>
-    </Card>
+    <SyntaxHighlighter code={code} language="tsx" />
   </div>
 );
 

@@ -9,3 +9,4 @@ export const NavBarContent = forwardRef<HTMLDivElement, NavBarContentProps>(({ c
     </div>
   );
 });
+NavBarContent.displayName = 'NavBarContent';

@@ -6,7 +6,8 @@ export const ThemeToggle: React.FC = () => {
   const isDark = theme === 'dark';
 
   return (
-    <button type="button"
+    <button
+      type="button"
       aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
       className="docs-icon"
       onClick={toggleTheme}
@@ -15,4 +16,3 @@ export const ThemeToggle: React.FC = () => {
     </button>
   );
 };
-

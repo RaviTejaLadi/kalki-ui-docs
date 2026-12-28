@@ -51,8 +51,8 @@ const ParagraphPlayground = () => {
   });
 
   const generateCode = () => {
-    const props = [`size="${settings.size}"`, ...STYLE_SETTINGS.filter((setting) => settings[setting])];
-    return `<Paragraph ${props.join(' ')}>\n  ${SAMPLE_TEXT}\n</Paragraph>`;
+    const attrs = [`size="${settings.size}"`, ...STYLE_SETTINGS.filter((setting) => settings[setting])];
+    return `<Paragraph ${attrs.join(' ')}>\n  ${SAMPLE_TEXT}\n</Paragraph>`;
   };
 
   return (

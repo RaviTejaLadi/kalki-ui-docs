@@ -9,3 +9,4 @@ export const NavBarLogo = forwardRef<HTMLDivElement, NavBarLogoProps>(({ childre
     </div>
   );
 });
+NavBarLogo.displayName = 'NavBarLogo';

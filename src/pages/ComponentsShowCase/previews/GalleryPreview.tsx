@@ -1,11 +1,12 @@
-import { Gallery, Image } from 'kalki-ui';
+import { Gallery, GalleryImage } from 'kalki-ui';
 import { sampleDog1, sampleDog2, sampleDog3 } from '@/assets/samples';
+
 export const GalleryPreviews = {
   basic: (
-    <Gallery pattern="grid" className="max-w-[180px]">
-      <Image src={sampleDog1} alt="1" width={48} height={48} variant="rounded" />
-      <Image src={sampleDog2} alt="2" width={48} height={48} variant="rounded" />
-      <Image src={sampleDog3} alt="3" width={48} height={48} variant="rounded" />
+    <Gallery pattern="compact" className="w-full max-w-[220px] grid-cols-3 md:grid-cols-3 lg:grid-cols-3">
+      <GalleryImage src={sampleDog1} alt="Gallery 1" />
+      <GalleryImage src={sampleDog2} alt="Gallery 2" />
+      <GalleryImage src={sampleDog3} alt="Gallery 3" />
     </Gallery>
   ),
 };

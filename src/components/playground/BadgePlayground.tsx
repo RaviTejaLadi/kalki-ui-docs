@@ -23,11 +23,11 @@ const BadgePlayground = () => {
   });
 
   const generateCode = () => {
-    const props = [`variant="${settings.variant}"`, `size="${settings.size}"`, settings.pill && 'pill'].filter(Boolean);
+    const attrs = [`variant="${settings.variant}"`, `size="${settings.size}"`, settings.pill && 'pill'].filter(Boolean);
 
-    if (!settings.withIcon) return `<Badge ${props.join(' ')}>Badge</Badge>`;
+    if (!settings.withIcon) return `<Badge ${attrs.join(' ')}>Badge</Badge>`;
 
-    return `<Badge ${props.join(' ')}>
+    return `<Badge ${attrs.join(' ')}>
   <BadgeIcon>
     <Star className="size-4" />
   </BadgeIcon>

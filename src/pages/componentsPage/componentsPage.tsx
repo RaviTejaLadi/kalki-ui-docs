@@ -1,106 +1,91 @@
+import React, { lazy, Suspense } from 'react';
 import { Navigate, Route, Routes } from 'react-router-dom';
-import React, { useEffect, useState } from 'react';
 import ComponentsLayout from '@/components/Layout/ComponentsLayout/ComponentsLayout';
+import Loading from '@/components/shared/Loading';
 
-type PageLoader = () => Promise<{ default: React.ComponentType }>;
+const ComponentsOverviewPage = lazy(() => import('./ComponentsOverviewPage'));
+const ModalPage = lazy(() => import('./Feedback/ModalPage'));
 
-const overviewLoader: PageLoader = () => import('./ComponentsOverviewPage');
-
-const DynamicPage = ({ loader }: { loader: PageLoader }) => {
-  const [Component, setComponent] = useState<React.ComponentType | null>(null);
-
-  useEffect(() => {
-    loader().then((m) => setComponent(() => m.default));
-  }, [loader]);
-
-  if (!Component) return null;
-  return <Component />;
-};
-
-interface RouteConfig {
-  path: string;
-  loader: PageLoader;
-}
-
-const ROUTES: RouteConfig[] = [
+const LAZY_ROUTES: Array<{ path: string; Component: React.LazyExoticComponent<React.ComponentType> }> = [
   // Buttons
-  { path: 'buttons-preview', loader: () => import('./Buttons/ButtonsPreview') },
-  { path: 'button', loader: () => import('./Buttons/ButtonPage') },
-  { path: 'link-button', loader: () => import('./Buttons/LinkButtonPage') },
-  { path: 'link-bar', loader: () => import('./Buttons/LinkBarPage') },
-  { path: 'close-button', loader: () => import('./Buttons/CloseButtonPage') },
-  { path: 'toggle', loader: () => import('./Buttons/TogglePage') },
+  { path: 'buttons-preview', Component: lazy(() => import('./Buttons/ButtonsPreview')) },
+  { path: 'button', Component: lazy(() => import('./Buttons/ButtonPage')) },
+  { path: 'link-button', Component: lazy(() => import('./Buttons/LinkButtonPage')) },
+  { path: 'link-bar', Component: lazy(() => import('./Buttons/LinkBarPage')) },
+  { path: 'close-button', Component: lazy(() => import('./Buttons/CloseButtonPage')) },
+  { path: 'toggle', Component: lazy(() => import('./Buttons/TogglePage')) },
 
   // Data Display
-  { path: 'avatar', loader: () => import('./DataDisplay/AvatarPage') },
-  { path: 'badge', loader: () => import('./DataDisplay/BadgePage') },
-  { path: 'list-group', loader: () => import('./DataDisplay/ListGroupPage') },
-  { path: 'ordered-list', loader: () => import('./DataDisplay/OrderedListPage') },
-  { path: 'un-ordered-list', loader: () => import('./DataDisplay/UnOrderedList') },
-  { path: 'table', loader: () => import('./DataDisplay/TablePage') },
-  { path: 'tag', loader: () => import('./DataDisplay/TagPage') },
+  { path: 'avatar', Component: lazy(() => import('./DataDisplay/AvatarPage')) },
+  { path: 'badge', Component: lazy(() => import('./DataDisplay/BadgePage')) },
+  { path: 'list-group', Component: lazy(() => import('./DataDisplay/ListGroupPage')) },
+  { path: 'ordered-list', Component: lazy(() => import('./DataDisplay/OrderedListPage')) },
+  { path: 'un-ordered-list', Component: lazy(() => import('./DataDisplay/UnOrderedList')) },
+  { path: 'table', Component: lazy(() => import('./DataDisplay/TablePage')) },
+  { path: 'tag', Component: lazy(() => import('./DataDisplay/TagPage')) },
 
   // Feedback
-  { path: 'alert', loader: () => import('./Feedback/AlertPage') },
-  { path: 'empty', loader: () => import('./Feedback/EmptyPage') },
-  { path: 'modal', loader: () => import('./Feedback/ModalPage') },
-  // Keep old path as redirect alias via duplicate route for bookmarks
-  { path: 'model', loader: () => import('./Feedback/ModalPage') },
-  { path: 'popover', loader: () => import('./Feedback/PopoverPage') },
-  { path: 'skeleton', loader: () => import('./Feedback/SkeletonPage') },
-  { path: 'spinner', loader: () => import('./Feedback/SpinnerPage') },
+  { path: 'alert', Component: lazy(() => import('./Feedback/AlertPage')) },
+  { path: 'empty', Component: lazy(() => import('./Feedback/EmptyPage')) },
+  { path: 'modal', Component: ModalPage },
+  { path: 'model', Component: ModalPage },
+  { path: 'popover', Component: lazy(() => import('./Feedback/PopoverPage')) },
+  { path: 'skeleton', Component: lazy(() => import('./Feedback/SkeletonPage')) },
+  { path: 'spinner', Component: lazy(() => import('./Feedback/SpinnerPage')) },
 
   // Surface
-  { path: 'accordion', loader: () => import('./Surface/AccordionPage') },
-  { path: 'banner', loader: () => import('./Surface/BannerPage') },
-  { path: 'cards', loader: () => import('./Surface/CardsPage') },
-  { path: 'content-scrollable', loader: () => import('./Surface/ContentScrollablePage') },
-  { path: 'figure', loader: () => import('./Surface/FigurePage') },
-  { path: 'gallery', loader: () => import('./Surface/GalleryPage') },
-  { path: 'grid-background', loader: () => import('./Surface/GridBackgroundPage') },
-  { path: 'json-viewer', loader: () => import('./Surface/JsonViewerPage') },
-  { path: 'section-header', loader: () => import('./Surface/SectionHeaderPage') },
-  { path: 'splitter', loader: () => import('./Surface/SplitterPage') },
+  { path: 'accordion', Component: lazy(() => import('./Surface/AccordionPage')) },
+  { path: 'banner', Component: lazy(() => import('./Surface/BannerPage')) },
+  { path: 'cards', Component: lazy(() => import('./Surface/CardsPage')) },
+  { path: 'content-scrollable', Component: lazy(() => import('./Surface/ContentScrollablePage')) },
+  { path: 'figure', Component: lazy(() => import('./Surface/FigurePage')) },
+  { path: 'gallery', Component: lazy(() => import('./Surface/GalleryPage')) },
+  { path: 'grid-background', Component: lazy(() => import('./Surface/GridBackgroundPage')) },
+  { path: 'json-viewer', Component: lazy(() => import('./Surface/JsonViewerPage')) },
+  { path: 'section-header', Component: lazy(() => import('./Surface/SectionHeaderPage')) },
+  { path: 'splitter', Component: lazy(() => import('./Surface/SplitterPage')) },
 
   // Navigation
-  { path: 'breadcrumb', loader: () => import('./Navigation/BreadcrumbPage') },
-  { path: 'carousel', loader: () => import('./Navigation/CarouselPage') },
-  { path: 'drawer', loader: () => import('./Navigation/DrawerPage') },
-  { path: 'dropdown', loader: () => import('./Navigation/DropdownPage') },
-  { path: 'link', loader: () => import('./Navigation/LinkPage') },
-  { path: 'stepper', loader: () => import('./Navigation/StepperPage') },
-  { path: 'tabs', loader: () => import('./Navigation/TabsPage') },
-  { path: 'text-carousel', loader: () => import('./Navigation/TextCarouselPage') },
+  { path: 'breadcrumb', Component: lazy(() => import('./Navigation/BreadcrumbPage')) },
+  { path: 'carousel', Component: lazy(() => import('./Navigation/CarouselPage')) },
+  { path: 'drawer', Component: lazy(() => import('./Navigation/DrawerPage')) },
+  { path: 'dropdown', Component: lazy(() => import('./Navigation/DropdownPage')) },
+  { path: 'link', Component: lazy(() => import('./Navigation/LinkPage')) },
+  { path: 'stepper', Component: lazy(() => import('./Navigation/StepperPage')) },
+  { path: 'tabs', Component: lazy(() => import('./Navigation/TabsPage')) },
+  { path: 'text-carousel', Component: lazy(() => import('./Navigation/TextCarouselPage')) },
 
   // Typography
-  { path: 'typography', loader: () => import('./Typo/TypographyPage') },
-  { path: 'heading', loader: () => import('./Typo/HeadingPage') },
-  { path: 'highlighter', loader: () => import('./Typo/HighlighterPage') },
-  { path: 'paragraph', loader: () => import('./Typo/ParagraphPage') },
-  { path: 'text-highlighter', loader: () => import('./Typo/TextHighlighterPage') },
+  { path: 'typography', Component: lazy(() => import('./Typo/TypographyPage')) },
+  { path: 'heading', Component: lazy(() => import('./Typo/HeadingPage')) },
+  { path: 'highlighter', Component: lazy(() => import('./Typo/HighlighterPage')) },
+  { path: 'paragraph', Component: lazy(() => import('./Typo/ParagraphPage')) },
+  { path: 'text-highlighter', Component: lazy(() => import('./Typo/TextHighlighterPage')) },
 
   // Utilities
-  { path: 'full-screen-toggle', loader: () => import('./Utilities/FullScreenTogglePage') },
+  { path: 'full-screen-toggle', Component: lazy(() => import('./Utilities/FullScreenTogglePage')) },
 
   // Layout
-  { path: 'box', loader: () => import('./LayoutPage/BoxPage') },
-  { path: 'stack', loader: () => import('./LayoutPage/StackPage') },
+  { path: 'box', Component: lazy(() => import('./LayoutPage/BoxPage')) },
+  { path: 'stack', Component: lazy(() => import('./LayoutPage/StackPage')) },
 
   // Error page
-  { path: 'nonIdealState', loader: () => import('./Error Page/NonIdealPage') },
+  { path: 'nonIdealState', Component: lazy(() => import('./Error Page/NonIdealPage')) },
 ];
 
 const Components = () => {
   return (
-    <Routes>
-      <Route element={<ComponentsLayout />}>
-        <Route index element={<DynamicPage loader={overviewLoader} />} />
-        {ROUTES.map(({ path, loader }) => (
-          <Route key={path} path={path} element={<DynamicPage loader={loader} />} />
-        ))}
-        <Route path="*" element={<Navigate to="/404" replace />} />
-      </Route>
-    </Routes>
+    <Suspense fallback={<Loading />}>
+      <Routes>
+        <Route element={<ComponentsLayout />}>
+          <Route index element={<ComponentsOverviewPage />} />
+          {LAZY_ROUTES.map(({ path, Component }) => (
+            <Route key={path} path={path} element={<Component />} />
+          ))}
+          <Route path="*" element={<Navigate to="/404" replace />} />
+        </Route>
+      </Routes>
+    </Suspense>
   );
 };
 

@@ -9,7 +9,7 @@ export const AlertPreviews = {
         Important Notice
       </AlertHeader>
       <AlertBody>
-        Alerts are used to capture the user's attention for various reasons such as informing them of important events,
+        Alerts are used to capture the user&apos;s attention for various reasons such as informing them of important events,
         errors, warnings, or other significant information.
       </AlertBody>
       <AlertFooter>

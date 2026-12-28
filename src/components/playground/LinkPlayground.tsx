@@ -20,9 +20,9 @@ const LinkPlayground = () => {
   const selected = DESTINATIONS.find((item) => item.label === destination) ?? DESTINATIONS[0];
 
   const generateCode = () => {
-    const props = [`to="${selected.to}"`, `target="${target}"`, download && 'download'].filter(Boolean);
+    const attrs = [`to="${selected.to}"`, `target="${target}"`, download && 'download'].filter(Boolean);
 
-    return `<Link ${props.join(' ')}>
+    return `<Link ${attrs.join(' ')}>
   ${
     selected.label === 'Docs'
       ? 'Open documentation'

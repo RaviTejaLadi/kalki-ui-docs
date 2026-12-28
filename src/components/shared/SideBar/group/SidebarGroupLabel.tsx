@@ -12,7 +12,10 @@ export const SidebarGroupLabel = React.forwardRef<HTMLDivElement, SidebarGroupPr
     return (
       <div
         ref={ref}
-        className={cn('px-2 py-1.5 text-[.6rem] font-medium text-muted-foreground tracking-wide', className)}
+        className={cn(
+          'px-2.5 pb-1.5 pt-2 text-[11px] font-semibold uppercase tracking-[0.06em] text-muted-foreground/85',
+          className
+        )}
         {...props}
       >
         {children}

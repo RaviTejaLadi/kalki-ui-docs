@@ -7,7 +7,7 @@ export const TagPreviews = {
       </Tag>
       <Tag variant="success" size="sm">
         <TagText>TypeScript</TagText>
-        <TagClose onClick={() => {}} />
+        <TagClose onClick={() => undefined} />
       </Tag>
       <Tag variant="info" size="sm">
         <TagText>Kalki UI</TagText>

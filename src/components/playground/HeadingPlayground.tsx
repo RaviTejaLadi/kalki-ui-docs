@@ -49,8 +49,8 @@ const HeadingPlayground = () => {
   });
 
   const generateCode = () => {
-    const props = [`as="${settings.as}"`, ...STYLE_SETTINGS.filter((setting) => settings[setting])];
-    return `<Heading ${props.join(' ')}>Heading Preview</Heading>`;
+    const attrs = [`as="${settings.as}"`, ...STYLE_SETTINGS.filter((setting) => settings[setting])];
+    return `<Heading ${attrs.join(' ')}>Heading Preview</Heading>`;
   };
 
   return (

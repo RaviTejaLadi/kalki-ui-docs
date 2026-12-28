@@ -1,10 +1,9 @@
-import { Link, Card, CardTitle, CardHeader } from 'kalki-ui';
+import { Link } from 'react-router-dom';
+import { Card, CardTitle, CardHeader } from 'kalki-ui';
+import { Search } from 'lucide-react';
 import { DocsDivider } from '@/components/shared/DocsDivider';
 import React, { useState, useMemo } from 'react';
 import { categorizedRoutesComponents } from '@/components/Layout/ComponentsLayout/categorizedRoutesComponents';
-
-const searchInputClassName =
-  'w-full max-w-md h-10 rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring dark:border-gray-200/10';
 
 const ComponentsOverviewPage: React.FC = () => {
   const [searchQuery, setSearchQuery] = useState('');
@@ -27,14 +26,22 @@ const ComponentsOverviewPage: React.FC = () => {
   }, [searchQuery]);
 
   return (
-    <div className="container">
-      <div className="mb-6 flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
-        <h1 className="docs-page-title">Components</h1>
-        <div className="w-full shrink-0 lg:mt-2 lg:w-auto">
+    <div className="container py-4">
+      <div className="mb-6 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+        <div>
+          <p className="mb-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-[var(--docs-accent)]">Catalog</p>
+          <h1 className="docs-page-title">Components</h1>
+        </div>
+        <div className="relative w-full max-w-sm shrink-0">
+          <Search
+            size={15}
+            className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground"
+            aria-hidden="true"
+          />
           <input
             type="search"
-            placeholder="Search components..."
-            className={searchInputClassName}
+            placeholder="Filter components…"
+            className="docs-input pl-9"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             aria-label="Search components"
@@ -43,33 +50,34 @@ const ComponentsOverviewPage: React.FC = () => {
       </div>
       <DocsDivider />
 
-      <div className="my-3 w-full">
+      <div className="my-5 w-full space-y-7">
         {filteredCategories.length > 0 ? (
           filteredCategories.map(({ category, components, id }) => (
-            <div className="mb-5 py-2" key={id}>
-              <h2 className="font-semibold text-foreground">{category}</h2>
-              <DocsDivider className="my-2.5 h-px" />
-              <div key={id} id={id} className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,14rem),1fr))] gap-2.5">
-                {components.map(({ path, label, Icon }, idx) => (
-                  <Link key={idx} to={path}>
-                    <Card className="h-full rounded-md border border-gray-100 transition hover:shadow-md dark:border-gray-200/10 dark:bg-background/10">
-                      <CardHeader className="p-3">
-                        <div className="flex items-center gap-3 align-middle">
+            <section key={id} id={id}>
+              <h2 className="mb-3 text-sm font-semibold tracking-[-0.01em] text-foreground">{category}</h2>
+              <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,14rem),1fr))] gap-2.5">
+                {components.map(({ path, label, Icon }) => (
+                  <Link key={path} to={path} className="group block rounded-xl">
+                    <Card className="h-full transition-all duration-150 group-hover:-translate-y-0.5 group-hover:border-primary/40 group-hover:shadow-md">
+                      <CardHeader className="p-3.5">
+                        <div className="flex items-center gap-3">
                           {Icon ? (
-                            <Icon className="size-5 rounded border bg-background p-1 text-[var(--icon-color)] dark:border-gray-200/10 dark:bg-background/10" />
+                            <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-[var(--docs-wash)] text-[var(--docs-accent)]">
+                              <Icon className="size-4" />
+                            </span>
                           ) : null}
-                          <CardTitle className="text-sm font-medium text-foreground">{label}</CardTitle>
+                          <CardTitle className="text-[13px] font-semibold text-card-foreground">{label}</CardTitle>
                         </div>
                       </CardHeader>
                     </Card>
                   </Link>
                 ))}
               </div>
-            </div>
+            </section>
           ))
         ) : (
-          <div className="py-10 text-center">
-            <p className="text-muted-foreground">No components found matching your search.</p>
+          <div className="py-12 text-center">
+            <p className="text-sm text-muted-foreground">No components found matching &ldquo;{searchQuery}&rdquo;.</p>
           </div>
         )}
       </div>

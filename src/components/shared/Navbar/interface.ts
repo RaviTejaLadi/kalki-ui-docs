@@ -1,14 +1,16 @@
+import type { ReactNode } from 'react';
+
 export interface NavBarProps {
-  children?: React.ReactNode;
+  children?: ReactNode;
   className?: string;
 }
 
 export interface NavBarLogoProps {
-  children?: React.ReactNode;
+  children?: ReactNode;
   className?: string;
 }
 
 export interface NavBarContentProps {
-  children?: React.ReactNode;
+  children?: ReactNode;
   className?: string;
 }

@@ -8,18 +8,26 @@ export const SidebarMenuSubButton = React.forwardRef<HTMLButtonElement, SidebarM
     return (
       <button
         ref={ref}
+        type="button"
+        aria-expanded={Boolean(isOpen)}
         className={cn(
-          'flex w-full items-center justify-between rounded-md px-2 py-1.5 font-medium  text-muted-foreground hover:bg-gray-100',
+          'flex w-full items-center justify-between rounded-lg px-2.5 py-1.5 text-left text-xs font-semibold text-foreground/85 transition-colors hover:bg-muted/70',
           className
         )}
         onClick={() => onOpenChange?.(!isOpen)}
         {...props}
       >
-        <div className="flex items-center gap-4">
+        <span className="flex min-w-0 items-center gap-2.5">
           {icon}
-          <span className="text-xs tracking-wide ">{children}</span>
-        </div>
-        <ChevronRight className={cn('h-4 w-4 transition-transform', isOpen && 'rotate-90')} />
+          <span className="truncate">{children}</span>
+        </span>
+        <ChevronRight
+          className={cn(
+            'size-3.5 shrink-0 text-muted-foreground transition-transform duration-150',
+            isOpen && 'rotate-90'
+          )}
+          aria-hidden="true"
+        />
       </button>
     );
   }

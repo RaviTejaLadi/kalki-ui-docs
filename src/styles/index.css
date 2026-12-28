@@ -3,116 +3,106 @@
 @tailwind utilities;
 
 .cm-gutters {
-  padding: 0px;
+  padding: 0;
   background: inherit !important;
 }
 
 @layer base {
   /*
-   * Hybrid tokens (matches kalki-ui package conventions):
-   * - layout neutrals: HSL channels for hsl(var(--token))
+   * Hybrid macOS Sequoia / Sonoma tokens aligned with kalki-ui package conventions:
+   * - layout neutrals: HSL channels for hsl(var(--token) / <alpha-value>)
    * - brand/status colors: full CSS colors for var(--token)
    */
   :root {
-    --font-ui: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
-    --font-code: 'IBM Plex Mono', ui-monospace, 'Cascadia Code', Consolas, monospace;
-    --background: 235 32% 98%;
-    --foreground: 237 30% 14%;
+    color-scheme: light dark;
+    --font-ui:
+      -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display',
+      'Inter', 'Segoe UI', system-ui, sans-serif;
+    --font-code:
+      'SF Mono', ui-monospace, 'Cascadia Code', Menlo, Monaco, Consolas, monospace;
+
+    --background: 240 14% 96.5%;
+    --foreground: 240 4% 11.4%;
     --card: 0 0% 100%;
-    --card-foreground: 222 30% 12%;
+    --card-foreground: 240 4% 11.4%;
     --popover: 0 0% 100%;
-    --popover-foreground: 222 30% 12%;
-    --muted: 210 20% 94%;
-    --muted-foreground: 232 13% 38%;
-    --accent: 210 20% 94%;
-    --accent-foreground: 222 30% 12%;
+    --popover-foreground: 240 4% 11.4%;
+    --muted: 240 5% 92.5%;
+    --muted-foreground: 240 2.5% 42%;
+    --accent: 240 5% 92%;
+    --accent-foreground: 240 4% 11.4%;
 
-    --primary: #2563eb;
+    --primary: #0071e3;
     --primary-foreground: #ffffff;
-    --secondary: #475569;
+    --secondary: #636366;
     --secondary-foreground: #ffffff;
-    --success: #059669;
+    --success: #248a3d;
     --success-foreground: #ffffff;
-    --danger: #e11d48;
+    --danger: #d70015;
     --danger-foreground: #ffffff;
-    --warning: #d97706;
+    --warning: #b25000;
     --warning-foreground: #ffffff;
-    --info: #0284c7;
+    --info: #0071a4;
     --info-foreground: #ffffff;
-    --help: #7c3aed;
+    --help: #8944ab;
     --help-foreground: #ffffff;
-    --light: #f1f5f9;
-    --light-foreground: #0f172a;
-    --dark: #0f172a;
-    --dark-foreground: #ffffff;
+    --light: #f2f2f7;
+    --light-foreground: #1d1d1f;
+    --dark: #1d1d1f;
+    --dark-foreground: #f5f5f7;
 
-    --border: 214 24% 86%;
-    --input: 214 24% 86%;
-    --ring: 221 83% 53%;
-    --radius: 0.5rem;
-    --icon-color: #334155;
-    --hero-glow: 221 83% 53%;
+    --border: 240 6% 87%;
+    --input: 240 6% 83%;
+    --ring: 211 100% 45%;
+    --radius: 0.625rem;
+    --icon-color: #636366;
+    --hero-glow: 211 100% 45%;
+    --scrollbar-thumb: rgba(0, 0, 0, 0.2);
   }
 
   .dark {
-    --background: 238 24% 8%;
-    --foreground: 210 25% 96%;
-    --card: 238 20% 11%;
-    --card-foreground: 210 25% 96%;
-    --popover: 222 24% 9%;
-    --popover-foreground: 210 25% 96%;
-    --muted: 217 20% 14%;
-    --muted-foreground: 215 14% 68%;
-    --accent: 217 20% 14%;
-    --accent-foreground: 210 25% 96%;
+    color-scheme: dark;
+    --background: 240 4% 8.5%;
+    --foreground: 240 14% 96%;
+    --card: 240 5% 12.5%;
+    --card-foreground: 240 14% 96%;
+    --popover: 240 5% 15%;
+    --popover-foreground: 240 14% 96%;
+    --muted: 240 4% 18.5%;
+    --muted-foreground: 240 3% 65%;
+    --accent: 240 4% 20.5%;
+    --accent-foreground: 240 14% 96%;
 
-    --primary: #3b82f6;
+    --primary: #0a84ff;
     --primary-foreground: #ffffff;
-    --secondary: #64748b;
-    --secondary-foreground: #ffffff;
-    --success: #10b981;
-    --success-foreground: #052e1c;
-    --danger: #f43f5e;
+    --secondary: #636366;
+    --secondary-foreground: #f5f5f7;
+    --success: #30d158;
+    --success-foreground: #05260e;
+    --danger: #ff453a;
     --danger-foreground: #ffffff;
-    --warning: #f59e0b;
-    --warning-foreground: #1c1403;
-    --info: #38bdf8;
-    --info-foreground: #0c1a24;
-    --help: #8b5cf6;
+    --warning: #ff9f0a;
+    --warning-foreground: #1d1200;
+    --info: #64d2ff;
+    --info-foreground: #04212e;
+    --help: #bf5af2;
     --help-foreground: #ffffff;
-    --light: #1e293b;
-    --light-foreground: #f8fafc;
-    --dark: #020617;
-    --dark-foreground: #f8fafc;
+    --light: #2c2c2e;
+    --light-foreground: #f5f5f7;
+    --dark: #000000;
+    --dark-foreground: #f5f5f7;
 
-    --border: 217 18% 20%;
-    --input: 217 18% 20%;
-    --ring: 213 94% 68%;
-    --icon-color: #cbd5e1;
-    --hero-glow: 213 94% 68%;
-  }
-
-  ::-webkit-scrollbar {
-    width: 6px;
-    height: 6px;
-  }
-
-  ::-webkit-scrollbar-track {
-    background: transparent;
-  }
-
-  ::-webkit-scrollbar-thumb {
-    background: hsl(var(--border));
-    border-radius: 999px;
-  }
-
-  ::-webkit-scrollbar-thumb:hover {
-    background: var(--icon-color);
+    --border: 240 4% 23%;
+    --input: 240 4% 27%;
+    --ring: 210 100% 52%;
+    --icon-color: #a1a1a6;
+    --hero-glow: 210 100% 52%;
+    --scrollbar-thumb: rgba(255, 255, 255, 0.22);
   }
 
   * {
     scrollbar-width: thin;
-    scrollbar-color: hsl(var(--border)) transparent;
+    scrollbar-color: var(--scrollbar-thumb) transparent;
   }
 
   .clip-path-hexagon {
@@ -131,35 +121,24 @@
     0% {
       transform: perspective(400px) rotateY(0);
     }
-
     50% {
       transform: perspective(400px) rotateY(180deg);
     }
-
     100% {
       transform: perspective(400px) rotateY(360deg);
     }
   }
 
   @keyframes wiggle {
-    0% {
+    0%,
+    100% {
       transform: rotate(0deg);
     }
-
     25% {
       transform: rotate(-5deg);
     }
-
-    50% {
-      transform: rotate(0deg);
-    }
-
     75% {
       transform: rotate(5deg);
-    }
-
-    100% {
-      transform: rotate(0deg);
     }
   }
 }
@@ -174,6 +153,8 @@
   html {
     @apply antialiased overflow-x-hidden;
     text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
 
   body {

@@ -17,16 +17,17 @@ interface LoggedErrorRecord {
   };
 }
 
+let loggerInstance: { logError: (error: Error, errorInfo?: ErrorInfo, details?: ErrorDetails) => void; getStoredErrors: () => LoggedErrorRecord[]; clearStoredErrors: () => void } | null = null;
+
 export class ErrorLogger {
-  private static instance: ErrorLogger;
   private readonly maxStoredErrors = 10;
   private readonly storageKey = 'app_error_log';
 
   static getInstance(): ErrorLogger {
-    if (!ErrorLogger.instance) {
-      ErrorLogger.instance = new ErrorLogger();
+    if (!loggerInstance) {
+      loggerInstance = new this();
     }
-    return ErrorLogger.instance;
+    return loggerInstance as ErrorLogger;
   }
 
   logError(error: Error, errorInfo?: ErrorInfo, details?: ErrorDetails): void {

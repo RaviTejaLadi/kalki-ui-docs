@@ -3,14 +3,19 @@ import React from 'react';
 import { cn } from '@/utils';
 import { useSidebar } from './context';
 
-export const SidebarTrigger = React.forwardRef<HTMLButtonElement, React.ButtonHTMLAttributes<HTMLButtonElement>>(
-  ({ className, children, ...props }, ref) => {
+interface SidebarTriggerProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
+  className?: string;
+}
+
+export const SidebarTrigger = React.forwardRef<HTMLButtonElement, SidebarTriggerProps>(
+  ({ className, ...props }: SidebarTriggerProps, ref) => {
     const { setExpanded, expanded } = useSidebar();
 
     return (
       <button
         ref={ref}
-        className={cn('rounded-sm p-1 hover:bg-gray-100', className)}
+        type="button"
+        className={cn('rounded-sm p-1 hover:bg-muted', className)}
         onClick={() => setExpanded(!expanded)}
         {...props}
       >

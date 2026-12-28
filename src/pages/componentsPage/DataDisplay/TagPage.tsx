@@ -1,10 +1,4 @@
-import {
-  SectionHeader,
-  TableList,
-  Div,
-  Heading,
-  SectionHeaderTitle,
-} from 'kalki-ui';
+import { SectionHeader, TableList, Div, Heading, SectionHeaderTitle } from 'kalki-ui';
 import { DocsDivider } from '@/components/shared/DocsDivider';
 import {
   docs,

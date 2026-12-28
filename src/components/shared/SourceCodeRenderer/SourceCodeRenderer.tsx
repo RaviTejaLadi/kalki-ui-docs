@@ -92,7 +92,11 @@ const SourceCodeRenderer = () => {
           </CodeViewer.Folder>
         );
       }
-      return <CodeViewer.File key={item.id} id={item.id} name={item.name} children={item.content} />;
+      return (
+        <CodeViewer.File key={item.id} id={item.id} name={item.name}>
+          {item.content}
+        </CodeViewer.File>
+      );
     });
   return (
     <CodeViewer className="h-screen" items={filesAndFolders} defaultFileOpen="1">

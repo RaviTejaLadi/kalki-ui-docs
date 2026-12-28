@@ -1,108 +1,111 @@
 import React, { ButtonHTMLAttributes, useEffect, useState } from 'react';
 import { cva, VariantProps } from 'class-variance-authority';
 import { ChevronUp } from 'lucide-react';
+import { cn } from '@/utils';
 
-// #region scrollButtonVariants
 const scrollButtonVariants = cva(
-  'fixed z-100 rounded-md shadow-lg transition-all duration-300 flex items-center justify-center focus:outline-none focus:ring-2 focus:ring-offset-2',
+  [
+    'fixed z-[60] flex items-center justify-center rounded-full border shadow-lg backdrop-blur-xl',
+    'transition-[opacity,transform,background-color] duration-200 ease-out motion-reduce:transition-none',
+    'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2',
+  ].join(' '),
   {
     variants: {
       size: {
-        xs: 'h-8 w-8 py-[0.5px] px-1',
-        sm: 'h-9 w-9 py-1 px-2',
-        md: 'h-10 w-10 py-1 px-2',
-        lg: 'h-11 w-11 py-2 px-2',
-        xl: 'h-12 w-12 py-3 px-3',
+        xs: 'h-8 w-8',
+        sm: 'h-9 w-9',
+        md: 'h-10 w-10',
+        lg: 'h-11 w-11',
+        xl: 'h-12 w-12',
       },
       position: {
         right: 'bottom-6 right-6',
         left: 'bottom-6 left-6',
-        center: 'bottom-6 left-1/2 transform -translate-x-1/2',
+        center: 'bottom-6 left-1/2 -translate-x-1/2',
       },
       variant: {
-        primary:
-          'bg-primary hover:bg-primary/90 border-primary text-primary-foreground focus:ring-2 focus:ring-ring/40',
-        secondary: 'bg-secondary hover:bg-secondary/80 text-secondary-foreground focus:ring-2 focus:ring-ring/30',
-        success: 'bg-success hover:bg-success/90 text-success-foreground focus:ring-2 focus:ring-success/40',
-        danger: 'bg-danger hover:bg-danger/90 text-danger-foreground focus:ring-2 focus:ring-danger/40',
-        warning: 'bg-warning hover:bg-warning/90 text-warning-foreground focus:ring-2 focus:ring-warning/40',
-        info: 'bg-info hover:bg-info/90 text-info-foreground focus:ring-2 focus:ring-info/40',
-        help: 'bg-help hover:bg-help/90 text-help-foreground focus:ring-2 focus:ring-help/40',
-        light: 'bg-light hover:bg-muted text-light-foreground focus:ring-2 focus:ring-ring/30',
-        dark: 'bg-dark hover:bg-dark/90 text-dark-foreground focus:ring-2 focus:ring-ring/40',
-        outline: 'border border-input bg-background text-foreground hover:bg-accent hover:text-accent-foreground',
-        ghost: 'text-foreground hover:bg-accent hover:text-accent-foreground',
+        primary: 'border-black/10 bg-primary text-primary-foreground hover:opacity-90',
+        secondary: 'border-black/10 bg-secondary text-secondary-foreground hover:opacity-90',
+        success: 'border-black/10 bg-success text-success-foreground hover:opacity-90',
+        danger: 'border-black/10 bg-danger text-danger-foreground hover:opacity-90',
+        warning: 'border-black/10 bg-warning text-warning-foreground hover:opacity-90',
+        info: 'border-black/10 bg-info text-info-foreground hover:opacity-90',
+        help: 'border-black/10 bg-help text-help-foreground hover:opacity-90',
+        light: 'border-border/80 bg-card/85 text-foreground hover:bg-card',
+        dark: 'border-white/15 bg-dark/90 text-dark-foreground hover:bg-dark',
+        outline: 'border-border/85 bg-card/85 text-foreground hover:bg-card',
+        ghost: 'border-transparent bg-muted/70 text-foreground hover:bg-muted',
       },
     },
     defaultVariants: {
       size: 'sm',
       position: 'right',
-      variant: 'primary',
+      variant: 'outline',
     },
   }
 );
 
-// #endregion
-
-// #region types
 interface ScrollToTopProps extends ButtonHTMLAttributes<HTMLButtonElement>, VariantProps<typeof scrollButtonVariants> {
   threshold?: number;
   smooth?: boolean;
 }
-// #endregion
 
-// #region ScrollToTop
 const ScrollToTop: React.FC<ScrollToTopProps> = ({
   threshold = 400,
   smooth = true,
   size = 'sm',
   position = 'right',
-  variant = 'primary',
+  variant = 'outline',
+  className,
+  style,
+  onClick,
   ...rest
 }) => {
   const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
     const toggleVisibility = () => {
-      setIsVisible(window.pageYOffset > threshold);
+      setIsVisible(window.scrollY > threshold);
     };
 
-    window.addEventListener('scroll', toggleVisibility);
-
-    return () => {
-      window.removeEventListener('scroll', toggleVisibility);
-    };
+    toggleVisibility();
+    window.addEventListener('scroll', toggleVisibility, { passive: true });
+    return () => window.removeEventListener('scroll', toggleVisibility);
   }, [threshold]);
 
-  const scrollToTop = () => {
-    if (smooth) {
-      window.scrollTo({
-        top: 0,
-        behavior: 'smooth',
-      });
-    } else {
-      window.scrollTo(0, 0);
-    }
+  const scrollToTop = (event: React.MouseEvent<HTMLButtonElement>) => {
+    onClick?.(event);
+    if (event.defaultPrevented) return;
+    const prefersReduced =
+      typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({
+      top: 0,
+      behavior: smooth && !prefersReduced ? 'smooth' : 'auto',
+    });
   };
+
+  const centerOffset = position === 'center' ? 'translateX(-50%) ' : '';
 
   return (
     <button
+      type="button"
       onClick={scrollToTop}
-      className={scrollButtonVariants({ size, position, variant })}
+      className={cn(scrollButtonVariants({ size, position, variant }), className)}
       style={{
         opacity: isVisible ? 1 : 0,
-        transform: `scale(${isVisible ? 1 : 0.8}) ${position === 'center' ? 'translateX(-50%)' : ''}`,
+        transform: `${centerOffset}scale(${isVisible ? 1 : 0.85})`,
         pointerEvents: isVisible ? 'auto' : 'none',
+        ...style,
       }}
       aria-label="Scroll to top"
+      aria-hidden={!isVisible}
+      tabIndex={isVisible ? 0 : -1}
       {...rest}
     >
-      <ChevronUp className="w-4 h-4" />
+      <ChevronUp className="size-4" strokeWidth={2.25} aria-hidden="true" />
     </button>
   );
 };
-// #endregion
 
-// #region exports
 export default ScrollToTop;
 export { scrollButtonVariants };

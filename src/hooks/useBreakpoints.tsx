@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, useMemo } from 'react';
 
 interface Breakpoints {
   sm: number;
@@ -25,8 +25,8 @@ const defaultBreakpoints: Breakpoints = {
 };
 
 const getBreakpoint = (width: number, breakpoints: Breakpoints): string => {
-  if (width >= breakpoints.xxxl) return '3xl';
-  if (width >= breakpoints.xxl) return '2xl';
+  if (width >= breakpoints['3xl']) return '3xl';
+  if (width >= breakpoints['2xl']) return '2xl';
   if (width >= breakpoints.xl) return 'xl';
   if (width >= breakpoints.lg) return 'lg';
   if (width >= breakpoints.md) return 'md';
@@ -48,10 +48,12 @@ const getBreakpoint = (width: number, breakpoints: Breakpoints): string => {
  * const { width, breakpoint } = useBreakpoints(customBreakpoints);
  */
 const useBreakpoints = (customBreakpoints: Partial<Breakpoints> = {}): ScreenSize => {
-  const validCustomBreakpoints = Object.fromEntries(
-    Object.entries(customBreakpoints).filter(([_, value]) => value !== undefined)
-  ) as Breakpoints;
-  const breakpoints: Breakpoints = { ...defaultBreakpoints, ...validCustomBreakpoints };
+  const breakpoints = useMemo<Breakpoints>(() => {
+    const validCustomBreakpoints = Object.fromEntries(
+      Object.entries(customBreakpoints).filter(([, value]) => value !== undefined)
+    ) as Breakpoints;
+    return { ...defaultBreakpoints, ...validCustomBreakpoints };
+  }, [customBreakpoints]);
 
   const [screenSize, setScreenSize] = useState<ScreenSize>(() => ({
     width: typeof window !== 'undefined' ? window.innerWidth : 0,

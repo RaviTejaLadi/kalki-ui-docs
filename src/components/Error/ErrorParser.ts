@@ -102,14 +102,7 @@ export class ErrorParser {
   }
 
   private static isProjectFile(fileName: string): boolean {
-    const excludePatterns = [
-      'webpack',
-      'internal/',
-      '[native code]',
-      'webpack-internal:',
-      '<anonymous>',
-      'eval',
-    ];
+    const excludePatterns = ['webpack', 'internal/', '[native code]', 'webpack-internal:', '<anonymous>', 'eval'];
     return !excludePatterns.some((pattern) => fileName.includes(pattern));
   }
 

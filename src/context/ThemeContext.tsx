@@ -13,31 +13,65 @@ const COLOR_THEME_CLASSES = ['ocean', 'purple', 'emerald', 'amber', 'rose', 'tea
 
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
-const getSystemTheme = (): ThemeMode => (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+const getSystemTheme = (): ThemeMode =>
+  typeof window !== 'undefined' && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
 
 const isThemeMode = (value: string | null): value is ThemeMode => value === 'light' || value === 'dark';
 
 export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [theme, setTheme] = useState<ThemeMode>(() => {
-    const saved = localStorage.getItem(STORAGE_KEY);
-    // Migrate old "system" preference to the current OS theme
-    if (saved === 'system' || !isThemeMode(saved)) return getSystemTheme();
-    return saved;
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (isThemeMode(saved)) return saved;
+    } catch {
+      // Ignore storage errors (private browsing, etc.)
+    }
+    return getSystemTheme();
+  });
+
+  const [hasExplicitPreference, setHasExplicitPreference] = useState<boolean>(() => {
+    try {
+      return isThemeMode(localStorage.getItem(STORAGE_KEY));
+    } catch {
+      return false;
+    }
   });
 
   const toggleTheme = () => {
-    setTheme((prev) => (prev === 'light' ? 'dark' : 'light'));
+    setHasExplicitPreference(true);
+    setTheme((prev) => {
+      const next: ThemeMode = prev === 'light' ? 'dark' : 'light';
+      try {
+        localStorage.setItem(STORAGE_KEY, next);
+      } catch {
+        // Ignore storage errors
+      }
+      return next;
+    });
   };
 
   useEffect(() => {
-    LEGACY_COLOR_KEYS.forEach((key) => localStorage.removeItem(key));
-    localStorage.setItem(STORAGE_KEY, theme);
+    try {
+      LEGACY_COLOR_KEYS.forEach((key) => localStorage.removeItem(key));
+    } catch {
+      // Ignore storage errors
+    }
 
     const root = document.documentElement;
     root.classList.toggle('dark', theme === 'dark');
     COLOR_THEME_CLASSES.forEach((cls) => root.classList.remove(cls));
     root.style.colorScheme = theme;
   }, [theme]);
+
+  useEffect(() => {
+    if (hasExplicitPreference || typeof window === 'undefined') return;
+    const mql = window.matchMedia('(prefers-color-scheme: dark)');
+    const handleChange = (event: MediaQueryListEvent) => {
+      setTheme(event.matches ? 'dark' : 'light');
+    };
+    mql.addEventListener('change', handleChange);
+    return () => mql.removeEventListener('change', handleChange);
+  }, [hasExplicitPreference]);
 
   return <ThemeContext.Provider value={{ theme, toggleTheme }}>{children}</ThemeContext.Provider>;
 };

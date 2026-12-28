@@ -18,11 +18,7 @@ const BannerPlayground = () => {
   return (
     <PlaygroundShell
       preview={
-        <Banner
-          size={size}
-          controls={controls ? <Button size="sm">Learn more</Button> : undefined}
-          className="w-full"
-        >
+        <Banner size={size} controls={controls ? <Button size="sm">Learn more</Button> : undefined} className="w-full">
           <BannerTitle>Welcome to Kalki UI</BannerTitle>
           <BannerSubTitle>Build polished interfaces with composable components.</BannerSubTitle>
         </Banner>

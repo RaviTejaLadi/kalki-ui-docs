@@ -3,12 +3,17 @@ import { routeMetadata } from '../src/routeMetadata';
 import { siteName, siteOrigin, socialImage } from '../src/seo';
 
 function escapeMarkup(value: string) {
-  return value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  return value
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
 }
 
 function pageHtml(html: string, path: string, title: string, description: string) {
   const url = siteOrigin + path;
-  const fullTitle = title + ' | ' + siteName;
+  const fullTitle = `${title  } | ${  siteName}`;
   const meta = (attribute: string, name: string, value: string) =>
     `<meta data-rh="true" ${attribute}="${name}" content="${escapeMarkup(value)}" />`;
 
@@ -52,7 +57,7 @@ export function seoPages(): Plugin {
         if (path === '/') {
           entry.source = source;
         } else {
-          this.emitFile({ type: 'asset', fileName: path.slice(1) + '.html', source });
+          this.emitFile({ type: 'asset', fileName: `${path.slice(1)  }.html`, source });
         }
       }
 
@@ -60,9 +65,10 @@ export function seoPages(): Plugin {
       this.emitFile({
         type: 'asset',
         fileName: 'sitemap.xml',
-        source: '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-          + urls.map((path) => `  <url><loc>${escapeMarkup(siteOrigin + path)}</loc></url>`).join('\n')
-          + '\n</urlset>\n',
+        source:
+          `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${ 
+          urls.map((path) => `  <url><loc>${escapeMarkup(siteOrigin + path)}</loc></url>`).join('\n') 
+          }\n</urlset>\n`,
       });
       this.emitFile({
         type: 'asset',

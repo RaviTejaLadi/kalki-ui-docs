@@ -5,13 +5,7 @@ const LinkBarWithCustomControlButtons = () => {
   const [activeUrl, setActiveUrl] = useState('/product-a');
 
   return (
-    <LinkBar
-      size="sm"
-      rounded="none"
-      activeUrl={activeUrl}
-      onUrlChange={setActiveUrl}
-      className="w-full max-w-[20rem]"
-    >
+    <LinkBar size="sm" rounded="none" activeUrl={activeUrl} onUrlChange={setActiveUrl} className="w-full max-w-[20rem]">
       <LinkBarControl position="left" size="md" />
       <LinkBarContent className="px-2">
         <LinkBarLink to="/product-a">Product A</LinkBarLink>

@@ -1,4 +1,5 @@
 import React, { useState, useMemo } from 'react';
+import { Search } from 'lucide-react';
 import { PreviewCard } from './PreviewCard';
 import { ButtonPreviews } from './previews/ButtonPreviews';
 import { CardPreviews } from './previews/CardPreviews';
@@ -10,7 +11,6 @@ import { BannerPreviews } from './previews/BannerPreview';
 import { BoxPreviews } from './previews/BoxPreview';
 import { BreadcrumbPreviews } from './previews/BreadcrumbPreview';
 import { CloseButtonPreviews } from './previews/CloseButtonPreview';
-// import { CodePreviews } from './previews/CodePreview';
 import { ContentScrollablePreviews } from './previews/ContentScrollablePreview';
 import { DivPreviews } from './previews/DivPreview';
 import { EmptyPreviews } from './previews/EmptyPreview';
@@ -45,192 +45,52 @@ interface Component {
 }
 
 const components: Component[] = [
-  {
-    name: 'Accordion',
-    description: 'A vertically stacked set of interactive headings that each reveal an associated section of content.',
-    preview: AccordionPreview.basic,
-  },
-  {
-    name: 'Alert',
-    description: 'Informative alert components for user notifications and feedback.',
-    preview: AlertPreviews.basic,
-  },
-  {
-    name: 'Avatar',
-    description: 'User avatars and profile images with fallback support.',
-    preview: AvatarPreviews.basic,
-  },
-  {
-    name: 'Badge',
-    description: 'Labels and badges for status, counts, or categories.',
-    preview: BadgePreviews.basic,
-  },
-  {
-    name: 'Banner',
-    description: 'Banner components for announcements and promotions.',
-    preview: BannerPreviews.basic,
-  },
-  {
-    name: 'Box',
-    description: 'Layout primitive for spacing and styling containers.',
-    preview: BoxPreviews.basic,
-  },
-  {
-    name: 'Breadcrumb',
-    description: 'Navigation breadcrumbs showing the current path or hierarchy.',
-    preview: BreadcrumbPreviews.basic,
-  },
-  {
-    name: 'Button',
-    description: 'Beautiful, responsive buttons with hover effects and icon support.',
-    preview: ButtonPreviews.basic,
-  },
-  {
-    name: 'Card',
-    description: 'Versatile card components for displaying content and information.',
-    preview: CardPreviews.basic,
-  },
-  {
-    name: 'CloseButton',
-    description: 'Dismiss or close button for modals and overlays.',
-    preview: CloseButtonPreviews.basic,
-  },
-  // {
-  //   name: 'Code',
-  //   description: 'Inline or block code display.',
-  //   preview: CodePreviews.basic,
-  // },
+  { name: 'Accordion', description: 'Vertically stacked disclosure sections.', preview: AccordionPreview.basic },
+  { name: 'Alert', description: 'Contextual status and feedback banners.', preview: AlertPreviews.basic },
+  { name: 'Avatar', description: 'User avatars with monogram fallback.', preview: AvatarPreviews.basic },
+  { name: 'Badge', description: 'Compact tinted status and count capsules.', preview: BadgePreviews.basic },
+  { name: 'Banner', description: 'Prominent contextual banners and callouts.', preview: BannerPreviews.basic },
+  { name: 'Box', description: 'Flexible layout container primitive.', preview: BoxPreviews.basic },
+  { name: 'Breadcrumb', description: 'Hierarchical path navigation trail.', preview: BreadcrumbPreviews.basic },
+  { name: 'Button', description: 'macOS-inspired push buttons with states.', preview: ButtonPreviews.basic },
+  { name: 'Card', description: 'Elevated grouped surface containers.', preview: CardPreviews.basic },
+  { name: 'CloseButton', description: 'Circular dismiss control for panels.', preview: CloseButtonPreviews.basic },
   {
     name: 'ContentScrollable',
-    description: 'Scrollable content area with custom behavior.',
+    description: 'Scrollable container with thin scrollbars.',
     preview: ContentScrollablePreviews.basic,
   },
-  {
-    name: 'Div',
-    description: 'Layout div with optional styling.',
-    preview: DivPreviews.basic,
-  },
-  {
-    name: 'Empty',
-    description: 'Empty state placeholder when no data or content.',
-    preview: EmptyPreviews.basic,
-  },
-  {
-    name: 'Figure',
-    description: 'Figure with optional caption for images or diagrams.',
-    preview: FigurePreviews.basic,
-  },
-  {
-    name: 'FullScreenToggle',
-    description: 'Toggle fullscreen mode for content or media.',
-    preview: FullScreenTogglePreviews.basic,
-  },
-  {
-    name: 'Gallery',
-    description: 'Image or media gallery layout.',
-    preview: GalleryPreviews.basic,
-  },
-  {
-    name: 'Highlighter',
-    description: 'Text highlighting for search or emphasis.',
-    preview: HighlighterPreviews.basic,
-  },
-  {
-    name: 'Image',
-    description: 'Image component with loading and error states.',
-    preview: ImagePreviews.basic,
-  },
-  {
-    name: 'JsonViewer',
-    description: 'Tree or formatted view for JSON data.',
-    preview: JsonViewerPreviews.basic,
-  },
-  {
-    name: 'Link',
-    description: 'Styled link or anchor component.',
-    preview: LinkPreviews.basic,
-  },
-  {
-    name: 'LinkBar',
-    description: 'Horizontal bar of links or actions.',
-    preview: LinkBarPreviews.basic,
-  },
-  {
-    name: 'LinkButton',
-    description: 'Button styled as a link.',
-    preview: LinkButtonPreviews.basic,
-  },
-  {
-    name: 'Lists',
-    description: 'Ordered, unordered, and list groups.',
-    preview: ListsPreviews.basic,
-  },
+  { name: 'Div', description: 'Lightweight bordered surface wrapper.', preview: DivPreviews.basic },
+  { name: 'Dropdown', description: 'Pop-up select menu with keyboard navigation.', preview: DropdownPreviews.basic },
+  { name: 'Empty', description: 'Centered empty-state placeholder.', preview: EmptyPreviews.basic },
+  { name: 'Figure', description: 'Semantic media container with caption.', preview: FigurePreviews.basic },
+  { name: 'FullScreenToggle', description: 'Toggle browser fullscreen mode.', preview: FullScreenTogglePreviews.basic },
+  { name: 'Gallery', description: 'Responsive multi-pattern media gallery.', preview: GalleryPreviews.basic },
+  { name: 'Highlighter', description: 'Case-insensitive keyword highlighting.', preview: HighlighterPreviews.basic },
+  { name: 'Image', description: 'Image with lazy loading and fallback.', preview: ImagePreviews.basic },
+  { name: 'JsonViewer', description: 'Safe syntax-highlighted JSON viewer.', preview: JsonViewerPreviews.basic },
+  { name: 'Link', description: 'Styled internal and external anchor.', preview: LinkPreviews.basic },
+  { name: 'LinkBar', description: 'Horizontal toolbar link strip.', preview: LinkBarPreviews.basic },
+  { name: 'LinkButton', description: 'Navigation link styled as a button.', preview: LinkButtonPreviews.basic },
+  { name: 'Lists', description: 'Grouped, ordered, and unordered lists.', preview: ListsPreviews.basic },
   {
     name: 'ScrollToTop',
-    description: 'Button to scroll back to top of page.',
+    description: 'Translucent floating return-to-top control.',
     preview: ScrollToTopPreviews.basic,
   },
-  {
-    name: 'SectionHeader',
-    description: 'Section title and optional description.',
-    preview: SectionHeaderPreviews.basic,
-  },
-  {
-    name: 'Dropdown',
-    description: 'Single-select dropdown menu with keyboard navigation.',
-    preview: DropdownPreviews.basic,
-  },
-  {
-    name: 'Skeleton',
-    description: 'Loading skeleton placeholders.',
-    preview: SkeletonPreviews.basic,
-  },
-  {
-    name: 'Spinner',
-    description: 'Loading spinner indicator.',
-    preview: SpinnerPreviews.basic,
-  },
-  {
-    name: 'Splitter',
-    description: 'Resizable split panes.',
-    preview: SplitterPreviews.basic,
-  },
-  {
-    name: 'Stack',
-    description: 'Vertical or horizontal stack layout.',
-    preview: StackPreviews.basic,
-  },
-  {
-    name: 'Stepper',
-    description: 'Step indicator for wizards or processes.',
-    preview: StepperPreviews.basic,
-  },
-  {
-    name: 'Table',
-    description: 'Data table with rows and columns.',
-    preview: TablePreviews.basic,
-  },
-  {
-    name: 'Tabs',
-    description: 'Tabbed interface for switching content.',
-    preview: TabsPreviews.basic,
-  },
-  {
-    name: 'Tag',
-    description: 'Tags for labels, filters, or categories.',
-    preview: TagPreviews.basic,
-  },
-  {
-    name: 'Toggle',
-    description: 'Toggle switch for on/off options.',
-    preview: TogglePreviews.basic,
-  },
-  {
-    name: 'Typography',
-    description: 'Heading, paragraph, and text components.',
-    preview: TypographyPreviews.basic,
-  },
+  { name: 'SectionHeader', description: 'Section title and subtitle header.', preview: SectionHeaderPreviews.basic },
+  { name: 'Skeleton', description: 'Soft shimmer loading placeholder.', preview: SkeletonPreviews.basic },
+  { name: 'Spinner', description: '12-spoke macOS radial activity indicator.', preview: SpinnerPreviews.basic },
+  { name: 'Splitter', description: 'Pointer and keyboard resizable split panes.', preview: SplitterPreviews.basic },
+  { name: 'Stack', description: 'Flexible row and column stack layout.', preview: StackPreviews.basic },
+  { name: 'Stepper', description: 'Vertical guide-style step timeline.', preview: StepperPreviews.basic },
+  { name: 'Table', description: 'Hairline data table with tabular numerals.', preview: TablePreviews.basic },
+  { name: 'Tabs', description: 'macOS segmented control tabs.', preview: TabsPreviews.basic },
+  { name: 'Tag', description: 'Finder-inspired dot tag chips.', preview: TagPreviews.basic },
+  { name: 'Toggle', description: 'Pressable toggle buttons and groups.', preview: TogglePreviews.basic },
+  { name: 'Typography', description: 'Heading, paragraph, and text primitives.', preview: TypographyPreviews.basic },
 ];
+
 const ComponentsShowCase: React.FC = () => {
   const [searchQuery, setSearchQuery] = useState('');
 
@@ -241,29 +101,42 @@ const ComponentsShowCase: React.FC = () => {
   }, [searchQuery]);
 
   return (
-    <div className="py-8 sm:py-12">
+    <div className="py-10 sm:py-14">
       <div className="docs-width">
         <div className="text-center">
+          <p className="mb-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-[var(--docs-accent)]">
+            Interactive
+          </p>
           <h1 className="docs-page-title">Component showcase</h1>
+          <p className="mx-auto mt-2.5 max-w-xl text-sm text-muted-foreground">
+            Explore live previews of Kalki UI components side by side in light and dark mode.
+          </p>
         </div>
 
-        <div className="mt-5 max-w-md mx-auto">
+        <div className="relative mx-auto mt-6 max-w-md">
+          <Search
+            size={15}
+            className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground"
+            aria-hidden="true"
+          />
           <input
             type="search"
-            placeholder="Search components by name or description..."
+            placeholder="Search components by name or description…"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             aria-label="Search components"
-            className="w-full h-10 rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+            className="docs-input pl-9"
           />
         </div>
 
-        <div className="mt-5 grid grid-cols-[repeat(auto-fit,minmax(min(100%,16rem),1fr))] gap-3">
+        <div className="mt-7 grid grid-cols-[repeat(auto-fit,minmax(min(100%,17rem),1fr))] gap-3.5">
           {filteredComponents.length > 0 ? (
-            filteredComponents.map((component) => <PreviewCard key={component.name} name={component.name} preview={component.preview} />)
+            filteredComponents.map((component) => (
+              <PreviewCard key={component.name} name={component.name} preview={component.preview} />
+            ))
           ) : (
-            <p className="col-span-full text-center text-muted-foreground py-12">
-              No components match &quot;{searchQuery}&quot;
+            <p className="col-span-full py-12 text-center text-sm text-muted-foreground">
+              No components match &ldquo;{searchQuery}&rdquo;
             </p>
           )}
         </div>

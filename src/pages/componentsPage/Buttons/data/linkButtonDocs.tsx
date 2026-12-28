@@ -17,11 +17,7 @@ export default function BasicLinkButton() {
   );
 }
 `,
-    snippet: (
-      <LinkButton>
-        Click me
-      </LinkButton>
-    ),
+    snippet: <LinkButton>Click me</LinkButton>,
   },
   {
     title: 'LinkButton Variants',

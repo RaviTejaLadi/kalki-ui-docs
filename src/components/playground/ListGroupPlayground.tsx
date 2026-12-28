@@ -15,13 +15,9 @@ const ListGroupPlayground = () => {
   const [selected, setSelected] = useState('Profile');
 
   const generateCode = () => {
-    const props = [
-      `size="${size}"`,
-      showDividers && 'showDividers',
-      showArrows && 'showArrows',
-    ].filter(Boolean);
+    const attrs = [`size="${size}"`, showDividers && 'showDividers', showArrows && 'showArrows'].filter(Boolean);
 
-    return `<ListGroups ${props.join(' ')}>
+    return `<ListGroups ${attrs.join(' ')}>
   <ListGroupItem${
     withIcons ? ' icon={<User className="size-4" />}' : ''
   } label="Profile" description="View your account" onClick={() => {}} />

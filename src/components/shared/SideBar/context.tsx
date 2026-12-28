@@ -1,11 +1,13 @@
 import React from 'react';
 import { SidebarContextType } from './types';
 
+const noop = () => undefined;
+
 export const SidebarContext = React.createContext<SidebarContextType>({
   expanded: true,
-  setExpanded: () => {},
+  setExpanded: noop,
   railExpanded: false,
-  setRailExpanded: () => {},
+  setRailExpanded: noop,
 });
 
 export const useSidebar = () => React.useContext(SidebarContext);

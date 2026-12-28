@@ -1,6 +1,10 @@
 {
   "cleanUrls": true,
   "redirects": [
-    { "source": "/components/model", "destination": "/components/modal", "permanent": true }
+    {
+      "source": "/components/model",
+      "destination": "/components/modal",
+      "permanent": true
+    }
   ]
 }
