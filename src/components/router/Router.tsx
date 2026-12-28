@@ -7,7 +7,6 @@ const ComponentsShowCase = lazy(() => import('@/pages/ComponentsShowCase/Compone
 
 const Home = lazy(() => import('@/pages/homePage/HomePage'));
 const GetStarted = lazy(() => import('@/pages/getStartedPage/GetStartedPage'));
-const Colors = lazy(() => import('@/pages/Colors'));
 const Components = lazy(() => import('@/pages/componentsPage/componentsPage'));
 const NotFoundScreen = lazy(() => import('@/pages/NotFound'));
 const Blocks = lazy(() => import('@/pages/blocks'));
@@ -32,10 +31,6 @@ const AppRoutes = () => {
         {
           path: 'get-started',
           element: <GetStarted />,
-        },
-        {
-          path: 'colors',
-          element: <Colors />,
         },
         {
           path: 'components/*',

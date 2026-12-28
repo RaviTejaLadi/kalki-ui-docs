@@ -6,3 +6,8 @@ interface ImportMetaEnv {
   readonly VITE_APP_DESCRIPTION: string;
   // more env variables...
 }
+
+declare module '*?raw' {
+  const content: string;
+  export default content;
+}

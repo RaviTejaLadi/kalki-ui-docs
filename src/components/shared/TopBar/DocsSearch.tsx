@@ -3,17 +3,28 @@ import { ArrowUpRight, Search, X } from 'lucide-react';
 import { useEffect, useMemo, useState, type KeyboardEvent as ReactKeyboardEvent } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { categorizedRoutesComponents } from '@/components/Layout/ComponentsLayout/categorizedRoutesComponents';
+import { categorizedBlocksRoutesData } from '@/components/Layout/BlocksLayout/categorizedBlocksRoutes';
+import { blocksCatalog } from '@/components/Layout/BlocksLayout/blocksCatalog';
 
 const pages = [
   { label: 'Quick start', path: '/get-started', description: 'Install and use Kalki UI' },
   { label: 'Components', path: '/components', description: 'Component catalog' },
   { label: 'Component showcase', path: '/components-showcase', description: 'Live component examples' },
-  { label: 'Blocks', path: '/blocks', description: 'Ready-to-use layouts' },
-  { label: 'Colors', path: '/colors', description: 'Color tokens and palettes' },
+  { label: 'Blocks (100)', path: '/blocks', description: '100 unique ready-to-use UI blocks' },
 ];
 
 const searchablePages = [
   ...pages,
+  ...categorizedBlocksRoutesData.map(({ category, path, description, count }) => ({
+    label: category,
+    path,
+    description: `Blocks (${count}) · ${description}`,
+  })),
+  ...blocksCatalog.map(({ title, category, categoryPath, id, description, number }) => ({
+    label: `#${String(number).padStart(2, '0')} ${title}`,
+    path: `${categoryPath}#${id}`,
+    description: `${category} · ${description}`,
+  })),
   ...categorizedRoutesComponents.flatMap(({ category, components }) =>
     components.map(({ label, path, description }) => ({
       label,

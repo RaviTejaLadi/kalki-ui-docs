@@ -32,7 +32,6 @@ const TopBar: React.FC = () => {
     { title: 'Components', to: '/components', size: 'xs' as const },
     { title: 'Blocks', to: '/blocks', size: 'xs' as const },
     { title: 'State Vault', to: 'https://state-vault-docs.vercel.app/', size: 'xs' as const },
-    { title: 'Colors', to: '/colors', size: 'xs' as const },
   ];
 
   const toggleSidebar = () => {

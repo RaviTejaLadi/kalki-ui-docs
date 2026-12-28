@@ -10,7 +10,6 @@ const menu = [
   { title: 'Components', url: '/components' },
   { title: 'Showcase', url: '/components-showcase' },
   { title: 'Blocks', url: '/blocks' },
-  { title: 'Colors', url: '/colors' },
 ];
 
 export function Navbar() {

@@ -20,24 +20,48 @@ export const pages = {
       'Explore interactive previews of Kalki UI React components, including buttons, accordions, badges, and more.',
   },
   '/blocks': {
-    title: 'React UI Blocks',
-    description: 'Browse reusable Kalki UI blocks for hero sections, cards, and error pages.',
+    title: '100 React UI Blocks',
+    description: 'Browse 100 unique, responsive Kalki UI blocks across 10 categories with live previews and copy-paste TSX.',
   },
   '/blocks/hero-section': {
     title: 'Hero Section Blocks',
-    description: 'Explore React hero section examples built with Kalki UI and Tailwind CSS.',
+    description: 'Explore 10 unique React hero section blocks built with Kalki UI and Tailwind CSS.',
+  },
+  '/blocks/navigation': {
+    title: 'Navigation & Footer Blocks',
+    description: 'Explore 10 unique React navbar, sidebar shell, and footer blocks built with Kalki UI.',
+  },
+  '/blocks/features': {
+    title: 'Features & Bento Blocks',
+    description: 'Explore 10 unique React feature grid, bento showcase, and walkthrough blocks built with Kalki UI.',
   },
   '/blocks/cards': {
-    title: 'Card Blocks',
-    description: 'Explore reusable React card layouts built with Kalki UI and Tailwind CSS.',
+    title: 'Card & Profile Blocks',
+    description: 'Explore 10 unique React card, profile, product, poll, and media player blocks built with Kalki UI.',
+  },
+  '/blocks/pricing': {
+    title: 'Pricing & Commerce Blocks',
+    description: 'Explore 10 unique React pricing, comparison table, calculator, cart, and invoice blocks.',
+  },
+  '/blocks/social-proof': {
+    title: 'Social Proof & CTA Blocks',
+    description: 'Explore 10 unique React testimonial, logo cloud, review breakdown, and CTA blocks.',
+  },
+  '/blocks/auth-forms': {
+    title: 'Auth, Form & Onboarding Blocks',
+    description: 'Explore 10 unique React authentication, OTP, contact form, wizard, and settings blocks.',
+  },
+  '/blocks/dashboards': {
+    title: 'Dashboard & Stats Blocks',
+    description: 'Explore 10 unique React KPI, chart, table, status monitor, kanban, and inbox blocks.',
+  },
+  '/blocks/content': {
+    title: 'Content, FAQ & Timeline Blocks',
+    description: 'Explore 10 unique React FAQ, changelog, roadmap, blog, stepper, and job board blocks.',
   },
   '/blocks/error-pages': {
-    title: 'Error Page Blocks',
-    description: 'Explore error page layouts built with Kalki UI for React apps.',
-  },
-  '/colors': {
-    title: 'Tailwind CSS Colors',
-    description: 'Browse and copy Tailwind CSS colors in HEX, RGB, and HSL formats.',
+    title: 'Error & Status Page Blocks',
+    description: 'Explore 10 unique React HTTP error and recovery page blocks built with Kalki UI.',
   },
   '/components/grid-background': {
     title: 'Grid Background',
