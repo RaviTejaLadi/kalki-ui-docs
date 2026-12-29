@@ -142,6 +142,9 @@ export const BlockShowcaseCard: React.FC<BlockShowcaseCardProps> = ({
             <Badge variant="outline" size="sm" pill className="text-[11px] font-medium">
               {block.variant}
             </Badge>
+            <span className="hidden max-w-[13rem] truncate rounded-md border border-border/70 bg-background/70 px-2 py-0.5 font-mono text-[10px] text-muted-foreground xl:inline-flex">
+              blocks/{block.id}
+            </span>
             <button
               type="button"
               onClick={() => {
