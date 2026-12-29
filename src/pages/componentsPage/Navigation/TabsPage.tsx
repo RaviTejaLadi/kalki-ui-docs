@@ -1,18 +1,16 @@
-import { SectionHeader, TableList, Heading, Div, SectionHeaderTitle } from 'kalki-ui';
-import { DocsDivider } from '@/components/shared/DocsDivider';
+import { TableList, Heading, Div } from 'kalki-ui';
 import { docs, columns, tabsRows, tabRows } from './data/tabsData';
 import DocumentationRenderer from '@/components/shared/DocumentationRenderer/DocumentationRenderer';
 import TabsPlayground from '@/components/playground/TabsPlayground';
 const TabsPage = () => {
   return (
     <div className="container">
-      <SectionHeader variant="transparent" size="sm">
-        <SectionHeaderTitle className="tracking-wide">Tabs</SectionHeaderTitle>
-      </SectionHeader>
-      <DocsDivider />
       <TabsPlayground />
-      <DocsDivider />
       <DocumentationRenderer data={docs} componentName="Tabs" />
+      <div id="props" className="my-8 mb-4 scroll-mt-24 border-b border-border/75 pb-3">
+        <p className="docs-eyebrow mb-1">API Reference</p>
+        <h2 className="text-lg font-semibold tracking-[-0.02em] text-foreground">Props</h2>
+      </div>
       <Div className="space-y-5">
         <Div>
           <Heading as="h6" className="mb-2 text-muted-foreground">

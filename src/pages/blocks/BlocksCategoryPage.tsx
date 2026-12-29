@@ -70,8 +70,12 @@ export const BlocksCategoryPage: React.FC<BlocksCategoryPageProps> = ({ category
   return (
     <div className="mx-auto w-full max-w-[82rem] px-4 sm:px-6 lg:px-8">
       {/* Header */}
-      <header className="mb-7 border-b border-border/80 pb-6">
-        <div className="mb-3 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
+      <header className="relative mb-8 border-b border-border/80 pb-6">
+        <div
+          aria-hidden="true"
+          className="docs-dot-grid-fade pointer-events-none absolute -top-6 right-0 h-44 w-72 opacity-50"
+        />
+        <div className="relative mb-3 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
           <Link to="/blocks" className="inline-flex items-center gap-1 transition-colors hover:text-foreground">
             <ArrowLeft className="size-3.5" aria-hidden="true" />
             All Blocks
@@ -82,10 +86,10 @@ export const BlocksCategoryPage: React.FC<BlocksCategoryPageProps> = ({ category
           </span>
         </div>
 
-        <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+        <div className="relative flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
           <div className="min-w-0">
-            <div className="flex items-center gap-3">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--docs-wash)] text-[var(--docs-accent)]">
+            <div className="flex flex-wrap items-center gap-3">
+              <div className="docs-category-icon h-11 w-11 flex-none">
                 <CategoryIcon className="size-5" aria-hidden="true" />
               </div>
               <div>
@@ -97,7 +101,7 @@ export const BlocksCategoryPage: React.FC<BlocksCategoryPageProps> = ({ category
                 {blocks.length} unique
               </Badge>
             </div>
-            <p className="mt-2.5 max-w-2xl text-sm leading-relaxed text-muted-foreground">{category.description}</p>
+            <p className="mt-2.5 max-w-2xl text-sm leading-relaxed text-muted-foreground [text-wrap:pretty]">{category.description}</p>
           </div>
 
           <div className="relative w-full lg:w-72">

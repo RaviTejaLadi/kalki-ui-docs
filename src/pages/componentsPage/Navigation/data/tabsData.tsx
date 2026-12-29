@@ -54,6 +54,17 @@ export default function BasicTabsExample() {
 `,
     snippet: <BasicTabsExample />,
   },
+  {
+    level: 'advanced',
+    title: 'Project Settings Tabs with Disabled Panel',
+    desc: 'Organize dense workspace configuration cleanly across tabbed sections while gating restricted tabs.',
+    code: `<Tabs size="sm" active={tab} onTabChange={setTab}>\n  <Tab label="General" value="general">Workspace name & icon settings.</Tab>\n  <Tab label="Security" value="security">2FA & session timeout policies.</Tab>\n  <Tab label="Audit Logs" value="audit" disabled>Enterprise only.</Tab>\n</Tabs>`,
+    snippet: (
+      <div className="w-full max-w-md">
+        <BasicTabsExample />
+      </div>
+    ),
+  },
 ];
 
 export const columns = ['Name', 'Type', 'Default', 'Description'];

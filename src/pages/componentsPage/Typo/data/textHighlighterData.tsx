@@ -1,3 +1,4 @@
+import { TextHighlighter, TextHighlighterText } from 'kalki-ui';
 import { docsData } from '@/types/docsData';
 import { BasicHighlightExample } from '../examples/BasicHighlightExample';
 
@@ -86,6 +87,27 @@ export default function Example() {
   );
 }
 `,
+    snippet: <BasicHighlightExample />,
+  },
+  {
+    level: 'medium',
+    title: 'Inline Documentation Keyword Callouts',
+    desc: 'Emphasize architectural concepts cleanly inside readable paragraphs.',
+    code: `import { TextHighlighter } from 'kalki-ui';\n\n<TextHighlighter defaultVariant="pill">\n  Ship <TextHighlighter.Text color="#0071e3">accessible</TextHighlighter.Text> and{' '}\n  <TextHighlighter.Text color="#248a3d">theme-safe</TextHighlighter.Text> React apps.\n</TextHighlighter>`,
+    snippet: (
+      <p className="max-w-md text-sm leading-relaxed text-foreground">
+        <TextHighlighter defaultVariant="pill">
+          Ship <TextHighlighterText color="#0071e3">accessible</TextHighlighterText> and{' '}
+          <TextHighlighterText color="#248a3d">theme-safe</TextHighlighterText> React apps.
+        </TextHighlighter>
+      </p>
+    ),
+  },
+  {
+    level: 'advanced',
+    title: 'Annotated Release Summary with Mixed Variants',
+    desc: 'Combine compound `TextHighlighter.Text` spans with automatic readable contrast detection.',
+    code: `<TextHighlighter defaultEmphasis="semibold">\n  v3.3 adds <TextHighlighter.Text variant="glass" color="#5e5ce6">200 blocks</TextHighlighter.Text>,{' '}\n  <TextHighlighter.Text variant="underline" color="#ff9f0a">3-tier docs</TextHighlighter.Text>, and{' '}\n  <TextHighlighter.Text variant="tag" color="#248a3d">ecosystem</TextHighlighter.Text> pages.\n</TextHighlighter>`,
     snippet: <BasicHighlightExample />,
   },
 ];

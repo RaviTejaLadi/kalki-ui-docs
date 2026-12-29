@@ -55,4 +55,17 @@ export default function OutlinedHighlighter() {
       </Highlighter>
     ),
   },
+  {
+    level: 'advanced',
+    title: 'Live Search Results Snippet Card',
+    desc: 'Highlight multiple matched query phrases inside glass pills with automatic readable contrast.',
+    code: `<div className="rounded-xl border border-border bg-card p-4 text-sm">\n  <Highlighter variant="glass" emphasis="semibold" highlightText={['AppShell', 'Tooltip', 'Popover']}>\n    Updated AppShell border alignment plus 8-position Tooltip and Popover placement.\n  </Highlighter>\n</div>`,
+    snippet: (
+      <div className="w-full max-w-md rounded-xl border border-border bg-card p-4 text-sm">
+        <Highlighter variant="glass" emphasis="semibold" highlightText={['AppShell', 'Tooltip', 'Popover']}>
+          Updated AppShell border alignment plus 8-position Tooltip and Popover placement.
+        </Highlighter>
+      </div>
+    ),
+  },
 ];

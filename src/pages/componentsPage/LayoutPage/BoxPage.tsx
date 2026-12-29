@@ -1,5 +1,4 @@
-import { SectionHeader, TableList, SectionHeaderTitle } from 'kalki-ui';
-import { DocsDivider } from '@/components/shared/DocsDivider';
+import { TableList } from 'kalki-ui';
 import DocumentationRenderer from '@/components/shared/DocumentationRenderer/DocumentationRenderer';
 import { docs, columns, rows } from './data/boxData';
 import { IMetaData } from '@/types/metaData';
@@ -18,16 +17,12 @@ const BoxPage = () => {
   return (
     <div className="container">
       <Head {...metaData} />
-      <SectionHeader variant="transparent" size="sm">
-        <SectionHeaderTitle className="tracking-wide">{metaData.title}</SectionHeaderTitle>
-      </SectionHeader>
-      <DocsDivider />
       <BoxPlayground />
-      <DocsDivider />
       <DocumentationRenderer data={docs} componentName="Box" />
-      <SectionHeader variant="transparent" size="sm">
-        <SectionHeaderTitle className="tracking-wide">Props</SectionHeaderTitle>
-      </SectionHeader>
+      <div id="props" className="my-8 mb-4 scroll-mt-24 border-b border-border/75 pb-3">
+        <p className="docs-eyebrow mb-1">API Reference</p>
+        <h2 className="text-lg font-semibold tracking-[-0.02em] text-foreground">Props</h2>
+      </div>
       <TableList columns={columns} rows={rows} code CodeColumn={0} />
     </div>
   );

@@ -13,7 +13,7 @@ export const SidebarMenuSub = React.forwardRef<HTMLDivElement, SidebarMenuSubPro
     return (
       <div ref={ref} className={cn('space-y-1 ', className)} {...props}>
         {React.Children.map(children, (child) => {
-          if (React.isValidElement(child)) {
+          if (React.isValidElement(child) && typeof child.type !== 'string') {
             return React.cloneElement(child as React.ReactElement<any>, {
               isOpen,
               onOpenChange: setIsOpen,

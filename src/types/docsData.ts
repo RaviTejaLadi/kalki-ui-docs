@@ -8,11 +8,14 @@ import React from 'react';
  * @property {string} code - Code example as a string
  * @property {React.ReactNode} snippet - React component or element for demonstration
  */
+type ExampleLevel = 'basic' | 'medium' | 'advanced';
+
 interface docsData {
   title: string;
   desc?: string;
+  level?: ExampleLevel;
   code: string;
   snippet: React.ReactNode;
 }
 
-export { type docsData };
+export { type docsData, type ExampleLevel };

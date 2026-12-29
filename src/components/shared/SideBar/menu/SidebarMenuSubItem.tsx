@@ -4,7 +4,8 @@ import { SidebarMenuSubItemProps } from '../types';
 import { cn } from '@/utils';
 
 export const SidebarMenuSubItem = React.forwardRef<HTMLAnchorElement, SidebarMenuSubItemProps>(
-  ({ className, isOpen, children, to, icon, ...props }, ref) => {
+  ({ className, isOpen, onOpenChange: _onOpenChange, children, to, icon, ...props }, ref) => {
+    void _onOpenChange;
     if (!isOpen) return null;
 
     return (

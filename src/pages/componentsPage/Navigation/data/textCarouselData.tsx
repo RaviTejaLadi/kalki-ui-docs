@@ -58,4 +58,19 @@ export default function AutoplayTextCarousel() {
       </TextCarousel>
     ),
   },
+  {
+    level: 'advanced',
+    title: 'Release Status Announcement Strip',
+    desc: 'Rotate clickable changelog highlights inside a compact topbar promo strip that pauses on hover and focus.',
+    code: `<TextCarousel interval={4500} size="xs" className="max-w-xl">\n  <Paragraph>v3.3.0: 200 production-ready UI blocks now available</Paragraph>\n  <Paragraph>Ecosystem: 6 companion sub-packages linked in docs</Paragraph>\n  <Paragraph>A11y: Hover-only scrollbars & 8-position overlays</Paragraph>\n</TextCarousel>`,
+    snippet: (
+      <div className="w-full max-w-xl">
+        <TextCarousel interval={4500} size="xs">
+          <Paragraph className="text-xs font-medium">v3.3.0: 200 production-ready UI blocks now available</Paragraph>
+          <Paragraph className="text-xs font-medium">Ecosystem: 6 companion sub-packages linked in docs</Paragraph>
+          <Paragraph className="text-xs font-medium">A11y: Hover-only scrollbars &amp; 8-position overlays</Paragraph>
+        </TextCarousel>
+      </div>
+    ),
+  },
 ];

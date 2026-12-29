@@ -1,5 +1,4 @@
-import { SectionHeader, TableList, Div, SectionHeaderTitle } from 'kalki-ui';
-import { DocsDivider } from '@/components/shared/DocsDivider';
+import { TableList, Div } from 'kalki-ui';
 import React from 'react';
 import { docs, columns, rows, componentHierarchyCode } from './data/linkButtonDocs';
 import DocumentationRenderer from '@/components/shared/DocumentationRenderer/DocumentationRenderer';
@@ -18,20 +17,17 @@ const LinkButtonPage: React.FC = () => {
   return (
     <div className="container">
       <Head {...metaData} />
-      <SectionHeader variant="transparent" size="sm">
-        <SectionHeaderTitle className="tracking-wide">{metaData.title}</SectionHeaderTitle>
-      </SectionHeader>
-      <DocsDivider />
       <LinkButtonPlayground />
-      <DocsDivider />
       <DocumentationRenderer className="my-4" data={docs} componentName="LinkButton" />
-      <SectionHeader variant="transparent" size="sm">
-        <SectionHeaderTitle className="tracking-wide">Props</SectionHeaderTitle>
-      </SectionHeader>
+      <div id="props" className="my-8 mb-4 scroll-mt-24 border-b border-border/75 pb-3">
+        <p className="docs-eyebrow mb-1">API Reference</p>
+        <h2 className="text-lg font-semibold tracking-[-0.02em] text-foreground">Props</h2>
+      </div>
       <TableList columns={columns} rows={rows} code CodeColumn={0} />
-      <SectionHeader variant="transparent" size="sm" className="mt-4">
-        <SectionHeaderTitle className="tracking-wide">Component Hierarchy</SectionHeaderTitle>
-      </SectionHeader>
+      <div id="hierarchy" className="mb-3 mt-8 scroll-mt-24 border-b border-border/75 pb-3">
+        <p className="docs-eyebrow mb-1">Architecture</p>
+        <h2 className="text-lg font-semibold tracking-[-0.02em] text-foreground">Component Hierarchy</h2>
+      </div>
       <Div borderStyle="solid">
         <SyntaxHighlighter code={componentHierarchyCode} language="html" />
       </Div>

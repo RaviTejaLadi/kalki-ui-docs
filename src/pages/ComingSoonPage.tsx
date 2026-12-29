@@ -1,25 +1,34 @@
-import { RocketLaunchIcon } from '@heroicons/react/24/outline';
-import { ClockIcon } from 'lucide-react';
+import { ArrowLeft, Clock, Rocket } from 'lucide-react';
+import { Link } from 'react-router-dom';
 
 const ComingSoonPage = () => {
   return (
-    <div className="container mx-auto max-w-2xl px-4 py-16">
-      <div className="flex flex-col items-center space-y-8 text-center">
-        <div className="flex items-center justify-center rounded-full bg-blue-50 p-6" aria-hidden="true">
-          <RocketLaunchIcon className="h-16 w-16 text-primary" />
-        </div>
+    <div className="docs-width max-w-2xl py-16 sm:py-24">
+      <div className="relative overflow-hidden rounded-2xl border border-border/85 bg-card/90 px-6 py-16 text-center shadow-[var(--docs-shadow-window)] sm:px-10">
+        <div
+          aria-hidden="true"
+          className="docs-dot-grid-fade pointer-events-none absolute inset-0 opacity-75"
+        />
+        <div className="relative mx-auto flex max-w-md flex-col items-center">
+          <div className="docs-category-icon mb-5 h-16 w-16 flex-none rounded-2xl" aria-hidden="true">
+            <Rocket className="size-7" />
+          </div>
 
-        <div className="flex items-center justify-center space-x-4 text-muted-foreground" aria-live="polite">
-          <ClockIcon className="h-5 w-5" aria-hidden="true" />
-          <span className="text-sm">Component under development</span>
-        </div>
+          <span className="docs-pill-badge mb-4" aria-live="polite">
+            <Clock className="size-3 text-[var(--docs-accent)]" aria-hidden="true" />
+            Component under development
+          </span>
 
-        <div className="space-y-4">
-          <h1 className="text-3xl font-bold text-foreground"> Page is Coming Soon</h1>
+          <h1 className="docs-page-title">Coming Soon</h1>
 
-          <p className="mx-auto max-w-md text-lg text-muted-foreground">
-            We&apos;re currently working on developing the component. Stay tuned for exciting updates!
+          <p className="mt-3 text-sm leading-relaxed text-muted-foreground [text-wrap:pretty] sm:text-base">
+            We&apos;re currently crafting this page and its interactive examples. Stay tuned for updates!
           </p>
+
+          <Link to="/components" className="docs-action docs-action-primary mt-7">
+            <ArrowLeft className="size-4" aria-hidden="true" />
+            Browse components
+          </Link>
         </div>
       </div>
     </div>

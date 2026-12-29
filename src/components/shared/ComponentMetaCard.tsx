@@ -83,31 +83,31 @@ export default function ComponentMetaCard({ meta }: ComponentMetaCardProps) {
   };
 
   return (
-    <div className="rounded-lg border dark:border-gray-800 border-gray-200 my-4 overflow-hidden transition-all ">
-      <div className="px-6 py-4 border-b border-gray-200 dark:border-gray-800 flex items-center justify-between">
-        <h2 className="text-lg font-semibold text-gray-900 dark:text-gray-100 flex items-center">
-          <Info size={18} className="mr-2 text-[--icon-color]" />
+    <div className="my-5 overflow-hidden rounded-2xl border border-border/85 bg-card shadow-[var(--docs-shadow-card)]">
+      <div className="flex items-center justify-between border-b border-border/75 bg-muted/35 px-5 py-3.5">
+        <h2 className="flex items-center text-sm font-semibold text-foreground">
+          <Info size={16} className="mr-2 text-[var(--docs-accent)]" aria-hidden="true" />
           Component Metadata
         </h2>
         {meta.componentName && (
-          <div className="px-3 py-1 bg-gray-200 dark:bg-gray-800 rounded-full text-sm font-medium text-foreground">
+          <div className="rounded-full border border-border/80 bg-card px-2.5 py-0.5 font-mono text-xs font-medium text-foreground">
             {meta.componentName}
           </div>
         )}
       </div>
 
-      <div className="p-6">
-        <dl className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-y-6 gap-x-8">
+      <div className="p-5">
+        <dl className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {entries.map(([key, value]) => (
             <div
               key={key}
-              className="group hover:bg-gray-50 space-y-2 dark:hover:bg-gray-900/40 p-3 rounded-md transition-colors"
+              className="group space-y-1.5 rounded-xl border border-border/60 bg-background/50 p-3 transition-colors hover:border-[var(--docs-accent)]/35 hover:bg-muted/30"
             >
-              <dt className="text-sm font-medium text-gray-600 dark:text-gray-400 mb-1 flex items-center">
-                <Code size={14} className="mr-1.5 opacity-70" />
+              <dt className="flex items-center text-xs font-medium text-muted-foreground">
+                <Code size={13} className="mr-1.5 opacity-70" aria-hidden="true" />
                 {formatLabel(key)}
               </dt>
-              <dd className="text-sm text-gray-900 dark:text-gray-200 break-words">{renderValue(key, value)}</dd>
+              <dd className="break-words text-sm text-foreground">{renderValue(key, value)}</dd>
             </div>
           ))}
         </dl>

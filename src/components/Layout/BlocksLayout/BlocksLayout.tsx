@@ -6,6 +6,7 @@ import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@/co
 import { cn } from '@/utils';
 import { categorizedBlocksRoutesData, TOTAL_BLOCKS_COUNT } from './categorizedBlocksRoutes';
 import { blocksCatalog } from './blocksCatalog';
+import { FooterSection } from '@/pages/homePage/FooterSection';
 
 function BlocksSidebarContent({ onNavigate }: { onNavigate?: () => void }) {
   const location = useLocation();
@@ -34,7 +35,7 @@ function BlocksSidebarContent({ onNavigate }: { onNavigate?: () => void }) {
 
   return (
     <div className="flex h-full flex-col overflow-y-auto px-2 pb-12">
-      <div className="sticky top-0 z-10 bg-transparent px-1 pb-2.5 pt-3 backdrop-blur-md">
+      <div className="docs-sidebar-sticky sticky top-0 z-10 px-1 pb-2.5 pt-3">
         <div className="relative">
           <Search
             size={13}
@@ -160,7 +161,7 @@ const BlocksLayout = () => {
         <BlocksSidebarContent />
       </aside>
 
-      <div className="ml-0 w-full min-w-0 flex-1 overflow-x-hidden lg:ml-60">
+      <div className="ml-0 flex min-h-[calc(100vh-3.5rem)] w-full min-w-0 flex-1 flex-col overflow-x-hidden lg:ml-60">
         <div className="docs-header sticky top-14 z-20 flex items-center gap-2 border-b border-border/70 px-4 py-2 lg:hidden">
           <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
             <SheetTrigger asChild>
@@ -180,9 +181,10 @@ const BlocksLayout = () => {
           </Sheet>
         </div>
 
-        <div className="py-5 sm:py-7">
+        <div className="flex-1 py-5 sm:py-7">
           <Outlet />
         </div>
+        <FooterSection compact className="mt-10" />
       </div>
     </div>
   );

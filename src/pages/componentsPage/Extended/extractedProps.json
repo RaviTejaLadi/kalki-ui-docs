@@ -1,0 +1,4394 @@
+{
+  "ImageZoom": [
+    [
+      "src",
+      "string",
+      "required",
+      "Image source URL."
+    ],
+    [
+      "alt",
+      "string",
+      "required",
+      "Accessible alternative text for the image."
+    ],
+    [
+      "mode",
+      "ImageZoomMode",
+      "\"both\"",
+      "Interaction mode supporting hover lens, click/wheel zoom, or both."
+    ],
+    [
+      "zoom",
+      "number",
+      "undefined",
+      "Controlled zoom level."
+    ],
+    [
+      "defaultZoom",
+      "number",
+      "1",
+      "Initial zoom level for uncontrolled usage."
+    ],
+    [
+      "minZoom",
+      "number",
+      "1",
+      "Minimum zoom multiplier."
+    ],
+    [
+      "maxZoom",
+      "number",
+      "4",
+      "Maximum zoom multiplier."
+    ],
+    [
+      "zoomStep",
+      "number",
+      "0.5",
+      "Incremental zoom step for controls and keyboard shortcuts."
+    ],
+    [
+      "clickZoomLevel",
+      "number",
+      "2",
+      "Target zoom level when clicking the image at base zoom."
+    ],
+    [
+      "lensZoom",
+      "number",
+      "2.5",
+      "Magnification multiplier inside the hover lens."
+    ],
+    [
+      "lensSize",
+      "number",
+      "140",
+      "Diameter of the hover lens in pixels."
+    ],
+    [
+      "showControls",
+      "boolean",
+      "true",
+      "Shows the floating macOS zoom toolbar."
+    ],
+    [
+      "wheelZoom",
+      "boolean",
+      "true",
+      "Enables mouse-wheel zooming on the viewport."
+    ],
+    [
+      "onZoomChange",
+      "(zoom: number) => void",
+      "undefined",
+      "Callback fired whenever zoom level changes."
+    ],
+    [
+      "imgClassName",
+      "string",
+      "undefined",
+      "Additional CSS classes applied to the `<img>` element."
+    ]
+  ],
+  "ImageCropper": [
+    [
+      "src",
+      "string",
+      "required",
+      "Source URL of the image to crop."
+    ],
+    [
+      "alt",
+      "string",
+      "\"Crop preview\"",
+      "Accessible description for the image being cropped."
+    ],
+    [
+      "defaultAspectRatio",
+      "CropAspectPreset",
+      "\"free\"",
+      "Initial aspect ratio preset."
+    ],
+    [
+      "outputType",
+      "'image/png' | 'image/jpeg' | 'image/webp'",
+      "\"image/png\"",
+      "Output MIME type when exporting via canvas."
+    ],
+    [
+      "quality",
+      "number",
+      "0.92",
+      "Encoder quality (`0..1`) for lossy output formats."
+    ],
+    [
+      "crossOrigin",
+      "'' | 'anonymous' | 'use-credentials'",
+      "undefined",
+      "Cross-origin attribute applied when loading the image for canvas export."
+    ],
+    [
+      "cropButtonLabel",
+      "string",
+      "\"Crop image\"",
+      "Label shown on the primary crop button."
+    ],
+    [
+      "onCrop",
+      "(result: CropResult) => void",
+      "undefined",
+      "Fired when the user applies the crop."
+    ],
+    [
+      "onImageError",
+      "() => void",
+      "undefined",
+      "Fired whenever image loading fails."
+    ]
+  ],
+  "ImageEditor": [
+    [
+      "src",
+      "string",
+      "required",
+      "Source URL of the image to edit."
+    ],
+    [
+      "alt",
+      "string",
+      "\"Image editor\"",
+      "Accessible title / alt label for the canvas preview."
+    ],
+    [
+      "defaultState",
+      "Partial<ImageEditorState>",
+      "undefined",
+      "Initial adjustment values."
+    ],
+    [
+      "crossOrigin",
+      "'' | 'anonymous' | 'use-credentials'",
+      "undefined",
+      "Cross-origin attribute applied when loading the image for canvas export."
+    ],
+    [
+      "exportFileName",
+      "string",
+      "\"edited-image.png\"",
+      "Filename used if `downloadOnExport` is enabled."
+    ],
+    [
+      "downloadOnExport",
+      "boolean",
+      "false",
+      "Automatically triggers a browser download on Export PNG."
+    ],
+    [
+      "onChange",
+      "(state: ImageEditorState) => void",
+      "undefined",
+      "Fired whenever an adjustment slider, preset, or transform changes."
+    ],
+    [
+      "onExport",
+      "(result: ImageExportResult) => void",
+      "undefined",
+      "Fired when the user exports the edited PNG image."
+    ]
+  ],
+  "Video": [
+    [
+      "aspectRatio",
+      "VideoAspectRatio",
+      "\"16/9\"",
+      "Aspect ratio container preset."
+    ],
+    [
+      "radius",
+      "'none' | 'md' | 'lg' | 'xl'",
+      "\"lg\"",
+      "Corner radius preset matching macOS window frames."
+    ],
+    [
+      "tracks",
+      "VideoTrack[]",
+      "undefined",
+      "Caption, subtitle, or chapter `<track>` descriptors."
+    ],
+    [
+      "fallback",
+      "ReactNode",
+      "undefined",
+      "Custom fallback rendered when playback loading fails."
+    ],
+    [
+      "errorTitle",
+      "string",
+      "\"Video unavailable\"",
+      "Heading shown inside the default error fallback."
+    ],
+    [
+      "errorDescription",
+      "string",
+      "undefined",
+      "Helper copy shown inside the default error fallback."
+    ],
+    [
+      "wrapperClassName",
+      "string",
+      "undefined",
+      "Extra classes applied to the outer frame container."
+    ],
+    [
+      "className",
+      "string",
+      "undefined",
+      "Extra classes applied directly to the native `<video>` element."
+    ],
+    [
+      "children",
+      "ReactNode",
+      "undefined",
+      "Additional `<source>` / `<track>` / fallback children passed to `<video>`."
+    ]
+  ],
+  "VideoPlayer": [
+    [
+      "title",
+      "string",
+      "undefined",
+      "Optional title displayed in the top glass header on hover/focus."
+    ],
+    [
+      "aspectRatio",
+      "VideoPlayerAspectRatio",
+      "\"16/9\"",
+      "Aspect ratio container preset."
+    ],
+    [
+      "tracks",
+      "VideoPlayerTrack[]",
+      "undefined",
+      "Caption/subtitle `<track>` definitions."
+    ],
+    [
+      "playbackRates",
+      "number[]",
+      "[0.5, 0.75",
+      "Playback rate menu options."
+    ],
+    [
+      "defaultPlaybackRate",
+      "number",
+      "1",
+      "Initial playback rate."
+    ],
+    [
+      "controlsAlwaysVisible",
+      "boolean",
+      "false",
+      "Keep custom control bar permanently visible instead of dimming while playing."
+    ],
+    [
+      "wrapperClassName",
+      "string",
+      "undefined",
+      "Extra classes applied to the outer player frame."
+    ],
+    [
+      "className",
+      "string",
+      "undefined",
+      "Extra classes applied to the native `<video>` element."
+    ],
+    [
+      "onPlayStateChange",
+      "(playing: boolean) => void",
+      "undefined",
+      "Emits play state changes."
+    ],
+    [
+      "onTimeChange",
+      "(currentTime: number, duration: number) => void",
+      "undefined",
+      "Emits playback timestamp updates in seconds."
+    ]
+  ],
+  "AudioPlayer": [
+    [
+      "title",
+      "string",
+      "undefined",
+      "Track title displayed in the header."
+    ],
+    [
+      "artist",
+      "string",
+      "undefined",
+      "Artist or creator name displayed beneath the title."
+    ],
+    [
+      "artwork",
+      "string",
+      "undefined",
+      "Optional album art image URL. Falls back to a sleek macOS music glyph."
+    ],
+    [
+      "playbackRates",
+      "number[]",
+      "[0.5, 0.75",
+      "Playback rate menu options."
+    ],
+    [
+      "defaultPlaybackRate",
+      "number",
+      "1",
+      "Initial playback rate."
+    ],
+    [
+      "downloadable",
+      "boolean",
+      "true",
+      "Shows a download link button when `src` is defined."
+    ],
+    [
+      "downloadFileName",
+      "string",
+      "undefined",
+      "Optional filename attribute for the download link."
+    ],
+    [
+      "compact",
+      "boolean",
+      "false",
+      "Renders a tighter layout suitable for sidebars or cards."
+    ],
+    [
+      "extraControls",
+      "ReactNode",
+      "undefined",
+      "Optional extra controls slot rendered alongside download/speed actions."
+    ],
+    [
+      "wrapperClassName",
+      "string",
+      "undefined",
+      "Extra classes applied to the outer audio card."
+    ],
+    [
+      "className",
+      "string",
+      "undefined",
+      "Extra classes applied to the native `<audio>` element."
+    ],
+    [
+      "onPlayStateChange",
+      "(playing: boolean) => void",
+      "undefined",
+      "Emits play state changes."
+    ],
+    [
+      "onTimeChange",
+      "(currentTime: number, duration: number) => void",
+      "undefined",
+      "Emits playback timestamp updates in seconds."
+    ]
+  ],
+  "MediaPlayer": [
+    [
+      "items",
+      "MediaItem[]",
+      "undefined",
+      "Playlist queue of audio and/or video items."
+    ],
+    [
+      "activeIndex",
+      "number",
+      "undefined",
+      "Controlled active queue index."
+    ],
+    [
+      "defaultActiveIndex",
+      "number",
+      "0",
+      "Uncontrolled initial queue index."
+    ],
+    [
+      "onActiveIndexChange",
+      "(index: number, item: MediaItem) => void",
+      "undefined",
+      "Fires whenever the active queue item changes."
+    ],
+    [
+      "src",
+      "string",
+      "undefined",
+      "Convenience single-source URL when `items` is not supplied."
+    ],
+    [
+      "type",
+      "MediaType",
+      "undefined",
+      "Explicit type for single-source playback."
+    ],
+    [
+      "title",
+      "string",
+      "undefined",
+      "Title for single-source playback."
+    ],
+    [
+      "artist",
+      "string",
+      "undefined",
+      "Artist/subtitle for single-source playback."
+    ],
+    [
+      "poster",
+      "string",
+      "undefined",
+      "Poster/artwork for single-source playback."
+    ],
+    [
+      "artwork",
+      "string",
+      "undefined",
+      "Album art for single-source playback."
+    ],
+    [
+      "tracks",
+      "VideoPlayerTrack[]",
+      "undefined",
+      "Tracks for single-source video playback."
+    ],
+    [
+      "showQueue",
+      "boolean",
+      "true",
+      "Displays the queue list panel by default when multiple items exist."
+    ],
+    [
+      "defaultShuffle",
+      "boolean",
+      "false",
+      "Initial shuffle state."
+    ],
+    [
+      "defaultRepeat",
+      "MediaRepeatMode",
+      "\"off\"",
+      "Initial repeat mode."
+    ],
+    [
+      "autoAdvance",
+      "boolean",
+      "false",
+      "Automatically play next item when advancing."
+    ],
+    [
+      "className",
+      "string",
+      "undefined",
+      "Extra classes applied to the outer container."
+    ]
+  ],
+  "VideoThumbnail": [
+    [
+      "src",
+      "string",
+      "undefined",
+      "Video URL used for lazy metadata frame preview when `poster` is omitted."
+    ],
+    [
+      "poster",
+      "string",
+      "undefined",
+      "Poster image URL displayed inside the frame."
+    ],
+    [
+      "title",
+      "ReactNode",
+      "undefined",
+      "Primary title displayed beneath the preview frame."
+    ],
+    [
+      "subtitle",
+      "ReactNode",
+      "undefined",
+      "Optional subtitle / channel / date displayed beneath the title."
+    ],
+    [
+      "duration",
+      "string | number",
+      "undefined",
+      "Duration string (e.g. `'4:12'`) or numeric seconds formatted automatically."
+    ],
+    [
+      "aspectRatio",
+      "VideoThumbnailAspectRatio",
+      "\"16/9\"",
+      "Aspect ratio preset for the preview frame."
+    ],
+    [
+      "frameTime",
+      "number",
+      "0.5",
+      "Timestamp (seconds) sought when grabbing a lazy frame from `src`."
+    ],
+    [
+      "badge",
+      "ReactNode",
+      "undefined",
+      "Optional top-left status badge (e.g. `HD`, `LIVE`)."
+    ],
+    [
+      "showPlayButton",
+      "boolean",
+      "true",
+      "Displays the centered macOS glass play button overlay."
+    ],
+    [
+      "onPlay",
+      "() => void",
+      "undefined",
+      "Convenience callback triggered on click alongside `onClick`."
+    ],
+    [
+      "mediaClassName",
+      "string",
+      "undefined",
+      "Extra classes applied to the inner media frame box."
+    ]
+  ],
+  "FilePreview": [
+    [
+      "src",
+      "string",
+      "required",
+      "Source URL of the file."
+    ],
+    [
+      "name",
+      "string",
+      "required",
+      "File display name."
+    ],
+    [
+      "mimeType",
+      "string",
+      "undefined",
+      "Optional MIME type hint."
+    ],
+    [
+      "sizeLabel",
+      "string",
+      "undefined",
+      "Optional file size label (e.g. `2.4 MB`)."
+    ],
+    [
+      "inline",
+      "boolean",
+      "true",
+      "Show inline preview when supported (image/video/audio/pdf)."
+    ]
+  ],
+  "PDFViewer": [
+    [
+      "src",
+      "string",
+      "required",
+      "PDF source URL or data URI."
+    ],
+    [
+      "title",
+      "string",
+      "\"PDF document\"",
+      "Accessible iframe title and header label."
+    ],
+    [
+      "height",
+      "number | string",
+      "480",
+      "Viewer height."
+    ],
+    [
+      "page",
+      "number",
+      "undefined",
+      "Initial page number fragment."
+    ],
+    [
+      "withToolbar",
+      "boolean",
+      "true",
+      "Show top toolbar with download & external links."
+    ]
+  ],
+  "Lightbox": [
+    [
+      "items",
+      "LightboxItem[]",
+      "required",
+      "Media items to browse fullscreen."
+    ],
+    [
+      "opened",
+      "boolean",
+      "required",
+      "Controls open state."
+    ],
+    [
+      "index",
+      "number",
+      "undefined",
+      "Controlled active index."
+    ],
+    [
+      "defaultIndex",
+      "number",
+      "0",
+      "Initial index when opened uncontrolled."
+    ],
+    [
+      "onIndexChange",
+      "(index: number) => void",
+      "undefined",
+      "Index change callback."
+    ],
+    [
+      "onClose",
+      "() => void",
+      "required",
+      "Close callback."
+    ],
+    [
+      "className",
+      "string",
+      "undefined",
+      "Additional CSS class names merged onto the root element."
+    ]
+  ],
+  "UploadPreview": [
+    [
+      "accept",
+      "string",
+      "undefined",
+      "Accepted MIME types / extensions."
+    ],
+    [
+      "multiple",
+      "boolean",
+      "true",
+      "Allow multiple files."
+    ],
+    [
+      "onFilesChange",
+      "(files: File[]) => void",
+      "undefined",
+      "Callback fired whenever the selected file list updates."
+    ],
+    [
+      "hint",
+      "string",
+      "undefined",
+      "Optional helper hint below drop prompt."
+    ],
+    [
+      "progressMap",
+      "Record<string, number>",
+      "undefined",
+      "Optional progress overrides keyed by file name."
+    ],
+    [
+      "disabled",
+      "boolean",
+      "false",
+      "Disabled state."
+    ]
+  ],
+  "Waveform": [
+    [
+      "peaks",
+      "number[]",
+      "undefined",
+      "Normalized amplitude bars in `[0, 1]`."
+    ],
+    [
+      "audioUrl",
+      "string",
+      "undefined",
+      "Optional audio URL decoded via Web Audio API when `peaks` are not provided."
+    ],
+    [
+      "progress",
+      "number",
+      "0",
+      "Controlled playback progress in `[0, 1]`."
+    ],
+    [
+      "onSeek",
+      "(progress: number) => void",
+      "undefined",
+      "Callback fired when the user clicks or uses Arrow keys to scrub."
+    ],
+    [
+      "height",
+      "number",
+      "56",
+      "Waveform height in px."
+    ],
+    [
+      "color",
+      "string",
+      "\"var(--primary)\"",
+      "Active bar fill color."
+    ],
+    [
+      "barCount",
+      "number",
+      "48",
+      "Number of bars sampled when decoding audio."
+    ]
+  ],
+  "CameraCapture": [
+    [
+      "onCapture",
+      "(dataUrl: string) => void",
+      "undefined",
+      "Callback fired with captured PNG data URL."
+    ],
+    [
+      "facingMode",
+      "'user' | 'environment'",
+      "{ facingMode:",
+      "Video constraints."
+    ]
+  ],
+  "ScreenCapture": [
+    [
+      "onRecordingComplete",
+      "(blob: Blob, url: string) => void",
+      "undefined",
+      "Callback fired with recorded Blob and object URL when recording stops."
+    ],
+    [
+      "includeAudio",
+      "boolean",
+      "false",
+      "Capture audio along with screen video when supported."
+    ]
+  ],
+  "AppShell": [
+    [
+      "header",
+      "AppShellHeaderConfig",
+      "undefined",
+      "Header height, collapse state, and offset configuration."
+    ],
+    [
+      "footer",
+      "AppShellFooterConfig",
+      "undefined",
+      "Footer height, collapse state, and offset configuration."
+    ],
+    [
+      "navbar",
+      "AppShellNavbarConfig",
+      "undefined",
+      "Left navigation sidebar width, breakpoint, and responsive collapse configuration."
+    ],
+    [
+      "aside",
+      "AppShellAsideConfig",
+      "undefined",
+      "Right auxiliary sidebar width, breakpoint, and responsive collapse configuration."
+    ],
+    [
+      "padding",
+      "AppShellPadding",
+      "\"md\"",
+      "Content area padding applied to `AppShellMain`."
+    ],
+    [
+      "layout",
+      "AppShellLayout",
+      "\"default\"",
+      "Controls whether sidebars span full height (`'alt'`) or sit between header and footer (`'default'`)."
+    ],
+    [
+      "withBorder",
+      "boolean",
+      "true",
+      "Renders subtle macOS hairline borders on shell regions."
+    ],
+    [
+      "zIndex",
+      "number",
+      "20",
+      "Base z-index for fixed/sticky shell chrome."
+    ],
+    [
+      "disabled",
+      "boolean",
+      "false",
+      "Disables fixed offsets and collapses shell layout chrome spacing."
+    ],
+    [
+      "children",
+      "ReactNode",
+      "undefined",
+      "Shell regions (`AppShellHeader`, `AppShellNavbar`, `AppShellMain`, `AppShellAside`, `AppShellFooter`)."
+    ]
+  ],
+  "AspectRatio": [
+    [
+      "ratio",
+      "number",
+      "16 /",
+      "Desired width-to-height ratio (for example `16 / 9`, `4 / 3`, or `1`)."
+    ],
+    [
+      "children",
+      "ReactNode",
+      "undefined",
+      "Media or content constrained to the specified aspect ratio."
+    ]
+  ],
+  "Center": [
+    [
+      "inline",
+      "boolean",
+      "false",
+      "Renders an `inline-flex` container instead of a block `flex` container."
+    ],
+    [
+      "children",
+      "ReactNode",
+      "undefined",
+      "Content centered horizontally and vertically."
+    ]
+  ],
+  "Grid": [
+    [
+      "columns",
+      "number",
+      "12",
+      "Total number of grid columns."
+    ],
+    [
+      "gap",
+      "GridGap",
+      "\"md\"",
+      "Gap between rows and columns (preset, px number, or CSS length)."
+    ],
+    [
+      "rowGap",
+      "GridGap",
+      "undefined",
+      "Vertical gap override between rows."
+    ],
+    [
+      "columnGap",
+      "GridGap",
+      "undefined",
+      "Horizontal gap override between columns."
+    ],
+    [
+      "align",
+      "keyof typeof ALIGN_CLASSES",
+      "undefined",
+      "Cross-axis alignment (`align-items`)."
+    ],
+    [
+      "justify",
+      "keyof typeof JUSTIFY_CLASSES",
+      "undefined",
+      "Inline-axis cell alignment (`justify-items`)."
+    ],
+    [
+      "children",
+      "ReactNode",
+      "undefined",
+      "Typically {@link GridCol} elements."
+    ]
+  ],
+  "Group": [
+    [
+      "gap",
+      "GroupGap",
+      "\"md\"",
+      "Spacing between items (preset, px number, or CSS length)."
+    ],
+    [
+      "align",
+      "GroupAlign",
+      "\"center\"",
+      "Vertical alignment of items."
+    ],
+    [
+      "justify",
+      "GroupJustify",
+      "\"start\"",
+      "Horizontal distribution of items."
+    ],
+    [
+      "wrap",
+      "GroupWrap",
+      "\"wrap\"",
+      "Controls line wrapping."
+    ],
+    [
+      "grow",
+      "boolean",
+      "false",
+      "Expands every direct child to occupy equal available space."
+    ],
+    [
+      "children",
+      "ReactNode",
+      "undefined",
+      "Grouped inline elements."
+    ]
+  ],
+  "SimpleGrid": [
+    [
+      "cols",
+      "number | SimpleGridResponsive<number>",
+      "1",
+      "Number of equal-width columns or a responsive breakpoint object."
+    ],
+    [
+      "spacing",
+      "SimpleGridSpacing | SimpleGridResponsive<SimpleGridSpacing>",
+      "\"md\"",
+      "Gap between items (or horizontal gap when `verticalSpacing` is set)."
+    ],
+    [
+      "verticalSpacing",
+      "SimpleGridSpacing | SimpleGridResponsive<SimpleGridSpacing>",
+      "undefined",
+      "Optional vertical gap override between rows."
+    ],
+    [
+      "children",
+      "ReactNode",
+      "undefined",
+      "Grid items."
+    ]
+  ],
+  "PasswordInput": [
+    [
+      "label",
+      "ReactNode",
+      "undefined",
+      "Field label rendered above the input."
+    ],
+    [
+      "description",
+      "ReactNode",
+      "undefined",
+      "Helper text rendered below the label."
+    ],
+    [
+      "error",
+      "ReactNode",
+      "undefined",
+      "Validation error message; marks the control invalid when set."
+    ],
+    [
+      "withStrengthMeter",
+      "boolean",
+      "false",
+      "Displays a live 4-segment strength meter below the input."
+    ],
+    [
+      "getStrength",
+      "(value: string) => number",
+      "undefined",
+      "Custom strength score calculator returning 0..4."
+    ],
+    [
+      "fieldClassName",
+      "string",
+      "undefined",
+      "Extra classes applied to the outer field wrapper."
+    ]
+  ],
+  "NumberInput": [
+    [
+      "value",
+      "number | ''",
+      "undefined",
+      "Controlled numeric value (or empty string)."
+    ],
+    [
+      "defaultValue",
+      "number | ''",
+      "undefined",
+      "Uncontrolled initial numeric value."
+    ],
+    [
+      "onChange",
+      "(value: number | '') => void",
+      "undefined",
+      "Callback invoked with the parsed numeric value or empty string."
+    ],
+    [
+      "min",
+      "number",
+      "undefined",
+      "Minimum allowed value."
+    ],
+    [
+      "max",
+      "number",
+      "undefined",
+      "Maximum allowed value."
+    ],
+    [
+      "step",
+      "number",
+      "1",
+      "Step increment."
+    ],
+    [
+      "decimalScale",
+      "number",
+      "undefined",
+      "Fixed decimal scale applied on blur/step."
+    ],
+    [
+      "prefix",
+      "ReactNode",
+      "undefined",
+      "Prefix symbol rendered inside the left side (e.g. `$`)."
+    ],
+    [
+      "suffix",
+      "ReactNode",
+      "undefined",
+      "Suffix symbol rendered before stepper controls (e.g. `%`, `kg`)."
+    ],
+    [
+      "hideControls",
+      "boolean",
+      "false",
+      "Hide increment/decrement stepper buttons."
+    ],
+    [
+      "label",
+      "ReactNode",
+      "undefined",
+      "Field label rendered above the control."
+    ],
+    [
+      "description",
+      "ReactNode",
+      "undefined",
+      "Helper text rendered below the label."
+    ],
+    [
+      "error",
+      "ReactNode",
+      "undefined",
+      "Error text; sets invalid styling."
+    ],
+    [
+      "variant",
+      "'default' | 'filled' | 'ghost'",
+      "\"default\"",
+      "Visual variant matching Input."
+    ],
+    [
+      "size",
+      "'sm' | 'md' | 'lg' | 'xl'",
+      "\"md\"",
+      "Height preset matching Input."
+    ],
+    [
+      "invalid",
+      "boolean",
+      "false",
+      "Invalid state flag."
+    ],
+    [
+      "fieldClassName",
+      "string",
+      "undefined",
+      "Outer wrapper class."
+    ]
+  ],
+  "PhoneInput": [
+    [
+      "value",
+      "string",
+      "undefined",
+      "Controlled full phone string or local number."
+    ],
+    [
+      "defaultValue",
+      "string",
+      "undefined",
+      "Uncontrolled initial local number."
+    ],
+    [
+      "onChange",
+      "(value: string, dialCode: string) => void",
+      "undefined",
+      "Emits local number and selected dial code."
+    ],
+    [
+      "dialCode",
+      "string",
+      "undefined",
+      "Controlled dial code (e.g. `+1`)."
+    ],
+    [
+      "defaultDialCode",
+      "string",
+      "\"+1\"",
+      "Default dial code."
+    ],
+    [
+      "countries",
+      "CountryDialCode[]",
+      "undefined",
+      "Available country dial codes."
+    ],
+    [
+      "label",
+      "ReactNode",
+      "undefined",
+      "Field label."
+    ],
+    [
+      "description",
+      "ReactNode",
+      "undefined",
+      "Helper description."
+    ],
+    [
+      "error",
+      "ReactNode",
+      "undefined",
+      "Error message."
+    ],
+    [
+      "fieldClassName",
+      "string",
+      "undefined",
+      "Outer wrapper class."
+    ]
+  ],
+  "PinInput": [
+    [
+      "length",
+      "number",
+      "6",
+      "Number of visual PIN/OTP slots."
+    ],
+    [
+      "value",
+      "string",
+      "undefined",
+      "Controlled PIN string."
+    ],
+    [
+      "defaultValue",
+      "string",
+      "undefined",
+      "Uncontrolled initial value."
+    ],
+    [
+      "onChange",
+      "(value: string) => void",
+      "undefined",
+      "Emits the updated PIN string on every edit."
+    ],
+    [
+      "onComplete",
+      "(value: string) => void",
+      "undefined",
+      "Fired once all slots are filled."
+    ],
+    [
+      "type",
+      "'number' | 'alphanumeric'",
+      "\"number\"",
+      "Character class accepted."
+    ],
+    [
+      "mask",
+      "boolean",
+      "false",
+      "Mask entered characters with dots."
+    ],
+    [
+      "label",
+      "ReactNode",
+      "undefined",
+      "Optional field label."
+    ],
+    [
+      "description",
+      "ReactNode",
+      "undefined",
+      "Optional helper description."
+    ],
+    [
+      "error",
+      "ReactNode",
+      "undefined",
+      "Optional error message."
+    ],
+    [
+      "size",
+      "'sm' | 'md' | 'lg'",
+      "\"md\"",
+      "Slot size preset."
+    ],
+    [
+      "fieldClassName",
+      "string",
+      "undefined",
+      "Outer wrapper class."
+    ]
+  ],
+  "MaskInput": [
+    [
+      "mask",
+      "string",
+      "required",
+      "Pattern mask using `9` (digit), `a` (letter), ` ` (alphanumeric). Example: `(999) 999-9999`"
+    ],
+    [
+      "value",
+      "string",
+      "undefined",
+      "Controlled masked string."
+    ],
+    [
+      "defaultValue",
+      "string",
+      "undefined",
+      "Uncontrolled initial string."
+    ],
+    [
+      "onChange",
+      "(masked: string, raw: string) => void",
+      "undefined",
+      "Emits formatted masked value and raw unmasked characters."
+    ],
+    [
+      "label",
+      "ReactNode",
+      "undefined",
+      "Field label."
+    ],
+    [
+      "description",
+      "ReactNode",
+      "undefined",
+      "Helper description."
+    ],
+    [
+      "error",
+      "ReactNode",
+      "undefined",
+      "Validation error text."
+    ],
+    [
+      "fieldClassName",
+      "string",
+      "undefined",
+      "Outer wrapper class."
+    ]
+  ],
+  "JsonInput": [
+    [
+      "value",
+      "string",
+      "undefined",
+      "Controlled JSON text."
+    ],
+    [
+      "defaultValue",
+      "string",
+      "undefined",
+      "Uncontrolled initial JSON text."
+    ],
+    [
+      "onChange",
+      "(value: string) => void",
+      "undefined",
+      "Emits text updates."
+    ],
+    [
+      "allowEmpty",
+      "boolean",
+      "true",
+      "Allow empty text as valid."
+    ],
+    [
+      "formatOnBlur",
+      "boolean",
+      "true",
+      "Enable one-click Format JSON button."
+    ],
+    [
+      "label",
+      "ReactNode",
+      "undefined",
+      "Label shown above editor."
+    ],
+    [
+      "description",
+      "ReactNode",
+      "undefined",
+      "Helper description."
+    ],
+    [
+      "error",
+      "ReactNode",
+      "undefined",
+      "External validation error."
+    ],
+    [
+      "fieldClassName",
+      "string",
+      "undefined",
+      "Wrapper class name."
+    ]
+  ],
+  "FileInput": [
+    [
+      "multiple",
+      "boolean",
+      "false",
+      "Enable multiple file selection."
+    ],
+    [
+      "value",
+      "File | File[] | null",
+      "undefined",
+      "Controlled file value (single File, File[], or null)."
+    ],
+    [
+      "onChange",
+      "(files: File | File[] | null) => void",
+      "undefined",
+      "Callback invoked on selection or clear."
+    ],
+    [
+      "placeholder",
+      "string",
+      "\"Choose file…\"",
+      "Placeholder text when no file is selected."
+    ],
+    [
+      "clearable",
+      "boolean",
+      "true",
+      "Show clear button when files are selected."
+    ],
+    [
+      "label",
+      "ReactNode",
+      "undefined",
+      "Optional field label."
+    ],
+    [
+      "description",
+      "ReactNode",
+      "undefined",
+      "Optional helper description."
+    ],
+    [
+      "error",
+      "ReactNode",
+      "undefined",
+      "Optional error text."
+    ],
+    [
+      "size",
+      "'sm' | 'md' | 'lg'",
+      "\"md\"",
+      "Size preset."
+    ],
+    [
+      "fieldClassName",
+      "string",
+      "undefined",
+      "Outer wrapper class."
+    ]
+  ],
+  "Chip": [
+    [
+      "checked",
+      "boolean",
+      "undefined",
+      "Controlled checked state (standalone mode)."
+    ],
+    [
+      "defaultChecked",
+      "boolean",
+      "false",
+      "Uncontrolled default checked state."
+    ],
+    [
+      "onChange",
+      "(checked: boolean) => void",
+      "undefined",
+      "Change callback emitting boolean checked state."
+    ],
+    [
+      "value",
+      "string",
+      "undefined",
+      "Value used when inside {@link ChipGroup}."
+    ],
+    [
+      "type",
+      "'checkbox' | 'radio'",
+      "\"checkbox\"",
+      "Input type when standalone."
+    ],
+    [
+      "variant",
+      "'filled' | 'outline' | 'subtle'",
+      "\"filled\"",
+      "Visual variant."
+    ],
+    [
+      "size",
+      "'xs' | 'sm' | 'md' | 'lg'",
+      "\"md\"",
+      "Size preset."
+    ],
+    [
+      "icon",
+      "ReactNode",
+      "undefined",
+      "Optional custom icon when checked."
+    ]
+  ],
+  "SegmentedControl": [
+    [
+      "data",
+      "Array<string | SegmentedControlItem>",
+      "required",
+      "Selectable options (strings or `{ value, label, disabled }`)."
+    ],
+    [
+      "value",
+      "string",
+      "undefined",
+      "Controlled active value."
+    ],
+    [
+      "defaultValue",
+      "string",
+      "undefined",
+      "Uncontrolled initial value."
+    ],
+    [
+      "onChange",
+      "(value: string) => void",
+      "undefined",
+      "Change callback emitting the selected value."
+    ],
+    [
+      "fullWidth",
+      "boolean",
+      "false",
+      "Stretch equally to fill container width."
+    ],
+    [
+      "size",
+      "'xs' | 'sm' | 'md' | 'lg'",
+      "\"md\"",
+      "Size preset."
+    ],
+    [
+      "orientation",
+      "'horizontal' | 'vertical'",
+      "\"horizontal\"",
+      "Orientation."
+    ],
+    [
+      "disabled",
+      "boolean",
+      "false",
+      "Disable entire control."
+    ]
+  ],
+  "Rating": [
+    [
+      "value",
+      "number",
+      "undefined",
+      "Controlled rating value."
+    ],
+    [
+      "defaultValue",
+      "number",
+      "0",
+      "Uncontrolled initial rating."
+    ],
+    [
+      "onChange",
+      "(value: number) => void",
+      "undefined",
+      "Change callback."
+    ],
+    [
+      "count",
+      "number",
+      "5",
+      "Total number of stars."
+    ],
+    [
+      "fractions",
+      "1 | 2",
+      "false",
+      "Allow half-star precision (0.5 steps)."
+    ],
+    [
+      "readOnly",
+      "boolean",
+      "false",
+      "Read-only display mode."
+    ],
+    [
+      "size",
+      "'sm' | 'md' | 'lg'",
+      "\"md\"",
+      "Icon size preset."
+    ],
+    [
+      "color",
+      "string",
+      "\"#f59e0b\"",
+      "Active star color class or CSS color."
+    ]
+  ],
+  "RangeSlider": [
+    [
+      "value",
+      "RangeTuple",
+      "undefined",
+      "Controlled `[min, max]` tuple."
+    ],
+    [
+      "defaultValue",
+      "RangeTuple",
+      "[25, 75]",
+      "Uncontrolled initial tuple."
+    ],
+    [
+      "onChange",
+      "(value: RangeTuple) => void",
+      "undefined",
+      "Change callback emitting `[min, max]`."
+    ],
+    [
+      "min",
+      "number",
+      "0",
+      "Lower bound."
+    ],
+    [
+      "max",
+      "number",
+      "100",
+      "Upper bound."
+    ],
+    [
+      "step",
+      "number",
+      "1",
+      "Step increment."
+    ],
+    [
+      "minRange",
+      "number",
+      "0",
+      "Minimum allowed gap between thumbs."
+    ],
+    [
+      "disabled",
+      "boolean",
+      "false",
+      "Disable both thumbs."
+    ],
+    [
+      "label",
+      "ReactNode",
+      "undefined",
+      "Optional label above track."
+    ],
+    [
+      "showValue",
+      "boolean",
+      "false",
+      "Show formatted range values beside label."
+    ],
+    [
+      "formatValue",
+      "(value: number) => string",
+      "undefined",
+      "Custom value formatter."
+    ]
+  ],
+  "HueSlider": [
+    [
+      "value",
+      "number",
+      "undefined",
+      "Controlled hue angle in degrees (0–360)."
+    ],
+    [
+      "defaultValue",
+      "number",
+      "210",
+      "Uncontrolled initial hue angle."
+    ],
+    [
+      "onChange",
+      "(value: number) => void",
+      "undefined",
+      "Change callback emitting hue angle 0–360."
+    ]
+  ],
+  "AlphaSlider": [
+    [
+      "color",
+      "string",
+      "\"#007aff\"",
+      "Base CSS color rendered over transparency checkerboard."
+    ],
+    [
+      "value",
+      "number",
+      "undefined",
+      "Controlled alpha value (0–1)."
+    ],
+    [
+      "defaultValue",
+      "number",
+      "1",
+      "Uncontrolled initial alpha."
+    ],
+    [
+      "onChange",
+      "(value: number) => void",
+      "undefined",
+      "Change callback emitting alpha 0–1."
+    ]
+  ],
+  "AngleSlider": [
+    [
+      "value",
+      "number",
+      "undefined",
+      "Controlled angle in degrees (0–359)."
+    ],
+    [
+      "defaultValue",
+      "number",
+      "0",
+      "Uncontrolled initial angle."
+    ],
+    [
+      "onChange",
+      "(value: number) => void",
+      "undefined",
+      "Change callback emitting angle in degrees."
+    ],
+    [
+      "size",
+      "number",
+      "72",
+      "Diameter in px."
+    ],
+    [
+      "formatLabel",
+      "(value: number) => string",
+      "undefined",
+      "Formatter for center label."
+    ],
+    [
+      "disabled",
+      "boolean",
+      "false",
+      "Disable interaction."
+    ]
+  ],
+  "ColorWheel": [
+    [
+      "value",
+      "{ h: number; s: number }",
+      "undefined",
+      "Controlled hue (0–360) and saturation (0–100)."
+    ],
+    [
+      "defaultValue",
+      "{ h: number; s: number }",
+      "{ h:",
+      "Uncontrolled initial HS pair."
+    ],
+    [
+      "onChange",
+      "(value: { h: number; s: number }) => void",
+      "undefined",
+      "Callback invoked on pointer or keyboard update."
+    ],
+    [
+      "size",
+      "number",
+      "160",
+      "Wheel diameter in px."
+    ]
+  ],
+  "ColorPicker": [
+    [
+      "value",
+      "string",
+      "undefined",
+      "Controlled hex color value (e.g. `#007aff`)."
+    ],
+    [
+      "defaultValue",
+      "string",
+      "\"#007aff\"",
+      "Uncontrolled initial hex color."
+    ],
+    [
+      "onChange",
+      "(color: string) => void",
+      "undefined",
+      "Change callback emitting hex color (or rgba when alpha < 1)."
+    ],
+    [
+      "swatches",
+      "string[]",
+      "undefined",
+      "Optional quick-pick preset swatches."
+    ],
+    [
+      "withAlpha",
+      "boolean",
+      "false",
+      "Show opacity AlphaSlider."
+    ]
+  ],
+  "ColorInput": [
+    [
+      "value",
+      "string",
+      "undefined",
+      "Controlled color string (e.g. `#007aff`)."
+    ],
+    [
+      "defaultValue",
+      "string",
+      "\"#007aff\"",
+      "Uncontrolled initial color."
+    ],
+    [
+      "onChange",
+      "(color: string) => void",
+      "undefined",
+      "Change callback emitting hex color string."
+    ],
+    [
+      "swatches",
+      "string[]",
+      "undefined",
+      "Preset swatches forwarded to the dropdown ColorPicker."
+    ],
+    [
+      "withEyeDropper",
+      "boolean",
+      "true",
+      "Show EyeDropper button when browser supports it."
+    ],
+    [
+      "label",
+      "ReactNode",
+      "undefined",
+      "Field label."
+    ],
+    [
+      "description",
+      "ReactNode",
+      "undefined",
+      "Helper description."
+    ],
+    [
+      "error",
+      "ReactNode",
+      "undefined",
+      "Error text."
+    ],
+    [
+      "fieldClassName",
+      "string",
+      "undefined",
+      "Outer wrapper class."
+    ]
+  ],
+  "Autocomplete": [
+    [
+      "data",
+      "string[]",
+      "required",
+      "Suggested strings."
+    ],
+    [
+      "value",
+      "string",
+      "undefined",
+      "Controlled text value."
+    ],
+    [
+      "defaultValue",
+      "string",
+      "undefined",
+      "Uncontrolled initial text."
+    ],
+    [
+      "onChange",
+      "(value: string) => void",
+      "undefined",
+      "Value change callback."
+    ],
+    [
+      "onOptionSubmit",
+      "(value: string) => void",
+      "undefined",
+      "Fired when a suggestion is selected."
+    ],
+    [
+      "limit",
+      "number",
+      "8",
+      "Maximum suggestions rendered."
+    ],
+    [
+      "label",
+      "ReactNode",
+      "undefined",
+      "Field label."
+    ],
+    [
+      "description",
+      "ReactNode",
+      "undefined",
+      "Helper description."
+    ],
+    [
+      "error",
+      "ReactNode",
+      "undefined",
+      "Error message."
+    ],
+    [
+      "fieldClassName",
+      "string",
+      "undefined",
+      "Outer wrapper class."
+    ]
+  ],
+  "MultiSelect": [
+    [
+      "data",
+      "Array<string | MultiSelectOption>",
+      "required",
+      "Selectable options."
+    ],
+    [
+      "value",
+      "string[]",
+      "undefined",
+      "Controlled selected values."
+    ],
+    [
+      "defaultValue",
+      "string[]",
+      "undefined",
+      "Uncontrolled initial selected values."
+    ],
+    [
+      "onChange",
+      "(values: string[]) => void",
+      "undefined",
+      "Change callback."
+    ],
+    [
+      "searchable",
+      "boolean",
+      "true",
+      "Enable live search filtering."
+    ],
+    [
+      "placeholder",
+      "string",
+      "\"Select options…\"",
+      "Input placeholder when empty."
+    ],
+    [
+      "maxValues",
+      "number",
+      "undefined",
+      "Maximum selectable values."
+    ],
+    [
+      "label",
+      "ReactNode",
+      "undefined",
+      "Field label."
+    ],
+    [
+      "description",
+      "ReactNode",
+      "undefined",
+      "Helper description."
+    ],
+    [
+      "error",
+      "ReactNode",
+      "undefined",
+      "Error message."
+    ],
+    [
+      "required",
+      "boolean",
+      "undefined",
+      "Required indicator."
+    ],
+    [
+      "disabled",
+      "boolean",
+      "false",
+      "Disabled state."
+    ],
+    [
+      "size",
+      "'sm' | 'md' | 'lg'",
+      "\"md\"",
+      "Size preset."
+    ],
+    [
+      "className",
+      "string",
+      "undefined",
+      "Extra classes for outer wrapper."
+    ]
+  ],
+  "Combobox": [
+    [
+      "open",
+      "boolean",
+      "undefined",
+      "Controlled open state of the dropdown panel."
+    ],
+    [
+      "defaultOpen",
+      "boolean",
+      "false",
+      "Initial open state for uncontrolled usage."
+    ],
+    [
+      "onOpenChange",
+      "(open: boolean) => void",
+      "undefined",
+      "Called whenever the open state changes."
+    ],
+    [
+      "value",
+      "string",
+      "undefined",
+      "Controlled selected option value."
+    ],
+    [
+      "defaultValue",
+      "string",
+      "undefined",
+      "Initial selected value for uncontrolled usage."
+    ],
+    [
+      "onValueChange",
+      "(value: string) => void",
+      "undefined",
+      "Called when an option value is selected."
+    ],
+    [
+      "onOptionSubmit",
+      "(value: string) => void",
+      "undefined",
+      "Called whenever an option is submitted (via click or Enter)."
+    ],
+    [
+      "searchValue",
+      "string",
+      "undefined",
+      "Controlled query string for {@link ComboboxSearch} or {@link ComboboxInput}."
+    ],
+    [
+      "defaultSearchValue",
+      "string",
+      "\"\"",
+      "Initial query string for uncontrolled usage."
+    ],
+    [
+      "onSearchChange",
+      "(search: string) => void",
+      "undefined",
+      "Called when the search query changes."
+    ],
+    [
+      "closeOnSelect",
+      "boolean",
+      "true",
+      "Closes the dropdown automatically after selecting an option."
+    ],
+    [
+      "disabled",
+      "boolean",
+      "false",
+      "Disables opening and interaction."
+    ],
+    [
+      "loop",
+      "boolean",
+      "true",
+      "Wraps keyboard navigation from last to first option and vice versa."
+    ]
+  ],
+  "Cascader": [
+    [
+      "options",
+      "CascaderOption[]",
+      "required",
+      "Hierarchical option tree."
+    ],
+    [
+      "value",
+      "string[]",
+      "undefined",
+      "Controlled selected path of values."
+    ],
+    [
+      "defaultValue",
+      "string[]",
+      "undefined",
+      "Uncontrolled default path."
+    ],
+    [
+      "onChange",
+      "(path: string[], nodes: CascaderOption[]) => void",
+      "undefined",
+      "Change callback emitting selected path values and corresponding nodes."
+    ],
+    [
+      "separator",
+      "string",
+      "\" /",
+      "Separator shown in trigger text."
+    ],
+    [
+      "placeholder",
+      "string",
+      "\"Select…\"",
+      "Trigger placeholder."
+    ],
+    [
+      "label",
+      "ReactNode",
+      "undefined",
+      "Optional label."
+    ],
+    [
+      "error",
+      "ReactNode",
+      "undefined",
+      "Optional error text."
+    ],
+    [
+      "disabled",
+      "boolean",
+      "false",
+      "Disabled flag."
+    ],
+    [
+      "className",
+      "string",
+      "undefined",
+      "Additional CSS class names merged onto the root element."
+    ]
+  ],
+  "TreeSelect": [
+    [
+      "data",
+      "TreeSelectNode[]",
+      "required",
+      "Hierarchical tree nodes."
+    ],
+    [
+      "value",
+      "string | null",
+      "undefined",
+      "Controlled selected value."
+    ],
+    [
+      "defaultValue",
+      "string | null",
+      "undefined",
+      "Uncontrolled initial selected value."
+    ],
+    [
+      "onChange",
+      "(value: string) => void",
+      "undefined",
+      "Change callback emitting selected node value."
+    ],
+    [
+      "placeholder",
+      "string",
+      "\"Select item…\"",
+      "Placeholder when empty."
+    ],
+    [
+      "label",
+      "ReactNode",
+      "undefined",
+      "Field label."
+    ],
+    [
+      "error",
+      "ReactNode",
+      "undefined",
+      "Validation error message."
+    ],
+    [
+      "disabled",
+      "boolean",
+      "false",
+      "Disabled flag."
+    ],
+    [
+      "className",
+      "string",
+      "undefined",
+      "Additional CSS class names merged onto the root element."
+    ]
+  ],
+  "Mentions": [
+    [
+      "data",
+      "string[]",
+      "required",
+      "Mentionable handles or tokens (without prefix)."
+    ],
+    [
+      "prefix",
+      "string | string[]",
+      "\"@\"",
+      "Trigger prefix character(s)."
+    ],
+    [
+      "value",
+      "string",
+      "undefined",
+      "Controlled text value."
+    ],
+    [
+      "defaultValue",
+      "string",
+      "undefined",
+      "Uncontrolled initial text."
+    ],
+    [
+      "onChange",
+      "(value: string) => void",
+      "undefined",
+      "Change callback emitting text value."
+    ],
+    [
+      "label",
+      "ReactNode",
+      "undefined",
+      "Field label."
+    ],
+    [
+      "description",
+      "ReactNode",
+      "undefined",
+      "Helper description."
+    ],
+    [
+      "error",
+      "ReactNode",
+      "undefined",
+      "Error text."
+    ],
+    [
+      "fieldClassName",
+      "string",
+      "undefined",
+      "Extra classes for wrapper."
+    ]
+  ],
+  "TagsInput": [
+    [
+      "value",
+      "string[]",
+      "undefined",
+      "Controlled array of tag strings."
+    ],
+    [
+      "defaultValue",
+      "string[]",
+      "undefined",
+      "Initial tag strings for uncontrolled usage."
+    ],
+    [
+      "onChange",
+      "(tags: string[]) => void",
+      "undefined",
+      "Called whenever tags are added, removed, or cleared."
+    ],
+    [
+      "searchValue",
+      "string",
+      "undefined",
+      "Controlled text input value."
+    ],
+    [
+      "defaultSearchValue",
+      "string",
+      "undefined",
+      "Initial text input value for uncontrolled usage."
+    ],
+    [
+      "onSearchChange",
+      "(search: string) => void",
+      "undefined",
+      "Called when the text input changes."
+    ],
+    [
+      "suggestions",
+      "(string | TagsInputSuggestion)[]",
+      "undefined",
+      "Optional autocomplete suggestions shown in a floating menu while focused."
+    ],
+    [
+      "maxTags",
+      "number",
+      "undefined",
+      "Maximum number of tags allowed."
+    ],
+    [
+      "allowDuplicates",
+      "boolean",
+      "false",
+      "Allows entering duplicate tag values when `true`."
+    ],
+    [
+      "splitChars",
+      "string[]",
+      "[',']",
+      "Characters that commit the current input text as a tag and split pasted text."
+    ],
+    [
+      "acceptValueOnBlur",
+      "boolean",
+      "false",
+      "Commits any pending text as a tag when the input loses focus."
+    ],
+    [
+      "clearable",
+      "boolean",
+      "false",
+      "Shows a button to clear all entered tags when non-empty."
+    ],
+    [
+      "limit",
+      "number",
+      "undefined",
+      "Maximum number of suggestions displayed at once."
+    ],
+    [
+      "variant",
+      "PillsInputVariant",
+      "\"default\"",
+      "Visual surface variant inherited by {@link PillsInput}."
+    ],
+    [
+      "size",
+      "PillsInputSize",
+      "\"md\"",
+      "Size preset inherited by {@link PillsInput} and {@link Pill}."
+    ],
+    [
+      "invalid",
+      "boolean",
+      "false",
+      "Marks the control invalid with danger styling."
+    ],
+    [
+      "leftElement",
+      "React.ReactNode",
+      "undefined",
+      "Optional leading icon or adornment."
+    ],
+    [
+      "rightElement",
+      "React.ReactNode",
+      "undefined",
+      "Optional trailing adornment rendered before the clear button."
+    ],
+    [
+      "onRemove",
+      "(tag: string) => void",
+      "undefined",
+      "Called when an individual tag is removed via its button or Backspace."
+    ],
+    [
+      "onClear",
+      "() => void",
+      "undefined",
+      "Called when the user clears all tags via the clear button."
+    ],
+    [
+      "onDuplicate",
+      "(tag: string) => void",
+      "undefined",
+      "Called when a user tries to add a duplicate tag while `allowDuplicates` is `false`."
+    ],
+    [
+      "onOptionSubmit",
+      "(value: string) => void",
+      "undefined",
+      "Called when a suggestion is selected from the dropdown."
+    ],
+    [
+      "wrapperClassName",
+      "string",
+      "undefined",
+      "Extra classes applied to the outer wrapper."
+    ]
+  ],
+  "ActionIcon": [
+    [
+      "rounded",
+      "boolean",
+      "see defaultVariants",
+      "Controls the rounded appearance of the component."
+    ],
+    [
+      "size",
+      "\"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\"",
+      "see defaultVariants",
+      "Controls the size appearance of the component."
+    ],
+    [
+      "variant",
+      "\"primary\" | \"secondary\" | \"success\" | \"danger\" | \"warning\" | \"info\" | \"outline\" | \"light\" | \"subtle\"",
+      "see defaultVariants",
+      "Controls the variant appearance of the component."
+    ],
+    [
+      "loading",
+      "boolean",
+      "undefined",
+      "Displays an inline loading indicator and disables interaction."
+    ],
+    [
+      "children",
+      "ReactNode",
+      "undefined",
+      "Content rendered inside the component."
+    ]
+  ],
+  "CopyButton": [
+    [
+      "value",
+      "string",
+      "required",
+      "Text written to the clipboard when `copy()` is triggered."
+    ],
+    [
+      "timeout",
+      "number",
+      "1800",
+      "Duration in milliseconds before `copied` resets."
+    ],
+    [
+      "children",
+      "(payload: CopyButtonRenderProps) => ReactNode",
+      "undefined",
+      "Optional render-prop receiving `{ copied, copy }`."
+    ],
+    [
+      "onCopy",
+      "(copied: boolean) => void",
+      "undefined",
+      "Optional callback fired after a copy succeeds or fails."
+    ],
+    [
+      "label",
+      "string",
+      "undefined",
+      "Button label when rendering the default button UI."
+    ],
+    [
+      "copiedLabel",
+      "string",
+      "undefined",
+      "Configures the copiedLabel option."
+    ],
+    [
+      "className",
+      "string",
+      "undefined",
+      "Additional CSS class names merged onto the root element."
+    ],
+    [
+      "disabled",
+      "boolean",
+      "undefined",
+      "Disables interaction and applies muted styling."
+    ]
+  ],
+  "DownloadTrigger": [
+    [
+      "data",
+      "DownloadData",
+      "required",
+      "URL string, raw text, Blob, or async factory returning data to download."
+    ],
+    [
+      "filename",
+      "string",
+      "required",
+      "Suggested filename for the downloaded file."
+    ],
+    [
+      "mimeType",
+      "string",
+      "undefined",
+      "MIME type when `data` is raw text (ignored for Blob or URL)."
+    ],
+    [
+      "children",
+      "ReactNode",
+      "undefined",
+      "Optional custom button contents."
+    ]
+  ],
+  "FileButton": [
+    [
+      "children",
+      "(props: FileButtonRenderProps) => ReactNode",
+      "required",
+      "Render-prop receiving `{ onClick }` to trigger the hidden file input."
+    ],
+    [
+      "onChange",
+      "(payload: Multiple extends true ? File[] : File | null) => void",
+      "required",
+      "File selection handler receiving `File | null` or `File[]` when `multiple` is `true`."
+    ],
+    [
+      "multiple",
+      "Multiple",
+      "false",
+      "Allow selecting multiple files."
+    ],
+    [
+      "accept",
+      "string",
+      "undefined",
+      "Accepted MIME types or extensions."
+    ],
+    [
+      "name",
+      "string",
+      "undefined",
+      "Input `name` attribute."
+    ],
+    [
+      "form",
+      "string",
+      "undefined",
+      "Optional `form` attribute linking the hidden input to a form ID."
+    ],
+    [
+      "capture",
+      "'user' | 'environment'",
+      "undefined",
+      "Capture hint for mobile cameras."
+    ],
+    [
+      "disabled",
+      "boolean",
+      "undefined",
+      "Disables opening the picker."
+    ]
+  ],
+  "Burger": [
+    [
+      "opened",
+      "boolean",
+      "false",
+      "Controls whether the icon renders in the open (`X`) or closed (3-bar) state. Automatically drives `aria-expanded`."
+    ],
+    [
+      "size",
+      "BurgerSize",
+      "\"md\"",
+      "Hit-target and bar-dimension preset."
+    ],
+    [
+      "color",
+      "BurgerColor",
+      "\"default\"",
+      "Foreground and hover tint preset."
+    ],
+    [
+      "lineSize",
+      "number",
+      "undefined",
+      "Optional custom bar thickness in pixels."
+    ],
+    [
+      "transitionDuration",
+      "number",
+      "200",
+      "Transition duration in milliseconds for the bar morph animation. Automatically disabled when `prefers-reduced-motion: reduce` is active."
+    ]
+  ],
+  "NavLink": [
+    [
+      "label",
+      "ReactNode",
+      "required",
+      "Primary label rendered in the navigation row."
+    ],
+    [
+      "description",
+      "ReactNode",
+      "undefined",
+      "Optional secondary description line displayed below the label."
+    ],
+    [
+      "leftSection",
+      "ReactNode",
+      "undefined",
+      "Optional leading icon or badge element."
+    ],
+    [
+      "rightSection",
+      "ReactNode",
+      "undefined",
+      "Optional trailing icon, count badge, or shortcut hint."
+    ],
+    [
+      "href",
+      "string",
+      "undefined",
+      "Destination URL. When provided, renders a semantic `<a>` link."
+    ],
+    [
+      "target",
+      "AnchorHTMLAttributes<HTMLAnchorElement>['target']",
+      "undefined",
+      "Target attribute forwarded when `href` is set."
+    ],
+    [
+      "rel",
+      "string",
+      "undefined",
+      "Rel attribute forwarded when `href` is set. Safely enforces `noopener noreferrer` for `_blank`."
+    ],
+    [
+      "active",
+      "boolean",
+      "false",
+      "Highlights the item as the active route and applies `aria-current=\"page\"`."
+    ],
+    [
+      "variant",
+      "NavLinkVariant",
+      "\"light\"",
+      "Visual treatment for the active state."
+    ],
+    [
+      "color",
+      "NavLinkColor",
+      "\"primary\"",
+      "Semantic accent tint applied in the active state."
+    ],
+    [
+      "disabled",
+      "boolean",
+      "false",
+      "Disables pointer and keyboard interaction."
+    ],
+    [
+      "opened",
+      "boolean",
+      "undefined",
+      "Controlled expanded state for nested `children`."
+    ],
+    [
+      "defaultOpened",
+      "boolean",
+      "false",
+      "Initial uncontrolled expanded state for nested `children`."
+    ],
+    [
+      "onChange",
+      "(opened: boolean) => void",
+      "undefined",
+      "Called when the nested disclosure section expands or collapses."
+    ],
+    [
+      "onClick",
+      "MouseEventHandler<HTMLElement>",
+      "undefined",
+      "Optional click handler on the navigation trigger element."
+    ],
+    [
+      "childrenOffset",
+      "number | string",
+      "20",
+      "Left indentation applied to nested `children` in pixels or CSS length."
+    ],
+    [
+      "noWrap",
+      "boolean",
+      "false",
+      "Prevents the label and description from wrapping onto multiple lines."
+    ],
+    [
+      "wrapperClassName",
+      "string",
+      "undefined",
+      "Extra classes for the outer wrapper element."
+    ],
+    [
+      "children",
+      "ReactNode",
+      "undefined",
+      "Optional nested `NavLink` items revealed via smooth CSS disclosure."
+    ]
+  ],
+  "Pagination": [
+    [
+      "active",
+      "boolean",
+      "see defaultVariants",
+      "Controls the active appearance of the component."
+    ],
+    [
+      "total",
+      "number",
+      "required",
+      "Total number of pages (1-indexed)."
+    ],
+    [
+      "value",
+      "number",
+      "undefined",
+      "Controlled active page number (1-indexed)."
+    ],
+    [
+      "defaultValue",
+      "number",
+      "1",
+      "Initial page number for uncontrolled usage."
+    ],
+    [
+      "onChange",
+      "(page: number) => void",
+      "undefined",
+      "Called with the selected 1-indexed page number."
+    ],
+    [
+      "siblings",
+      "number",
+      "1",
+      "Number of pages shown on each side of the current page."
+    ],
+    [
+      "boundaries",
+      "number",
+      "1",
+      "Number of pages always shown at the start and end."
+    ],
+    [
+      "withEdges",
+      "boolean",
+      "false",
+      "Shows first and last jump buttons."
+    ],
+    [
+      "withControls",
+      "boolean",
+      "true",
+      "Shows previous and next step buttons."
+    ],
+    [
+      "disabled",
+      "boolean",
+      "false",
+      "Disables all pagination buttons."
+    ],
+    [
+      "hideWithOnePage",
+      "boolean",
+      "false",
+      "Hides the pagination bar when `total <= 1`."
+    ],
+    [
+      "size",
+      "PaginationSize",
+      "\"sm\"",
+      "Button dimension and font-size preset."
+    ],
+    [
+      "variant",
+      "PaginationVariant",
+      "\"primary\"",
+      "Active page visual emphasis preset."
+    ],
+    [
+      "getItemAriaLabel",
+      "(page: number) => string",
+      "undefined",
+      "Custom accessible label builder for numeric page buttons."
+    ]
+  ],
+  "TableOfContents": [
+    [
+      "links",
+      "TableOfContentsLink[]",
+      "undefined",
+      "Explicit list of links. When omitted, headings matching `selector` are discovered automatically from `scrollContainer` or `document`."
+    ],
+    [
+      "selector",
+      "string",
+      "\"h2, h3",
+      "CSS selector used for auto-discovering headings when `links` is omitted."
+    ],
+    [
+      "activeId",
+      "string",
+      "undefined",
+      "Controlled active heading ID."
+    ],
+    [
+      "defaultActiveId",
+      "string",
+      "undefined",
+      "Initial active heading ID for uncontrolled usage."
+    ],
+    [
+      "onActiveChange",
+      "(id: string) => void",
+      "undefined",
+      "Called whenever the active heading changes via click or scroll-spy."
+    ],
+    [
+      "onLinkClick",
+      "( link: TableOfContentsLink, event: MouseEvent<HTMLAnchorElement> ) =...",
+      "undefined",
+      "Called when an outline link is clicked."
+    ],
+    [
+      "scrollSpy",
+      "boolean",
+      "true",
+      "Enables `IntersectionObserver` scroll-spy tracking of visible headings."
+    ],
+    [
+      "rootMargin",
+      "string",
+      "\"0px 0px",
+      "`IntersectionObserver` `rootMargin` option."
+    ],
+    [
+      "threshold",
+      "number | number[]",
+      "0",
+      "`IntersectionObserver` `threshold` option."
+    ],
+    [
+      "scrollContainer",
+      "HTMLElement | null",
+      "undefined",
+      "Optional scroll container element scoped for auto-discovery and scroll-spy."
+    ],
+    [
+      "offsetTop",
+      "number",
+      "undefined",
+      "Optional top offset in pixels applied when scrolling to a target heading."
+    ],
+    [
+      "heading",
+      "ReactNode",
+      "undefined",
+      "Optional heading displayed above the outline list."
+    ],
+    [
+      "size",
+      "TableOfContentsSize",
+      "\"sm\"",
+      "Text scale preset."
+    ],
+    [
+      "depthIndent",
+      "number",
+      "14",
+      "Horizontal indentation increment per nesting level in pixels."
+    ],
+    [
+      "color",
+      "TableOfContentsColor",
+      "\"primary\"",
+      "Active indicator accent color."
+    ]
+  ],
+  "Tree": [
+    [
+      "data",
+      "TreeNodeData[]",
+      "required",
+      "Hierarchical array of tree nodes."
+    ],
+    [
+      "expandedValues",
+      "string[]",
+      "undefined",
+      "Controlled expanded branch values."
+    ],
+    [
+      "defaultExpandedValues",
+      "string[]",
+      "undefined",
+      "Uncontrolled initial expanded branch values."
+    ],
+    [
+      "onExpandedChange",
+      "(values: string[]) => void",
+      "undefined",
+      "Called with the updated expanded branch values array."
+    ],
+    [
+      "selectedValue",
+      "string | null",
+      "undefined",
+      "Controlled selected node value."
+    ],
+    [
+      "defaultSelectedValue",
+      "string | null",
+      "undefined",
+      "Uncontrolled initial selected node value."
+    ],
+    [
+      "onSelect",
+      "(value: string, node: TreeNodeData) => void",
+      "undefined",
+      "Called when a node is selected via click or keyboard."
+    ],
+    [
+      "checkable",
+      "boolean",
+      "false",
+      "Displays cascading checkboxes with tri-state indeterminate parent status."
+    ],
+    [
+      "checkedValues",
+      "string[]",
+      "undefined",
+      "Controlled checked node values."
+    ],
+    [
+      "defaultCheckedValues",
+      "string[]",
+      "undefined",
+      "Uncontrolled initial checked node values."
+    ],
+    [
+      "onCheckedChange",
+      "(values: string[]) => void",
+      "undefined",
+      "Called with the updated checked leaf/node values array."
+    ],
+    [
+      "showIcons",
+      "boolean",
+      "true",
+      "Displays macOS-style folder and file icons when a node does not specify `icon`."
+    ],
+    [
+      "levelOffset",
+      "number",
+      "20",
+      "Horizontal indentation increment per nesting level in pixels."
+    ],
+    [
+      "size",
+      "TreeSize",
+      "\"md\"",
+      "Row density preset."
+    ]
+  ],
+  "Loader": [
+    [
+      "variant",
+      "LoaderVariant",
+      "\"spinner\"",
+      "Visual animation style."
+    ],
+    [
+      "size",
+      "LoaderSize",
+      "\"md\"",
+      "Size preset scaling the indicator dimensions."
+    ],
+    [
+      "color",
+      "LoaderColor",
+      "\"primary\"",
+      "Semantic color tint applied via `currentColor`."
+    ],
+    [
+      "label",
+      "string",
+      "\"Loading\"",
+      "Accessible status label announced by screen readers."
+    ]
+  ],
+  "Notification": [
+    [
+      "title",
+      "ReactNode",
+      "undefined",
+      "Short bold heading line."
+    ],
+    [
+      "message",
+      "ReactNode",
+      "undefined",
+      "Main notification body copy."
+    ],
+    [
+      "children",
+      "ReactNode",
+      "undefined",
+      "Optional body content rendered below `message`."
+    ],
+    [
+      "icon",
+      "ReactNode",
+      "undefined",
+      "Optional leading icon element shown when `loading` is `false`."
+    ],
+    [
+      "variant",
+      "NotificationVariant",
+      "\"default\"",
+      "Semantic visual tone controlling the accent stripe and icon badge tint. Automatically uses `role=\"alert\"` for `'danger'` and `'warning'` unless overridden."
+    ],
+    [
+      "color",
+      "NotificationColor",
+      "undefined",
+      "Optional alias for `variant` accent color. Takes precedence over `variant` when provided."
+    ],
+    [
+      "loading",
+      "boolean",
+      "false",
+      "Displays an inline macOS activity loader in place of `icon`."
+    ],
+    [
+      "withCloseButton",
+      "boolean",
+      "undefined",
+      "Shows a trailing dismiss button. Defaults to `true` when `onClose` is provided."
+    ],
+    [
+      "onClose",
+      "() => void",
+      "undefined",
+      "Called when the dismiss button is clicked."
+    ],
+    [
+      "closeButtonLabel",
+      "string",
+      "\"Dismiss notification\"",
+      "Accessible label applied to the close button."
+    ],
+    [
+      "withBorder",
+      "boolean",
+      "true",
+      "Displays a subtle hairline border around the card."
+    ],
+    [
+      "radius",
+      "NotificationRadius",
+      "\"lg\"",
+      "Corner radius preset."
+    ]
+  ],
+  "Progress": [
+    [
+      "radius",
+      "\"none\" | \"sm\" | \"md\" | \"lg\" | \"full\"",
+      "see defaultVariants",
+      "Controls the radius appearance of the component."
+    ],
+    [
+      "size",
+      "\"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\"",
+      "see defaultVariants",
+      "Controls the size appearance of the component."
+    ],
+    [
+      "label",
+      "string",
+      "undefined",
+      "Optional accessible label for the progress bar. Defaults to `'Progress'`."
+    ],
+    [
+      "children",
+      "ReactNode",
+      "undefined",
+      "Optional `ProgressLabel` or custom children rendered inside the active bar section."
+    ]
+  ],
+  "RingProgress": [
+    [
+      "sections",
+      "RingProgressSection[]",
+      "required",
+      "Ordered array of arc segments drawn clockwise starting at 12 o'clock."
+    ],
+    [
+      "label",
+      "ReactNode",
+      "undefined",
+      "Optional content centered inside the ring."
+    ],
+    [
+      "size",
+      "number",
+      "120",
+      "Outer SVG diameter in pixels."
+    ],
+    [
+      "thickness",
+      "number",
+      "12",
+      "Ring stroke thickness in pixels."
+    ],
+    [
+      "roundCaps",
+      "boolean",
+      "false",
+      "Applies rounded end caps to arc segments."
+    ],
+    [
+      "rootColor",
+      "string",
+      "\"hsl(var(--muted))\"",
+      "Background track stroke color."
+    ]
+  ],
+  "SemiCircleProgress": [
+    [
+      "value",
+      "number",
+      "required",
+      "Gauge value clamped between `0` and `100`."
+    ],
+    [
+      "size",
+      "number",
+      "200",
+      "Gauge width in pixels."
+    ],
+    [
+      "thickness",
+      "number",
+      "12",
+      "Stroke width of the arc in pixels."
+    ],
+    [
+      "fillDirection",
+      "SemiCircleFillDirection",
+      "\"left-to-right\"",
+      "Direction in which the filled arc grows across the semicircle."
+    ],
+    [
+      "label",
+      "ReactNode",
+      "undefined",
+      "Optional label displayed centered inside the arch or below the gauge."
+    ],
+    [
+      "labelPosition",
+      "SemiCircleLabelPosition",
+      "\"bottom\"",
+      "Placement of the optional `label`."
+    ],
+    [
+      "emptySegmentColor",
+      "string",
+      "\"hsl(var(--muted))\"",
+      "Color of the unfilled background arc segment."
+    ],
+    [
+      "filledSegmentColor",
+      "SemiCircleSegmentColor",
+      "\"primary\"",
+      "Semantic token name or CSS color for the filled progress arc."
+    ],
+    [
+      "roundCaps",
+      "boolean",
+      "true",
+      "Applies rounded end caps to both track and progress arcs."
+    ]
+  ],
+  "Popover": [
+    [
+      "opened",
+      "boolean",
+      "undefined",
+      "Controlled open state."
+    ],
+    [
+      "defaultOpened",
+      "boolean",
+      "false",
+      "Uncontrolled initial open state."
+    ],
+    [
+      "onChange",
+      "(opened: boolean) => void",
+      "undefined",
+      "Callback fired when open state changes."
+    ],
+    [
+      "onClose",
+      "() => void",
+      "undefined",
+      "Callback fired when popover closes."
+    ],
+    [
+      "position",
+      "PopoverPosition",
+      "\"bottom-start\"",
+      "Preferred dropdown placement relative to the target."
+    ],
+    [
+      "width",
+      "number | string",
+      "undefined",
+      "Fixed dropdown width or CSS value."
+    ],
+    [
+      "withArrow",
+      "boolean",
+      "false",
+      "Show a subtle directional arrow."
+    ],
+    [
+      "closeOnClickOutside",
+      "boolean",
+      "true",
+      "Close on outside click."
+    ],
+    [
+      "closeOnEscape",
+      "boolean",
+      "true",
+      "Close when Escape is pressed."
+    ],
+    [
+      "trapFocus",
+      "boolean",
+      "false",
+      "Return focus to trigger on Escape close."
+    ],
+    [
+      "className",
+      "string",
+      "undefined",
+      "Additional class names on the root wrapper."
+    ],
+    [
+      "children",
+      "ReactNode",
+      "required",
+      "Content rendered inside the component."
+    ]
+  ],
+  "Tooltip": [
+    [
+      "label",
+      "ReactNode",
+      "required",
+      "Text or content displayed inside the tooltip bubble."
+    ],
+    [
+      "children",
+      "ReactNode",
+      "required",
+      "Interactive element receiving the tooltip on hover or focus."
+    ],
+    [
+      "position",
+      "TooltipPosition",
+      "\"top\"",
+      "Preferred side."
+    ],
+    [
+      "openDelay",
+      "number",
+      "120",
+      "Delay before showing in ms."
+    ],
+    [
+      "closeDelay",
+      "number",
+      "80",
+      "Delay before hiding in ms."
+    ],
+    [
+      "disabled",
+      "boolean",
+      "false",
+      "Disable tooltip display."
+    ],
+    [
+      "className",
+      "string",
+      "undefined",
+      "Additional CSS class names merged onto the root element."
+    ]
+  ],
+  "HoverCard": [
+    [
+      "children",
+      "ReactNode",
+      "required",
+      "Content rendered inside the component."
+    ],
+    [
+      "openDelay",
+      "number",
+      "undefined",
+      "Configures the openDelay option."
+    ],
+    [
+      "closeDelay",
+      "number",
+      "undefined",
+      "Configures the closeDelay option."
+    ],
+    [
+      "className",
+      "string",
+      "undefined",
+      "Additional CSS class names merged onto the root element."
+    ]
+  ],
+  "Menu": [
+    [
+      "opened",
+      "boolean",
+      "undefined",
+      "Controlled open state."
+    ],
+    [
+      "defaultOpened",
+      "boolean",
+      "false",
+      "Uncontrolled initial state."
+    ],
+    [
+      "onChange",
+      "(opened: boolean) => void",
+      "undefined",
+      "Open state callback."
+    ],
+    [
+      "closeOnItemClick",
+      "boolean",
+      "true",
+      "Close menu after clicking an item."
+    ],
+    [
+      "position",
+      "MenuPosition",
+      "\"bottom-start\"",
+      "Dropdown placement."
+    ],
+    [
+      "className",
+      "string",
+      "undefined",
+      "Additional CSS class names merged onto the root element."
+    ],
+    [
+      "children",
+      "ReactNode",
+      "required",
+      "Content rendered inside the component."
+    ]
+  ],
+  "Menubar": [
+    [
+      "menus",
+      "MenubarMenu[]",
+      "required",
+      "Top-level menu definitions."
+    ]
+  ],
+  "FloatingIndicator": [
+    [
+      "target",
+      "HTMLElement | null",
+      "required",
+      "Active target DOM node to highlight."
+    ],
+    [
+      "parent",
+      "HTMLElement | null",
+      "required",
+      "Shared positioned ancestor container containing both indicator and targets."
+    ]
+  ],
+  "ActionBar": [
+    [
+      "opened",
+      "boolean",
+      "required",
+      "Controls whether the floating toolbar is rendered."
+    ],
+    [
+      "selectedCount",
+      "number",
+      "undefined",
+      "Number of currently selected items displayed in the leading counter pill."
+    ],
+    [
+      "selectedLabel",
+      "React.ReactNode",
+      "undefined",
+      "Custom label overriding the default `\"{selectedCount} selected\"` readout."
+    ],
+    [
+      "actions",
+      "React.ReactNode",
+      "undefined",
+      "Action buttons or controls rendered in the toolbar body."
+    ],
+    [
+      "onClose",
+      "() => void",
+      "undefined",
+      "Called when the close button or `Escape` key is activated."
+    ],
+    [
+      "withCloseButton",
+      "boolean",
+      "true",
+      "Shows the trailing dismiss button when `onClose` is provided."
+    ],
+    [
+      "closeButtonLabel",
+      "string",
+      "\"Clear selection\"",
+      "Accessible label for the dismiss button."
+    ],
+    [
+      "position",
+      "'bottom' | 'bottom-left' | 'bottom-right' | 'top'",
+      "\"bottom\"",
+      "Viewport anchor preset for the floating toolbar."
+    ],
+    [
+      "fixed",
+      "boolean",
+      "true",
+      "Uses fixed viewport positioning when `true`, or absolute positioning inside a container when `false`."
+    ],
+    [
+      "zIndex",
+      "number",
+      "60",
+      "Explicit CSS `z-index`."
+    ],
+    [
+      "withinPortal",
+      "boolean",
+      "false",
+      "Renders inside a portal mounted to `document.body` when `true`."
+    ],
+    [
+      "portalTarget",
+      "HTMLElement | null",
+      "undefined",
+      "Optional portal target element when `withinPortal` is enabled."
+    ]
+  ],
+  "Dialog": [
+    [
+      "opened",
+      "boolean",
+      "required",
+      "Controls whether the dialog panel is open."
+    ],
+    [
+      "onClose",
+      "() => void",
+      "undefined",
+      "Called when the dialog requests dismissal (close button, Escape, or backdrop click)."
+    ],
+    [
+      "withCloseButton",
+      "boolean",
+      "true",
+      "Renders a trailing close button inside the header."
+    ],
+    [
+      "closeButtonLabel",
+      "string",
+      "\"Close dialog\"",
+      "Accessible label for the close button."
+    ],
+    [
+      "position",
+      "DialogPosition",
+      "\"bottom-right\"",
+      "Corner preset or explicit viewport edge coordinates."
+    ],
+    [
+      "title",
+      "React.ReactNode",
+      "undefined",
+      "Optional heading text wired automatically via `aria-labelledby`."
+    ],
+    [
+      "actions",
+      "React.ReactNode",
+      "undefined",
+      "Footer action controls aligned to the trailing edge."
+    ],
+    [
+      "modal",
+      "boolean",
+      "false",
+      "When `true`, renders a dimmed backdrop scrim, sets `aria-modal=\"true\"`, and restores focus to the trigger element on close."
+    ],
+    [
+      "closeOnEscape",
+      "boolean",
+      "true",
+      "Dismisses the dialog when pressing `Escape`."
+    ],
+    [
+      "closeOnClickOutside",
+      "boolean",
+      "undefined",
+      "Dismisses the dialog on outside click. Defaults to `true` when `modal` is enabled."
+    ],
+    [
+      "size",
+      "'sm' | 'md' | 'lg'",
+      "\"sm\"",
+      "Width preset of the floating panel."
+    ],
+    [
+      "zIndex",
+      "number",
+      "70",
+      "Explicit CSS `z-index`."
+    ],
+    [
+      "withinPortal",
+      "boolean",
+      "false",
+      "Portals the dialog into `document.body` when `true`."
+    ],
+    [
+      "portalTarget",
+      "HTMLElement | null",
+      "undefined",
+      "Optional portal target container."
+    ]
+  ],
+  "FloatingWindow": [
+    [
+      "title",
+      "ReactNode",
+      "undefined",
+      "Window header title."
+    ],
+    [
+      "opened",
+      "boolean",
+      "true",
+      "Controls visibility."
+    ],
+    [
+      "onClose",
+      "() => void",
+      "undefined",
+      "Callback fired when close button is clicked."
+    ],
+    [
+      "initialPosition",
+      "{ x: number; y: number }",
+      "undefined",
+      "Initial screen position."
+    ],
+    [
+      "width",
+      "number",
+      "340",
+      "Default window width."
+    ],
+    [
+      "fixed",
+      "boolean",
+      "true",
+      "Renders as fixed overlay or contained absolute card."
+    ]
+  ],
+  "LoadingOverlay": [
+    [
+      "visible",
+      "boolean",
+      "required",
+      "Controls visibility of the loading overlay."
+    ],
+    [
+      "loader",
+      "React.ReactNode",
+      "undefined",
+      "Custom loader node rendered in the center; defaults to macOS {@link Spinner}."
+    ],
+    [
+      "overlayOpacity",
+      "number",
+      "0.72",
+      "Opacity of the frosted scrim background (`0` to `1`)."
+    ],
+    [
+      "overlayBlur",
+      "boolean | number | string",
+      "4",
+      "Backdrop blur applied behind the spinner (`true` = `4px`, number = px, string = CSS length)."
+    ],
+    [
+      "zIndex",
+      "number",
+      "50",
+      "CSS `z-index` of the overlay within its positioned parent."
+    ],
+    [
+      "label",
+      "string",
+      "\"Loading\"",
+      "Accessible announcement label when loading."
+    ]
+  ],
+  "Overlay": [
+    [
+      "opacity",
+      "number",
+      "0.36",
+      "Opacity of the scrim layer (`0` to `1`). Applied solely to the backdrop so centered children remain fully opaque."
+    ],
+    [
+      "blur",
+      "boolean | number | string",
+      "false",
+      "Backdrop blur amount. Pass `true` for a default macOS frosted blur (`6px`), a number for pixels, or any CSS length string (e.g. `'12px'`)."
+    ],
+    [
+      "color",
+      "string",
+      "\"#000000\"",
+      "CSS color of the scrim layer."
+    ],
+    [
+      "fixed",
+      "boolean",
+      "false",
+      "Uses `position: fixed` to cover the viewport instead of `position: absolute`."
+    ],
+    [
+      "center",
+      "boolean",
+      "false",
+      "Centers children horizontally and vertically within the overlay."
+    ],
+    [
+      "zIndex",
+      "number",
+      "40",
+      "Explicit CSS `z-index` for the overlay."
+    ],
+    [
+      "onClick",
+      "React.MouseEventHandler<HTMLDivElement>",
+      "undefined",
+      "Optional click handler invoked when the overlay is clicked."
+    ]
+  ],
+  "QRCode": [
+    [
+      "value",
+      "string",
+      "required",
+      "Text or URL encoded into the scannable QR code (supports up to 78 UTF-8 bytes)."
+    ],
+    [
+      "size",
+      "number",
+      "148",
+      "Rendered width and height in pixels."
+    ],
+    [
+      "fgColor",
+      "string",
+      "\"#1d1d1f\"",
+      "Foreground module color."
+    ],
+    [
+      "bgColor",
+      "string",
+      "\"#ffffff\"",
+      "Background fill color."
+    ],
+    [
+      "quietZone",
+      "number",
+      "2",
+      "Quiet zone border measured in modules."
+    ],
+    [
+      "title",
+      "string",
+      "undefined",
+      "Accessible title for screen readers."
+    ]
+  ],
+  "Stat": [
+    [
+      "...props",
+      "HTMLAttributes",
+      "—",
+      "Inherits standard HTML attributes."
+    ]
+  ],
+  "RollingNumber": [
+    [
+      "value",
+      "number",
+      "required",
+      "Target numeric value."
+    ],
+    [
+      "duration",
+      "number",
+      "600",
+      "Transition duration in milliseconds."
+    ],
+    [
+      "format",
+      "(value: number) => string",
+      "undefined",
+      "Optional custom formatter."
+    ],
+    [
+      "decimals",
+      "number",
+      "0",
+      "Decimal digits shown during interpolation."
+    ]
+  ],
+  "Timeline": [
+    [
+      "active",
+      "number",
+      "-1",
+      "Index of the last active item (0-based)."
+    ],
+    [
+      "bulletSize",
+      "number",
+      "22",
+      "Bullet size in pixels."
+    ]
+  ],
+  "Persona": [
+    [
+      "name",
+      "string",
+      "required",
+      "Primary display name."
+    ],
+    [
+      "description",
+      "ReactNode",
+      "undefined",
+      "Secondary role, email, or status line."
+    ],
+    [
+      "src",
+      "string",
+      "undefined",
+      "Optional avatar image URL."
+    ],
+    [
+      "initials",
+      "string",
+      "undefined",
+      "Optional fallback initials when `src` is absent."
+    ],
+    [
+      "status",
+      "PresenceStatus",
+      "undefined",
+      "Presence status dot rendered on the avatar corner."
+    ],
+    [
+      "rightSection",
+      "ReactNode",
+      "undefined",
+      "Trailing slot (e.g. menu button or badge)."
+    ],
+    [
+      "size",
+      "'sm' | 'md' | 'lg'",
+      "\"md\"",
+      "Size preset."
+    ]
+  ],
+  "NumberFormatter": [
+    [
+      "value",
+      "number | string",
+      "required",
+      "Numeric value to format (or numeric string)."
+    ],
+    [
+      "prefix",
+      "React.ReactNode",
+      "undefined",
+      "Optional prefix rendered before the formatted number."
+    ],
+    [
+      "suffix",
+      "React.ReactNode",
+      "undefined",
+      "Optional suffix rendered after the formatted number."
+    ],
+    [
+      "thousandSeparator",
+      "boolean | string",
+      "true",
+      "Controls grouping separator. Pass `true` for locale default, `false` to disable, or a custom string (e.g. `' '`) to replace the group separator."
+    ],
+    [
+      "decimalScale",
+      "number",
+      "undefined",
+      "Maximum number of decimal digits to display."
+    ],
+    [
+      "fixedDecimalScale",
+      "boolean",
+      "undefined",
+      "Pads trailing zeros up to `decimalScale`."
+    ],
+    [
+      "style",
+      "NumberFormatterStyle",
+      "\"decimal\"",
+      "`Intl.NumberFormat` formatting style."
+    ],
+    [
+      "currency",
+      "string",
+      "undefined",
+      "ISO 4217 currency code used when `style=\"currency\"` (e.g. `'USD'`, `'EUR'`)."
+    ],
+    [
+      "unit",
+      "string",
+      "undefined",
+      "Unit identifier used when `style=\"unit\"` (e.g. `'kilometer'`)."
+    ],
+    [
+      "locale",
+      "string",
+      "undefined",
+      "BCP 47 locale tag passed to `Intl.NumberFormat` (e.g. `'en-US'`, `'de-DE'`)."
+    ],
+    [
+      "notation",
+      "Intl.NumberFormatOptions['notation']",
+      "undefined",
+      "`Intl.NumberFormat` notation (e.g. `'standard'`, `'compact'`)."
+    ],
+    [
+      "containerStyle",
+      "React.CSSProperties",
+      "undefined",
+      "Optional inline CSS style object for the outer `<span>`."
+    ]
+  ],
+  "Kbd": [
+    [
+      "size",
+      "KbdSize | null",
+      "\"sm\"",
+      "Keycap height, minimum width, padding, and font scale."
+    ]
+  ],
+  "ColorSwatch": [
+    [
+      "withShadow",
+      "boolean",
+      "see defaultVariants",
+      "Controls the withShadow appearance of the component."
+    ],
+    [
+      "radius",
+      "\"none\" | \"sm\" | \"md\" | \"lg\" | \"full\"",
+      "see defaultVariants",
+      "Controls the radius appearance of the component."
+    ],
+    [
+      "size",
+      "\"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\"",
+      "see defaultVariants",
+      "Controls the size appearance of the component."
+    ],
+    [
+      "...props",
+      "ColorSwatchOwnProps & Omit< React.AllHTMLAttributes<HTMLElement>, keyof ColorSwatchOwnProps | 'as' > & { /** Native button `type` when `component=\"button\"`. */ type?: 'button' | 'submit' | 'reset'",
+      "—",
+      "Standard HTML attributes (ColorSwatchOwnProps & Omit< React.AllHTMLAttributes<HTMLElement>, keyof ColorSwatchOwnProps | 'as' > & { /** Native button `type` when `component=\"button\"`. */ type?: 'button' | 'submit' | 'reset')."
+    ]
+  ],
+  "Indicator": [
+    [
+      "position",
+      "IndicatorPosition",
+      "\"top-end\"",
+      "Anchor position relative to the wrapped child element."
+    ],
+    [
+      "offset",
+      "number",
+      "0",
+      "Offset in pixels pulling the badge inward toward the child center. Negative values push it outward."
+    ],
+    [
+      "label",
+      "React.ReactNode",
+      "undefined",
+      "Optional count or short badge text. When omitted, renders a compact dot."
+    ],
+    [
+      "processing",
+      "boolean",
+      "false",
+      "Displays a pulsing ring animation respecting `prefers-reduced-motion`."
+    ],
+    [
+      "disabled",
+      "boolean",
+      "undefined",
+      "Hides the indicator while keeping the wrapped child visible."
+    ],
+    [
+      "color",
+      "IndicatorColor",
+      "\"danger\"",
+      "Semantic token name or custom CSS color."
+    ],
+    [
+      "size",
+      "IndicatorSize",
+      "\"sm\"",
+      "Dot diameter preset or explicit pixel value."
+    ],
+    [
+      "withBorder",
+      "boolean",
+      "true",
+      "Adds a background cutout ring around the indicator."
+    ],
+    [
+      "inline",
+      "boolean",
+      "true",
+      "Renders the wrapper as `inline-flex` instead of `block`."
+    ],
+    [
+      "children",
+      "React.ReactNode",
+      "required",
+      "Target element to anchor the indicator onto."
+    ]
+  ],
+  "ThemeIcon": [
+    [
+      "radius",
+      "\"sm\" | \"md\" | \"lg\" | \"full\"",
+      "see defaultVariants",
+      "Controls the radius appearance of the component."
+    ],
+    [
+      "size",
+      "\"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\"",
+      "see defaultVariants",
+      "Controls the size appearance of the component."
+    ],
+    [
+      "color",
+      "\"primary\" | \"secondary\" | \"success\" | \"danger\" | \"warning\" | \"info\"",
+      "see defaultVariants",
+      "Controls the color appearance of the component."
+    ],
+    [
+      "variant",
+      "\"filled\" | \"light\" | \"outline\" | \"subtle\"",
+      "see defaultVariants",
+      "Controls the variant appearance of the component."
+    ],
+    [
+      "...props",
+      "HTMLAttributes",
+      "—",
+      "Inherits standard HTML attributes."
+    ]
+  ],
+  "Spoiler": [
+    [
+      "maxHeight",
+      "number",
+      "120",
+      "Maximum collapsed content height in pixels."
+    ],
+    [
+      "showLabel",
+      "string",
+      "required",
+      "Label shown when collapsed."
+    ],
+    [
+      "hideLabel",
+      "string",
+      "required",
+      "Label shown when expanded."
+    ],
+    [
+      "expanded",
+      "boolean",
+      "undefined",
+      "Controlled expanded state."
+    ],
+    [
+      "defaultExpanded",
+      "boolean",
+      "false",
+      "Initial uncontrolled expanded state."
+    ],
+    [
+      "onExpandedChange",
+      "(expanded: boolean) => void",
+      "undefined",
+      "Callback fired when expanded state toggles."
+    ]
+  ],
+  "OverflowList": [
+    [
+      "items",
+      "T[]",
+      "required",
+      "Collection of items to render across a single horizontal row."
+    ],
+    [
+      "renderItem",
+      "(item: T, index: number) => React.ReactNode",
+      "required",
+      "Render function for each visible item and popover overflow entry."
+    ],
+    [
+      "visibleCount",
+      "number",
+      "undefined",
+      "Optional explicit cap on visible items (bypasses dynamic ResizeObserver measurement)."
+    ],
+    [
+      "renderOverflow",
+      "(overflowItems: T[], count: number) => React.ReactNode",
+      "undefined",
+      "Optional custom renderer for the `+N` overflow indicator. When omitted, renders a clickable badge button with an optional popover."
+    ],
+    [
+      "onOverflowClick",
+      "(overflowItems: T[]) => void",
+      "undefined",
+      "Called whenever the built-in `+N` overflow button is clicked."
+    ],
+    [
+      "showPopover",
+      "boolean",
+      "true",
+      "Opens a popover listing the overflow items when the built-in `+N` button is clicked."
+    ],
+    [
+      "collapseFrom",
+      "'end' | 'start'",
+      "\"end\"",
+      "Direction from which overflowing items are collapsed."
+    ],
+    [
+      "gap",
+      "number",
+      "6",
+      "Horizontal gap in pixels between rendered items."
+    ],
+    [
+      "getKey",
+      "(item: T, index: number) => React.Key",
+      "undefined",
+      "Optional key extractor for items."
+    ],
+    [
+      "overflowLabel",
+      "(count: number) => string",
+      "undefined",
+      "Custom label formatter for the overflow badge button."
+    ],
+    [
+      "popoverClassName",
+      "string",
+      "undefined",
+      "Extra classes applied to the overflow popover surface."
+    ]
+  ],
+  "BackgroundImage": [
+    [
+      "src",
+      "string",
+      "undefined",
+      "Image URL safely escaped via {@link toSafeCssUrl}."
+    ],
+    [
+      "radius",
+      "BackgroundImageRadius | null",
+      "\"md\"",
+      "Corner radius preset applied to the container and overlay layers."
+    ],
+    [
+      "overlay",
+      "boolean | number | string",
+      "undefined",
+      "Optional scrim overlay placed between the background image and children. - `true`: subtle dark scrim (`rgba(0, 0, 0, 0.38)`). - `number`: black scrim with the provided opacity (`0` to `1`). - `string`: custom CSS color or background value."
+    ],
+    [
+      "gradient",
+      "string",
+      "undefined",
+      "Optional CSS gradient layer rendered above the image and overlay."
+    ],
+    [
+      "backgroundPosition",
+      "React.CSSProperties['backgroundPosition']",
+      "undefined",
+      "CSS `background-position` override."
+    ],
+    [
+      "backgroundSize",
+      "React.CSSProperties['backgroundSize']",
+      "undefined",
+      "CSS `background-size` override."
+    ]
+  ],
+  "CompareSlider": [
+    [
+      "first",
+      "React.ReactNode",
+      "required",
+      "Content displayed on the leading (left / top) side of the split."
+    ],
+    [
+      "second",
+      "React.ReactNode",
+      "required",
+      "Content displayed on the trailing (right / bottom) side of the split."
+    ],
+    [
+      "value",
+      "number",
+      "undefined",
+      "Controlled split percentage (`0` to `100`)."
+    ],
+    [
+      "defaultValue",
+      "number",
+      "50",
+      "Uncontrolled initial split percentage (`0` to `100`)."
+    ],
+    [
+      "onValueChange",
+      "(value: number) => void",
+      "undefined",
+      "Callback fired with the clamped split percentage when dragged or adjusted via keyboard."
+    ],
+    [
+      "orientation",
+      "CompareSliderOrientation",
+      "\"horizontal\"",
+      "Split orientation."
+    ],
+    [
+      "step",
+      "number",
+      "1",
+      "Keyboard step increment in percentage points."
+    ],
+    [
+      "label",
+      "string",
+      "\"Comparison slider\"",
+      "Accessible label announced for the draggable slider handle."
+    ],
+    [
+      "disabled",
+      "boolean",
+      "undefined",
+      "Disables pointer and keyboard interaction."
+    ],
+    [
+      "handleIcon",
+      "React.ReactNode",
+      "undefined",
+      "Optional custom icon rendered inside the handle knob."
+    ]
+  ],
+  "Blockquote": [
+    [
+      "variant",
+      "\"primary\" | \"secondary\" | \"success\" | \"warning\" | \"danger\" | \"info\"",
+      "see defaultVariants",
+      "Controls the variant appearance of the component."
+    ],
+    [
+      "cite",
+      "ReactNode",
+      "undefined",
+      "Author or source citation rendered below the quote."
+    ],
+    [
+      "citeUrl",
+      "string",
+      "undefined",
+      "Optional URL for the HTML `cite` attribute."
+    ],
+    [
+      "icon",
+      "ReactNode",
+      "undefined",
+      "Optional decorative leading icon."
+    ]
+  ],
+  "Mark": [
+    [
+      "variant",
+      "\"warning\" | \"primary\" | \"success\" | \"danger\" | \"info\" | \"neutral\"",
+      "see defaultVariants",
+      "Controls the variant appearance of the component."
+    ],
+    [
+      "...props",
+      "HTMLAttributes",
+      "—",
+      "Inherits standard HTML attributes."
+    ]
+  ],
+  "Collapse": [
+    [
+      "in",
+      "boolean",
+      "required",
+      "Controls whether the collapsible content is expanded."
+    ],
+    [
+      "animateOpacity",
+      "boolean",
+      "true",
+      "Fades inner content opacity in tandem with the height transition."
+    ],
+    [
+      "transitionDuration",
+      "number",
+      "undefined",
+      "Custom transition duration in milliseconds. Defaults to the stylesheet's `220ms`."
+    ],
+    [
+      "keepMounted",
+      "boolean",
+      "true",
+      "Keeps content mounted in the DOM when collapsed so CSS grid-rows transitions stay smooth. When `false`, children unmount after the closing transition completes."
+    ],
+    [
+      "children",
+      "React.ReactNode",
+      "undefined",
+      "Content revealed when expanded."
+    ]
+  ],
+  "Divider": [
+    [
+      "orientation",
+      "DividerOrientation",
+      "\"horizontal\"",
+      "Axis along which the separator runs."
+    ],
+    [
+      "variant",
+      "DividerVariant",
+      "\"solid\"",
+      "Hairline stroke pattern."
+    ],
+    [
+      "label",
+      "React.ReactNode",
+      "undefined",
+      "Optional inline label rendered inside the separator line."
+    ],
+    [
+      "labelPosition",
+      "DividerLabelPosition",
+      "\"center\"",
+      "Alignment of the optional `label` along the separator."
+    ],
+    [
+      "color",
+      "string",
+      "undefined",
+      "Optional CSS color applied to the separator line."
+    ]
+  ],
+  "Marquee": [
+    [
+      "duration",
+      "number",
+      "24",
+      "Duration of a full marquee cycle in seconds."
+    ],
+    [
+      "direction",
+      "MarqueeDirection",
+      "\"left\"",
+      "Scroll direction along the marquee axis."
+    ],
+    [
+      "orientation",
+      "MarqueeOrientation",
+      "\"horizontal\"",
+      "Layout and scroll axis."
+    ],
+    [
+      "pauseOnHover",
+      "boolean",
+      "true",
+      "Pauses animation while the user hovers the marquee."
+    ],
+    [
+      "paused",
+      "boolean",
+      "undefined",
+      "Controlled paused state."
+    ],
+    [
+      "defaultPaused",
+      "boolean",
+      "false",
+      "Initial paused state for uncontrolled usage."
+    ],
+    [
+      "onPausedChange",
+      "(paused: boolean) => void",
+      "undefined",
+      "Callback fired whenever the user toggles playback."
+    ],
+    [
+      "pauseLabel",
+      "string",
+      "\"Pause marquee\"",
+      "Accessible label for the Pause button when the marquee is playing."
+    ],
+    [
+      "playLabel",
+      "string",
+      "\"Play marquee\"",
+      "Accessible label for the Play button when the marquee is paused."
+    ],
+    [
+      "showControls",
+      "boolean",
+      "true",
+      "Renders the WCAG 2.2.2 Pause/Play toggle control. Always visible by default."
+    ],
+    [
+      "fadeEdges",
+      "boolean",
+      "true",
+      "Applies subtle edge fade masks at the ends of the marquee viewport."
+    ],
+    [
+      "gap",
+      "string",
+      "\"1.5rem\"",
+      "CSS gap between repeated items inside the track."
+    ],
+    [
+      "children",
+      "React.ReactNode",
+      "undefined",
+      "Items scrolled across the marquee track."
+    ]
+  ],
+  "Toolbar": [
+    [
+      "orientation",
+      "'horizontal' | 'vertical'",
+      "\"horizontal\"",
+      "Orientation for keyboard roving arrow navigation."
+    ]
+  ]
+}

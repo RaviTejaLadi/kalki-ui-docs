@@ -9,10 +9,11 @@ export const ThemeToggle: React.FC = () => {
     <button
       type="button"
       aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
-      className="docs-icon"
+      title={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+      className="docs-icon transition-transform duration-150 hover:rotate-12"
       onClick={toggleTheme}
     >
-      {isDark ? <Sun className="w-5 h-5 text-foreground" /> : <Moon className="w-5 h-5 text-foreground" />}
+      {isDark ? <Sun className="size-[17px] text-foreground" aria-hidden="true" /> : <Moon className="size-[17px] text-foreground" aria-hidden="true" />}
     </button>
   );
 };

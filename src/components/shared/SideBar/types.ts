@@ -50,6 +50,7 @@ interface SidebarMenuSubButtonProps extends React.ButtonHTMLAttributes<HTMLButto
 interface SidebarMenuSubItemProps extends React.HTMLAttributes<HTMLAnchorElement> {
   to: string;
   isOpen?: boolean;
+  onOpenChange?: (open: boolean) => void;
   icon?: React.ReactNode;
 }
 

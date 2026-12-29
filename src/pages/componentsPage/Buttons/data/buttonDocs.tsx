@@ -68,7 +68,7 @@ export default function ButtonVariants() {
         ] as const
       ).map((item) => (
         <Button size="sm" key={item} variant={item}>
-          <ButtonIcon>{item}</ButtonIcon>
+          <ButtonText>{item}</ButtonText>
         </Button>
       ))}
     </Box>
@@ -91,7 +91,7 @@ export default function ButtonVariants() {
           'ghost' as const,
         ].map((item) => (
           <Button size="sm" key={item} variant={item}>
-            <ButtonIcon>{item}</ButtonIcon>
+            <ButtonText>{item}</ButtonText>
           </Button>
         ))}
       </Box>
@@ -314,12 +314,8 @@ export const rows = [
 ];
 
 export const componentHierarchyCode = `
-  <Button>
-    <ButtonText>
-
-    </ButtonText>
-    <ButtonIcon>
-    
-    </ButtonIcon>
-  </Button>
+<Button>
+  <ButtonIcon />
+  <ButtonText>Label</ButtonText>
+</Button>
 `;

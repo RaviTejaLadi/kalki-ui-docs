@@ -77,6 +77,22 @@ export default DifferentSizes;
 `,
     snippet: <DifferentSizes />,
   },
+  {
+    level: 'advanced',
+    title: 'Destructive Confirmation Dialog Pattern',
+    desc: 'Compose Modal with clear consequence copy, secondary Cancel, and danger confirmation actions.',
+    code: `<Modal open={confirmOpen} size="sm" onClose={() => setConfirmOpen(false)}>\n  <ModalHeader closeButton onClose={() => setConfirmOpen(false)}>\n    <ModalTitle>Delete workspace?</ModalTitle>\n  </ModalHeader>\n  <ModalBody>\n    <p className="text-sm text-muted-foreground">All deployments, secrets, and audit logs will be permanently deleted.</p>\n  </ModalBody>\n  <ModalFooter className="flex justify-end gap-2">\n    <Button variant="outline" onClick={() => setConfirmOpen(false)}>Cancel</Button>\n    <Button variant="danger" onClick={handleDelete}>Delete forever</Button>\n  </ModalFooter>\n</Modal>`,
+    snippet: (
+      <div className="w-full max-w-sm rounded-xl border border-border bg-card p-4 text-left shadow-sm">
+        <p className="text-sm font-semibold text-foreground">Delete workspace?</p>
+        <p className="mt-1 text-xs text-muted-foreground">All deployments, secrets, and audit logs will be permanently removed.</p>
+        <div className="mt-4 flex justify-end gap-2 text-xs">
+          <span className="rounded-lg border border-border px-3 py-1 font-medium">Cancel</span>
+          <span className="rounded-lg bg-red-600 px-3 py-1 font-semibold text-white">Delete forever</span>
+        </div>
+      </div>
+    ),
+  },
 ];
 
 export const columns = ['Name', 'Type', 'Default', 'Description'];

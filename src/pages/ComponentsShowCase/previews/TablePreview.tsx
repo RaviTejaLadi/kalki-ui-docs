@@ -1,7 +1,8 @@
 import { Table, TableHead, TableBody, TableRow, TableCell } from 'kalki-ui';
 export const TablePreviews = {
   basic: (
-    <Table className="max-w-xs">
+    <div className="w-full max-w-[17rem] overflow-hidden rounded-xl border border-border/80 bg-card shadow-sm">
+      <Table className="w-full">
       <TableHead>
         <TableRow>
           <TableCell isHeader>Name</TableCell>
@@ -19,5 +20,6 @@ export const TablePreviews = {
         </TableRow>
       </TableBody>
     </Table>
+    </div>
   ),
 };

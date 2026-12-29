@@ -72,4 +72,23 @@ export default function StepperWithCode() {
       </Stepper>
     ),
   },
+  {
+    level: 'advanced',
+    title: 'Production Deployment Checklist Pipeline',
+    desc: 'Combine completed, current, and upcoming steps with code snippets for CI/CD runbooks.',
+    code: `<Stepper>\n  <Stepper.Step step="1" title="Build package" status="complete">\n    <Stepper.CodeBlock code="npm run build" language="bash" />\n  </Stepper.Step>\n  <Stepper.Step step="2" title="Verify preview" status="current">\n    <Stepper.Description>Run visual QA across desktop and mobile viewports.</Stepper.Description>\n  </Stepper.Step>\n  <Stepper.Step step="3" title="Promote release" status="upcoming">\n    <Stepper.Description>Tag release and push to GitHub.</Stepper.Description>\n  </Stepper.Step>\n</Stepper>`,
+    snippet: (
+      <Stepper className="w-full max-w-md p-0">
+        <Stepper.Step step="1" title="Build package" status="complete">
+          <Stepper.CodeBlock code="npm run build" language="bash" />
+        </Stepper.Step>
+        <Stepper.Step step="2" title="Verify preview" status="current">
+          <Stepper.Description>Run visual QA across desktop and mobile viewports.</Stepper.Description>
+        </Stepper.Step>
+        <Stepper.Step step="3" title="Promote release" status="upcoming">
+          <Stepper.Description>Tag release and push to GitHub.</Stepper.Description>
+        </Stepper.Step>
+      </Stepper>
+    ),
+  },
 ];

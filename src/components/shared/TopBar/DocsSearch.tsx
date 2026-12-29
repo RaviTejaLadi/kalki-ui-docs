@@ -162,6 +162,24 @@ export function DocsSearch() {
               No matching pages for &ldquo;{query}&rdquo;.
             </p>
           )}
+          <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border/75 bg-muted/40 px-4 py-2 text-[11px] text-muted-foreground">
+            <div className="flex items-center gap-3">
+              <span className="inline-flex items-center gap-1">
+                <kbd className="docs-kbd">↑</kbd>
+                <kbd className="docs-kbd">↓</kbd>
+                Navigate
+              </span>
+              <span className="inline-flex items-center gap-1">
+                <kbd className="docs-kbd">↵</kbd>
+                Open
+              </span>
+              <span className="inline-flex items-center gap-1">
+                <kbd className="docs-kbd">esc</kbd>
+                Close
+              </span>
+            </div>
+            <span className="tabular-nums">{results.length} {results.length === 1 ? 'result' : 'results'}</span>
+          </div>
         </Dialog.Content>
       </Dialog.Portal>
     </Dialog.Root>

@@ -1,12 +1,16 @@
 import { Suspense } from 'react';
-// import TopBar from '../shared/TopBar/TopBar';
-import { Outlet } from 'react-router-dom';
+import { Outlet, useLocation } from 'react-router-dom';
 import ScrollToTop from '@/components/shared/ScrollToTop';
-import Loading from '../shared/Loading';
+import { RouteProgressBar } from '../shared/Loading';
 import { Navbar } from '../shared/TopBar/NavBar';
 import Head from '@/components/Head';
+import { FooterSection } from '@/pages/homePage/FooterSection';
 
 export const AppLayout = () => {
+  const { pathname } = useLocation();
+  const hasSidebarLayout = pathname.startsWith('/components/') || pathname === '/components' || pathname.startsWith('/blocks');
+  const isHome = pathname === '/';
+
   return (
     <div className="docs-shell relative flex min-h-screen flex-col overflow-x-hidden bg-background">
       <Head />
@@ -19,11 +23,12 @@ export const AppLayout = () => {
       <div className="fixed left-0 right-0 top-0 z-50 h-14">
         <Navbar />
       </div>
-      <main id="main-content" tabIndex={-1} className="min-w-0 flex-grow overflow-x-hidden pt-14">
-        <Suspense fallback={<Loading />}>
+      <main id="main-content" tabIndex={-1} className="flex min-w-0 flex-grow flex-col overflow-x-hidden pt-14">
+        <Suspense fallback={<RouteProgressBar />}>
           <Outlet />
-          <ScrollToTop variant="outline" />
         </Suspense>
+        {!hasSidebarLayout && !isHome && <FooterSection className="mt-12" />}
+        <ScrollToTop variant="outline" />
       </main>
     </div>
   );

@@ -10,12 +10,17 @@ import Sidebar, {
   SidebarMenuSubItem,
   SidebarGroupContent,
 } from '@/components/shared/SideBar';
-import { MessageSquare, Menu, Search } from 'lucide-react';
+import { MessageSquare, Menu, Search, LayoutGrid, Layers, Image, Sparkles, Package, Type } from 'lucide-react';
 import { categorizedRoutesComponents } from './categorizedRoutesComponents';
 import { cn } from '@/utils';
 import { Button } from 'kalki-ui';
-import { useState, useMemo, useEffect } from 'react';
+import { useState, useMemo, useEffect, Suspense } from 'react';
+import { RouteProgressBar } from '@/components/shared/Loading';
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@/components/schadcn/sheet';
+import { ComponentDocHeader, ComponentDocPagination } from '@/components/shared/ComponentDocChrome';
+import { FooterSection } from '@/pages/homePage/FooterSection';
+
+const totalComponentsCount = categorizedRoutesComponents.reduce((sum, cat) => sum + cat.components.length, 0);
 
 export const AppSideBar = ({ className, onNavigate }: { className?: string; onNavigate?: () => void }) => {
   const location = useLocation();
@@ -40,8 +45,8 @@ export const AppSideBar = ({ className, onNavigate }: { className?: string; onNa
 
   return (
     <Sidebar className={cn('w-full max-w-[20rem] bg-transparent', className)}>
-      <SidebarBody className="px-2 pb-12">
-        <div className="sticky top-0 z-10 bg-transparent px-1 pb-2 pt-3 backdrop-blur-md">
+      <SidebarBody className="px-2 pb-10">
+        <div className="docs-sidebar-sticky sticky top-0 z-10 px-1 pb-2.5 pt-3">
           <div className="relative">
             <Search
               size={13}
@@ -58,6 +63,29 @@ export const AppSideBar = ({ className, onNavigate }: { className?: string; onNa
             />
           </div>
         </div>
+
+        <div className="px-1 pb-2">
+          <Link
+            to="/components"
+            onClick={onNavigate}
+            aria-current={location.pathname === '/components' ? 'page' : undefined}
+            className={cn(
+              'flex items-center justify-between rounded-lg px-2.5 py-2 text-xs font-semibold transition-colors',
+              location.pathname === '/components'
+                ? 'bg-[var(--docs-wash)] text-[var(--docs-accent)]'
+                : 'text-foreground/85 hover:bg-muted/70'
+            )}
+          >
+            <span className="flex items-center gap-2">
+              <LayoutGrid className="size-3.5" aria-hidden="true" />
+              All Components
+            </span>
+            <span className="rounded-md bg-muted px-1.5 py-0.5 font-mono text-[10px] font-semibold tabular-nums text-muted-foreground">
+              {totalComponentsCount}
+            </span>
+          </Link>
+        </div>
+
         <SidebarGroup className="px-0">
           <SidebarGroupLabel>Components</SidebarGroupLabel>
           {filteredCategories.length === 0 && (
@@ -102,7 +130,7 @@ export const AppSideBar = ({ className, onNavigate }: { className?: string; onNa
                       }
                       className={cn(
                         isActive &&
-                          'bg-[var(--docs-wash)] font-semibold text-[var(--docs-accent)] hover:bg-[var(--docs-wash)] hover:text-[var(--docs-accent)]'
+                          'bg-[var(--docs-wash)] font-semibold text-[var(--docs-accent)] shadow-[inset_2px_0_0_var(--docs-accent)] hover:bg-[var(--docs-wash)] hover:text-[var(--docs-accent)]'
                       )}
                     >
                       {label}
@@ -114,11 +142,44 @@ export const AppSideBar = ({ className, onNavigate }: { className?: string; onNa
           ))}
         </SidebarGroup>
         <SidebarMenu className="mt-4 border-t border-border/70 pt-3">
+          <SidebarMenuItem to="/ecosystem" icon={<Layers className="size-3.5 text-muted-foreground" />}>
+            Ecosystem Hub
+          </SidebarMenuItem>
+          <SidebarMenuItem
+            to="https://kalki-ui-hooks-docs.vercel.app/"
+            icon={<Package className="size-3.5 text-muted-foreground" />}
+          >
+            Kalki Hooks
+          </SidebarMenuItem>
           <SidebarMenuItem
             to="https://kalki-ui-toast-docs.vercel.app/"
             icon={<MessageSquare className="size-3.5 text-muted-foreground" />}
           >
-            Toast Docs
+            Kalki Toast
+          </SidebarMenuItem>
+          <SidebarMenuItem
+            to="https://kalki-ui-image-viewer-docs.vercel.app/"
+            icon={<Image className="size-3.5 text-muted-foreground" />}
+          >
+            Image Viewer
+          </SidebarMenuItem>
+          <SidebarMenuItem
+            to="https://react-ui-essentials-icons.vercel.app/"
+            icon={<Sparkles className="size-3.5 text-muted-foreground" />}
+          >
+            Essentials Icons
+          </SidebarMenuItem>
+          <SidebarMenuItem
+            to="https://react-ui-essentials.vercel.app/"
+            icon={<LayoutGrid className="size-3.5 text-muted-foreground" />}
+          >
+            UI Essentials
+          </SidebarMenuItem>
+          <SidebarMenuItem
+            to="https://react-creative-text-docs.vercel.app/"
+            icon={<Type className="size-3.5 text-muted-foreground" />}
+          >
+            Creative Text
           </SidebarMenuItem>
         </SidebarMenu>
       </SidebarBody>
@@ -143,7 +204,7 @@ export default function ComponentsLayout() {
         <AppSideBar className="h-full" />
       </aside>
 
-      <div className="ml-0 w-full min-w-0 flex-1 overflow-x-hidden lg:ml-60">
+      <div className="ml-0 flex min-h-[calc(100vh-3.5rem)] w-full min-w-0 flex-1 flex-col overflow-x-hidden lg:ml-60">
         <div className="docs-header sticky top-14 z-20 flex items-center gap-2 border-b border-border/70 px-4 py-2 lg:hidden">
           <Sheet open={mobileNavOpen} onOpenChange={setMobileNavOpen}>
             <SheetTrigger asChild>
@@ -162,9 +223,14 @@ export default function ComponentsLayout() {
             </SheetContent>
           </Sheet>
         </div>
-        <div className="docs-component-content py-5 sm:py-7">
-          <Outlet />
+        <div className="docs-component-content flex-1 py-5 sm:py-7">
+          <ComponentDocHeader />
+          <Suspense fallback={<RouteProgressBar />}>
+            <Outlet />
+          </Suspense>
+          <ComponentDocPagination />
         </div>
+        <FooterSection compact className="mt-10" />
       </div>
     </div>
   );

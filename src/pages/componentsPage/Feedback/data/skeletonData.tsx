@@ -45,4 +45,26 @@ export default function SkeletonLayout() {
       </div>
     ),
   },
+  {
+    level: 'advanced',
+    title: 'Analytics Card Loading Shell',
+    desc: 'Mirror exact header, chart, and table row geometry to prevent cumulative layout shift during fetch.',
+    code: `<div className="w-full max-w-sm space-y-4 rounded-2xl border border-border bg-card p-4">\n  <div className="flex items-center gap-3">\n    <Skeleton className="h-10 w-10 rounded-full" />\n    <div className="flex-1 space-y-2">\n      <Skeleton className="h-3.5 w-1/2" />\n      <Skeleton className="h-3 w-1/3" />\n    </div>\n  </div>\n  <Skeleton className="h-24 w-full rounded-xl" />\n  <div className="flex gap-2">\n    <Skeleton className="h-8 flex-1 rounded-lg" />\n    <Skeleton className="h-8 w-20 rounded-lg" />\n  </div>\n</div>`,
+    snippet: (
+      <div className="w-full max-w-sm space-y-4 rounded-2xl border border-border bg-card p-4">
+        <div className="flex items-center gap-3">
+          <Skeleton className="h-10 w-10 rounded-full" />
+          <div className="flex-1 space-y-2">
+            <Skeleton className="h-3.5 w-1/2" />
+            <Skeleton className="h-3 w-1/3" />
+          </div>
+        </div>
+        <Skeleton className="h-24 w-full rounded-xl" />
+        <div className="flex gap-2">
+          <Skeleton className="h-8 flex-1 rounded-lg" />
+          <Skeleton className="h-8 w-20 rounded-lg" />
+        </div>
+      </div>
+    ),
+  },
 ];

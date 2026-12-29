@@ -30,14 +30,13 @@ const ButtonPlayground = () => {
   });
 
   const generateCode = () => {
-    let code = `<Button\n`;
-    code += `  variant="${settings.variant}"\n`;
-    code += `  size="${settings.size}"\n`;
-    if (settings.raised) code += `  raised\n`;
-    if (settings.rounded) code += `  rounded\n`;
-    if (settings.disabled) code += `  disabled\n`;
-    if (settings.isPending) code += `  isPending isPendingText="Loading..."\n`;
-    code += `>\n`;
+    const props = [`variant="${settings.variant}"`, `size="${settings.size}"`];
+    if (settings.raised) props.push('raised');
+    if (settings.rounded) props.push('rounded');
+    if (settings.disabled) props.push('disabled');
+    if (settings.isPending) props.push('isPending', 'isPendingText="Loading..."');
+
+    let code = `<Button ${props.join(' ')}>\n`;
 
     if (settings.withIcon && !settings.isPending) {
       code += `  <ButtonIcon>\n`;
@@ -48,9 +47,7 @@ const ButtonPlayground = () => {
     }
 
     if (settings.withText) {
-      code += `  <ButtonText>\n`;
-      code += `    ${settings.variant.charAt(0).toUpperCase() + settings.variant.slice(1)} Button\n`;
-      code += `  </ButtonText>\n`;
+      code += `  <ButtonText>${settings.variant.charAt(0).toUpperCase() + settings.variant.slice(1)} Button</ButtonText>\n`;
     }
 
     if (settings.withIcon && !settings.isPending) {

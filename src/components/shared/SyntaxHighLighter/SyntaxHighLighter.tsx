@@ -1,11 +1,10 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import CodeMirror from '@uiw/react-codemirror';
 import { githubLightInit, githubDarkInit } from '@uiw/codemirror-theme-github';
-import { Clipboard, Check } from 'lucide-react';
+import { Check, Copy, FileCode2 } from 'lucide-react';
 import { javascript } from '@codemirror/lang-javascript';
 import { html } from '@codemirror/lang-html';
 import { css } from '@codemirror/lang-css';
-import { Button } from 'kalki-ui';
 import { useToast } from 'kalki-ui-toast';
 import { useTheme } from '@/context/ThemeContext';
 
@@ -23,10 +22,22 @@ const sharedThemeSettings = {
   fontFamily: 'var(--font-code)',
 } as const;
 
+const LANGUAGE_LABELS: Record<string, string> = {
+  typescript: 'TS',
+  ts: 'TS',
+  jsx: 'JSX',
+  tsx: 'TSX',
+  html: 'HTML',
+  css: 'CSS',
+  javascript: 'JS',
+  bash: 'Shell',
+};
+
 export const SyntaxHighlighter: React.FC<SyntaxHighlighterProps> = ({
   code,
   language = 'jsx',
   lineNumbers = false,
+  title,
   ...rest
 }) => {
   const [isCopied, setIsCopied] = useState(false);
@@ -108,44 +119,59 @@ export const SyntaxHighlighter: React.FC<SyntaxHighlighterProps> = ({
     }
   }, [code, addToast]);
 
+  const badgeLabel = LANGUAGE_LABELS[language] ?? language.toUpperCase();
+
   return (
-    <div className="relative w-full max-w-full overflow-x-auto rounded-xl border border-border/80 bg-muted/35">
-      <div className="absolute right-2 top-2 z-10">
-        <Button
+    <div className="docs-code-frame w-full max-w-full">
+      <div className="docs-code-header">
+        <div className="flex min-w-0 items-center gap-2">
+          <FileCode2 className="size-3.5 shrink-0 text-muted-foreground" aria-hidden="true" />
+          <span className="truncate font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-muted-foreground">
+            {title || badgeLabel}
+          </span>
+        </div>
+        <button
+          type="button"
           onClick={() => {
             handleCopy().catch(() => undefined);
           }}
-          size="xs"
-          variant="outline"
           title={isCopied ? 'Copied!' : 'Copy code'}
           aria-label={isCopied ? 'Copied code' : 'Copy code'}
-          className="h-7 w-7 px-0"
+          className="inline-flex h-6 shrink-0 items-center gap-1.5 rounded-md border border-border/80 bg-card px-2 text-[11px] font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
         >
           {isCopied ? (
-            <Check className="size-3.5 text-success" aria-hidden="true" />
+            <>
+              <Check className="size-3 text-success" aria-hidden="true" />
+              <span className="text-success">Copied</span>
+            </>
           ) : (
-            <Clipboard className="size-3.5" aria-hidden="true" />
+            <>
+              <Copy className="size-3" aria-hidden="true" />
+              <span>Copy</span>
+            </>
           )}
-        </Button>
+        </button>
       </div>
 
-      <CodeMirror
-        key={theme}
-        value={code.trim()}
-        height="auto"
-        editable={false}
-        theme={codeTheme}
-        extensions={extensions}
-        basicSetup={{
-          lineNumbers,
-          foldGutter: false,
-          highlightActiveLineGutter: false,
-          highlightActiveLine: false,
-          tabSize: 2,
-        }}
-        className="min-w-0 py-3 pl-2.5 pr-12 font-normal"
-        {...rest}
-      />
+      <div className="w-full overflow-x-auto">
+        <CodeMirror
+          key={theme}
+          value={code.trim()}
+          height="auto"
+          editable={false}
+          theme={codeTheme}
+          extensions={extensions}
+          basicSetup={{
+            lineNumbers,
+            foldGutter: false,
+            highlightActiveLineGutter: false,
+            highlightActiveLine: false,
+            tabSize: 2,
+          }}
+          className="min-w-0 px-2.5 py-3 font-normal"
+          {...rest}
+        />
+      </div>
     </div>
   );
 };

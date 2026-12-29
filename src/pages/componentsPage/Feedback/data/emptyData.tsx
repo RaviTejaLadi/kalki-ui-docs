@@ -82,4 +82,23 @@ export default function EmptyWithAction() {
       </Empty>
     ),
   },
+  {
+    level: 'advanced',
+    title: 'Workspace Onboarding Empty Card with Dual CTAs',
+    desc: 'Frame an empty repository or project view with both primary creation and documentation actions.',
+    code: `<Empty className="rounded-2xl border border-dashed border-border bg-card p-8">\n  <EmptyHeader>\n    <EmptyMedia variant="icon"><Inbox /></EmptyMedia>\n    <EmptyTitle>No pipelines configured</EmptyTitle>\n    <EmptyDescription>Connect a GitHub repository to start automated builds.</EmptyDescription>\n  </EmptyHeader>\n  <EmptyContent className="flex flex-wrap justify-center gap-2">\n    <Button variant="primary" size="sm">Connect repo</Button>\n    <Button variant="outline" size="sm">Read guide</Button>\n  </EmptyContent>\n</Empty>`,
+    snippet: (
+      <Empty className="w-full max-w-md rounded-2xl border border-dashed border-border bg-card p-6">
+        <EmptyHeader>
+          <EmptyMedia variant="icon"><Inbox className="size-6" /></EmptyMedia>
+          <EmptyTitle>No pipelines configured</EmptyTitle>
+          <EmptyDescription>Connect a GitHub repository to start automated builds and preview deploys.</EmptyDescription>
+        </EmptyHeader>
+        <EmptyContent className="flex flex-wrap justify-center gap-2">
+          <Button variant="primary" size="sm">Connect repo</Button>
+          <Button variant="outline" size="sm">Read guide</Button>
+        </EmptyContent>
+      </Empty>
+    ),
+  },
 ];

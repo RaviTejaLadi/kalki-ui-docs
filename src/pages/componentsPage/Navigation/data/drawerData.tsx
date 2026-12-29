@@ -28,6 +28,34 @@ export default function BasicRightDrawerExample() {
 `,
     snippet: <BasicRightDrawerExample />,
   },
+  {
+    level: 'medium',
+    title: 'Mobile Navigation Sheet (Left Edge)',
+    desc: 'Slide a compact menu drawer from the left edge with scrim backdrop dismissal.',
+    code: `<Drawer isOpen={menuOpen} onClose={() => setMenuOpen(false)} position="left" width="280px">\n  <DrawerHeader closeButton onClose={() => setMenuOpen(false)}>\n    <DrawerTitle>Navigation</DrawerTitle>\n  </DrawerHeader>\n  <DrawerBody>\n    <nav className="grid gap-1 text-sm">...</nav>\n  </DrawerBody>\n</Drawer>`,
+    snippet: (
+      <div className="w-full max-w-xs rounded-xl border border-border bg-card p-4 text-left shadow-sm">
+        <p className="border-b border-border/70 pb-2 text-xs font-semibold">Left Navigation Drawer</p>
+        <div className="mt-2 space-y-1 text-xs text-muted-foreground"><p>Overview</p><p>Components</p><p>Blocks</p><p>Ecosystem</p></div>
+      </div>
+    ),
+  },
+  {
+    level: 'advanced',
+    title: 'Filter & Inspector Drawer with Footer Actions',
+    desc: 'Dock multi-facet search controls from the right side with sticky Apply/Reset actions.',
+    code: `<Drawer isOpen={filtersOpen} onClose={close} position="right" width="380px">\n  <DrawerHeader closeButton onClose={close}><DrawerTitle>Filter Results</DrawerTitle></DrawerHeader>\n  <DrawerBody className="flex flex-col justify-between">\n    <FilterControls />\n    <div className="flex justify-end gap-2 border-t pt-4">\n      <Button variant="outline" onClick={reset}>Reset</Button>\n      <Button variant="primary" onClick={apply}>Apply filters</Button>\n    </div>\n  </DrawerBody>\n</Drawer>`,
+    snippet: (
+      <div className="w-full max-w-xs rounded-xl border border-border bg-card p-4 text-left shadow-sm">
+        <p className="text-xs font-semibold">Filter Inspector</p>
+        <p className="mt-1 text-[11px] text-muted-foreground">Status: Published · Region: All</p>
+        <div className="mt-3 flex justify-end gap-2 border-t border-border/70 pt-3 text-[11px]">
+          <span className="rounded border border-border px-2.5 py-1">Reset</span>
+          <span className="rounded bg-primary px-2.5 py-1 font-medium text-primary-foreground">Apply</span>
+        </div>
+      </div>
+    ),
+  },
 ];
 
 export const columns = ['Name', 'Type', 'Default', 'Description'];

@@ -91,7 +91,7 @@ export const contentBlocks: BlockEntry[] = [
     id: 'content-shortcuts-sheet',
     number: 87,
     title: 'Keyboard Shortcuts Sheet',
-    description: 'Grouped command reference using crisp <kbd> keycaps across Navigation, Editing, and View.',
+    description: 'Grouped command reference using crisp keyboard keycaps across Navigation, Editing, and View.',
     variant: 'Utility',
     tags: ['shortcuts', 'keyboard', 'kbd', 'cheatsheet', 'commands'],
     width: 'contained',

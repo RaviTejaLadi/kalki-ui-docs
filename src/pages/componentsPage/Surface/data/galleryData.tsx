@@ -67,4 +67,18 @@ export default function CompactGallery() {
       </Gallery>
     ),
   },
+  {
+    level: 'advanced',
+    title: 'Editorial Masonry Photography Showcase',
+    desc: 'Switch to `pattern="masonry"` for varied portfolio collections with crisp border framing.',
+    code: `<Gallery pattern="masonry" className="w-full max-w-3xl">\n  <GalleryImage src="/shot-1.jpg" alt="Studio 1" />\n  <GalleryImage src="/shot-2.jpg" alt="Studio 2" />\n  <GalleryImage src="/shot-3.jpg" alt="Studio 3" />\n  <GalleryImage src="/shot-4.jpg" alt="Studio 4" />\n</Gallery>`,
+    snippet: (
+      <Gallery pattern="masonry" className="w-full max-w-3xl">
+        <GalleryImage src={demoSrc} alt="Studio 1" />
+        <GalleryImage src={sampleDog2} alt="Studio 2" />
+        <GalleryImage src={sampleDog3} alt="Studio 3" />
+        <GalleryImage src={sampleDog4} alt="Studio 4" />
+      </Gallery>
+    ),
+  },
 ];

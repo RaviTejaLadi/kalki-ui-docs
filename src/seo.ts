@@ -20,8 +20,76 @@ export const pages = {
       'Explore interactive previews of Kalki UI React components, including buttons, accordions, badges, and more.',
   },
   '/blocks': {
-    title: '100 React UI Blocks',
-    description: 'Browse 100 unique, responsive Kalki UI blocks across 10 categories with live previews and copy-paste TSX.',
+    title: '200 React UI Blocks',
+    description: 'Browse 200 unique, responsive Kalki UI blocks across 20 categories with live previews and copy-paste TSX.',
+  },
+  '/ecosystem': {
+    title: 'Ecosystem & Sub-Packages',
+    description: 'Explore companion sub-packages: Kalki UI Hooks, Toast, Image Viewer, React UI Essentials Icons, React UI Essentials, and React Creative Text.',
+  },
+  '/ecosystem/hooks': {
+    title: 'Kalki UI Hooks',
+    description: 'Composable React hooks for state, DOM, media, and interaction logic.',
+  },
+  '/ecosystem/toast': {
+    title: 'Kalki UI Toast',
+    description: 'Non-blocking toast notifications with smooth stacking and promise states.',
+  },
+  '/ecosystem/image-viewer': {
+    title: 'Kalki UI Image Viewer',
+    description: 'Interactive image inspection with zoom, pan, rotate, and fullscreen browsing.',
+  },
+  '/ecosystem/icons': {
+    title: 'React UI Essentials Icons',
+    description: 'Crisp, lightweight React icon library tailored for modern interfaces.',
+  },
+  '/ecosystem/essentials': {
+    title: 'React UI Essentials',
+    description: 'Essential React UI building blocks for fast, dependable web apps.',
+  },
+  '/ecosystem/creative-text': {
+    title: 'React Creative Text',
+    description: 'Expressive SVG text effects with custom fonts, strokes, shadows, and fills.',
+  },
+  '/blocks/media-studio': {
+    title: 'Media Studio Blocks',
+    description: 'Explore 10 unique React image, video, audio, and waveform studio blocks built with Kalki UI.',
+  },
+  '/blocks/file-capture': {
+    title: 'Files & Capture Blocks',
+    description: 'Explore 10 unique React PDF, upload, camera, screen capture, and gallery blocks built with Kalki UI.',
+  },
+  '/blocks/color-design': {
+    title: 'Color & Design Blocks',
+    description: 'Explore 10 unique React color picker, wheel, swatch, backdrop, and theme blocks built with Kalki UI.',
+  },
+  '/blocks/advanced-inputs': {
+    title: 'Advanced Inputs Blocks',
+    description: 'Explore 10 unique React password, OTP, phone, mask, JSON, range, and rating blocks built with Kalki UI.',
+  },
+  '/blocks/combobox-pickers': {
+    title: 'Combobox & Pickers Blocks',
+    description: 'Explore 10 unique React autocomplete, multi-select, cascader, tree-select, and mentions blocks.',
+  },
+  '/blocks/overlays-workspace': {
+    title: 'Overlays & Workspace Blocks',
+    description: 'Explore 10 unique React popover, menu, menubar, action bar, dialog, and floating window blocks.',
+  },
+  '/blocks/data-telemetry': {
+    title: 'Data & Telemetry Blocks',
+    description: 'Explore 10 unique React QR code, KPI stat, rolling number, gauge, timeline, and persona blocks.',
+  },
+  '/blocks/navigation-hierarchy': {
+    title: 'Navigation & Hierarchy Blocks',
+    description: 'Explore 10 unique React AppShell, nav link, tree, pagination, TOC, and stepper blocks.',
+  },
+  '/blocks/layout-patterns': {
+    title: 'Layout Patterns Blocks',
+    description: 'Explore 10 unique React grid, splitter, aspect ratio, group, center, and scroll frame blocks.',
+  },
+  '/blocks/feedback-content': {
+    title: 'Feedback & Content Blocks',
+    description: 'Explore 10 unique React loader, notification, spoiler, overflow list, marquee, and toolbar blocks.',
   },
   '/blocks/hero-section': {
     title: 'Hero Section Blocks',
